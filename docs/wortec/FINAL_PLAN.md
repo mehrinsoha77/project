@@ -92,6 +92,8 @@ Before the deck is final, add "56.4%", "86 m", "64 of 65" and "9 of 20" to `src/
 | "tested with [n] officials and NGO staff, on past data" | "validated by users", "field-tested" |
 | "village names checked by a person from the reach" | any village name that hasn't passed the U1b check |
 | "works offline after the first visit (tested)" | "works offline" before the airplane-mode test |
+| "when the tool disagrees with the officer, the officer is heard" | "the next update learns from it", "it learns from field reports", "it gets smarter with use" |
+| "field reports are what we check it against" | anything saying reports retrain or improve the model |
 
 ---
 
@@ -349,20 +351,27 @@ Evidence becomes a footer link.
 - **The community notice:** 10 copies, marked "example of an approved warning, past data".
 - **Poster 1** (56%) and **Poster 2** (map 100 m → 20 m, with the sand overlap 38% → 71% as an inset).
 
-### 6.2 The 40-second script (tool first, proof second)
+### 6.2 The 45-second script (tool first, honesty, then proof)
 | Time | Say | Do |
 |---|---|---|
 | 0–6 s | "Every monsoon, an upazila officer on the Jamuna has to decide which riverbanks to check first, while clouds hide the river from ordinary satellites." | Card with the role. **A photo only of a real session participant who gave consent; never a stock or invented person.** |
-| 6–16 s | "This is what we give them: their union, in Bangla. They open it and, in our tests, know where to send the team in [X] seconds." | Hand the judge the phone: `/today` → tap place 1 → reason. **[X] = the round-2 median; if not measured, say "in seconds" with no number** |
-| 16–23 s | "They print it, and the team goes. When it's serious, a warning is drafted, and nothing reaches families until a named official approves it." | The official brief into the judge's hand → Screen B → the community notice |
-| 23–31 s | "Why trust the list? Because more than half of what satellites see the river take comes back. We only count what stays gone." | Laptop: the 56% screen (wording per F1) |
-| 31–38 s | "Tested on years it never saw: on an ordinary day, nine of its twenty places really lost land. The usual guess: zero." | Laptop: replay 9/20 vs 0/20 |
-| 38–42 s | "Not a dashboard. A decision tool, on a phone, on paper, and a person decides." | Point to the community notice |
+| 6–16 s | "This is what we give them: their union, in Bangla. They open it and, in our tests, know where to send the team in [X] seconds." | Hand the judge the phone: `/today` → tap place 1 → reason. **[X] = the round-2 median; if not measured, or `FALLBACK: ACTIVE`, say "They open it and see where to send the team first."** |
+| 16–23 s | "They print it, and the team goes. When it's serious, a warning is drafted, and nothing reaches families until a named official approves it." | The official brief into the judge's hand → the approval chain (Dashboard → Warnings, "Who does what") → the community notice |
+| **23–28 s** | **Honesty moment:** "It will be wrong, often. When the tool disagrees with the officer, the officer is heard." | Look at the judge, not the screen. No slide. |
+| 28–36 s | "Why trust the list? Because more than half of what satellites see the river take comes back. We only count what stays gone." | Laptop: **press 1 at 28 s** → the 56% sequence (2.3 s). Wording per F1 (`docs/FINAL_GOAL.md`) |
+| 36–42 s | "Tested on years it never saw: on an ordinary day, nine of its twenty places really lost land. The usual guess: zero." | **Press 2 at 36 s** → `/discover/2`; **press 3 at 37.5 s** → the replay (counters at about 39.6 s) |
+| 42–45 s | "Not a dashboard. A decision tool, and a person decides." | Point to the community notice |
+
+**What the honesty moment means, and what it must never claim.**
+- **"The officer is heard"** is true in the build: the list is only where to inspect first, and no warning leaves without a named official's approval (`src/alerts/send_alert.py`, U5 chain).
+- **Never say** "the next update learns from it", "it learns from field reports" or "it gets smarter with use". A field report doesn't change the model. The model changes only when it is retrained and tested again, and the 2023–25 test years stay scored once.
+- **The true version, for Q&A only:** "Field reports are the ground truth we check it against. They don't retrain it." Until Screen C (`/field-check`) is built and used, add: "We haven't collected any yet."
 
 ### 6.3 Recovery scripts
 - **The phone fails:** use the laptop's `/today` in phone width.
 - **The laptop fails:** Poster 1 → Poster 2 → the official brief → the notice. Rehearse this version as often as the app version.
 - **"So it's wrong 58% of the time?"** "Yes. The usual guess is wrong 96% of the time. An officer can't check 871 stretches; we give them a short list, and nearly half are real."
+- **"Does it learn from the officers' reports?"** "Not by itself. Field reports are the ground truth we check it against; the model changes only when we retrain it and test it again. We haven't collected any reports yet."
 - **"Is 12 July cherry-picked?"** "It's close to our average. The best day was 20 of 20, and some days were zero. All 65 days are on this chart."
 - **"Did real officers use it?"** "[n] tried it in timed sessions: [median time], [completions], and here is the most critical thing one said: [quote]. No pilot yet."
 - **Jargon interruption:** "In short, [plain sentence]. Happy to go deeper afterwards." Then go back to the script.
@@ -509,7 +518,7 @@ Biggest problem seen: ______        Strongest quote: ______
 | **Mon 28 Dec – Sun 3 Jan** | U4 `/today` (phone, laptop, offline); U5; U7 community notice; U8 export/share; `/discover` 56% and replay screens | **Round 1 sessions, 2–3 Jan** | 3G and offline tests pass; round 1 sheets complete |
 | **Mon 4 – Sun 10 Jan** | Round-1 fixes (by 6 Jan); U9 if on time; video; literature review (2 days); `REPRODUCE.md`; posters | **Round 2 sessions, 7–10 Jan** (Sirajganj field day); deploy; voiceover; Bangla clip; Twilio test | Round 2 results vs targets in 5.7, logged |
 | **Mon 11 – Sun 17 Jan** | Run **F3** once (15 Jan); ledger; `src/claims.py` additions; deck; final screenshots | Print posters, 30 briefs, 10 notices (17 Jan) | F3 in the ledger, whatever it shows |
-| **Mon 18 – Wed 27 Jan** | **Freeze:** bug fixes only | Rehearse the 40-s script and the paper-only script 20+ times; drill Part 10; travel | Every member can give both versions |
+| **Mon 18 – Wed 27 Jan** | **Freeze:** bug fixes only | Rehearse the 45-s script and the paper-only script 20+ times; drill Part 10; travel | Every member can give both versions |
 
 **Load check:** about 25 build days in about 25 working days. It fits only because of the cuts in Part 13.
 

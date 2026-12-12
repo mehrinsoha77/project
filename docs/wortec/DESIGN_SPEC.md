@@ -741,7 +741,7 @@ It's generated **only from an approved warning** (2.2.2, approver view). Coordin
 
 ---
 
-## Part 4 — `/discover` motion and the 40-second demo
+## Part 4 — `/discover` motion and the 45-second demo
 
 ### 4.1 The monsoon frame (step 0 of `/discover/1`)
 - **Static: no motion, no sound.** It's the booth's idle screen.
@@ -782,15 +782,16 @@ It's generated **only from an approved warning** (2.2.2, approver view). Coordin
 | B or . (clicker "blank") | Blank the screen to `paper`; any key returns |
 | F | Toggle full screen |
 
-### 4.5 The 40-second demo, second by second (script from FINAL_PLAN 6.2)
+### 4.5 The 45-second demo, second by second (script from FINAL_PLAN 6.2)
 | Time | Presenter says (summary) | Phone (in the judge's hand) | Laptop | Transition | Spoken cue (no sound effects) |
 |---|---|---|---|---|---|
 | 0–6 s | The monsoon problem | `/today/{union}` open, held by the presenter | `/discover/1` step 0 (cloud vs radar) | — | Gesture at the cloudy image on "clouds" |
 | 6–16 s | "This is what we give them…" | The judge taps row 1 → the sheet opens | unchanged | sheet 200 ms | "Tap number one." |
-| 16–23 s | Print → draft → approval | The presenter taps "সতর্কবার্তার খসড়া" → `/who`; points at "অনুমোদন দেবেন" | unchanged | page 0 ms (cached) | Hands over the brief, then the notice |
-| 23–31 s | "Why trust the list?" | Back with the judge | **Press 1** at 23 s → the 56% sequence (2.3 s, done by about 25.3 s) | 4.2 | "Every square that empties, the land came back." |
-| 31–38 s | "Tested on years it never saw…" | — | **Press 2** at 31 s → `/discover/2` (200 ms); **press 3** at 33 s → replay (2.4 s, done by about 35.4 s) | 4.3 | "Filled means it really lost land." |
-| 38–42 s | "Not a dashboard…" | — | holds on 9/20 | — | Points to the notice |
+| 16–23 s | Print → draft → approval | The presenter shows the approval chain ("Who does what": drafts → must approve → reaches) | unchanged | — | Hands over the brief, then the notice |
+| 23–28 s | Honesty moment: "It will be wrong, often. When the tool disagrees with the officer, the officer is heard." | Back with the judge | unchanged | — | Eye contact; no screen change |
+| 28–36 s | "Why trust the list?" | — | **Press 1** at 28 s → the 56% sequence (2.3 s, done by about 30.3 s) | 4.2 | "Every square that empties, the land came back." |
+| 36–42 s | "Tested on years it never saw…" | — | **Press 2** at 36 s → `/discover/2` (200 ms); **press 3** at 37.5 s → replay (2.4 s, done by about 39.9 s) | 4.3 | "Filled means it really lost land." |
+| 42–45 s | "Not a dashboard…" | — | holds on 9/20 | — | Points to the notice |
 | after | — | The presenter takes the phone back and taps Close | **Home** | 400 ms | — |
 
 **Three key presses in total.** Rehearse them with the real clicker (QA I6).

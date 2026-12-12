@@ -1,5 +1,17 @@
 # Demo script
 
+## WORTEC 2027 booth: the 45-second script
+The script of record is **`docs/wortec/FINAL_PLAN.md` 6.2**; the second-by-second cues for phone and laptop are in
+`docs/wortec/DESIGN_SPEC.md` 4.5. In short:
+- 0–6 s the problem; 6–16 s `/today` on the phone, place 1; 16–23 s brief → approval chain → notice;
+- **23–28 s the honesty moment:** "It will be wrong, often. When the tool disagrees with the officer, the officer is heard.";
+- 28–36 s `/discover/1` (press 1); 36–42 s `/discover/2` (press 2, then press 3: 9/20 vs 0/20); 42–45 s close.
+
+Never say "the next update learns from it": field reports are the ground truth the tool is checked against, and they
+don't retrain the model. Rehearse with the real clicker; recovery scripts are in FINAL_PLAN 6.3.
+
+## Older demo (v1 replay page, `/demo`)
+
 The demo is a **replay of real history**, not a live satellite fetch: the
 model is frozen at a past date and the audience watches what actually
 happened next. Everything is precomputed and runs offline
