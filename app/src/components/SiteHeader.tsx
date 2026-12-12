@@ -8,7 +8,7 @@ import { cn } from "@/lib/utils";
 const NAV = [
   { href: "/dashboard", label: "Dashboard", short: "Dashboard" },
   { href: "/demo", label: "Replay demo", short: "Replay" },
-  { href: "/about", label: "Method & evidence", short: "Method" },
+  { href: "/evidence", label: "Method & evidence", short: "Method" },
 ];
 
 export function SiteHeader() {

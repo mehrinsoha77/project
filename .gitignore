@@ -36,3 +36,6 @@ data/processed/models/test_predictions.parquet
 .vscode/
 data/processed/transects/per_pass/
 docs/video/source/raw/
+
+# /today static pages: generated at build time by scripts/gen_today.py (app prebuild)
+app/public/today/
