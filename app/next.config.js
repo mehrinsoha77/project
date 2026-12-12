@@ -26,6 +26,10 @@ const nextConfig = {
         headers: [{ key: "Cache-Control", value: "public, max-age=3600" }],
       },
       {
+        source: "/discover/sw.js",
+        headers: [{ key: "Cache-Control", value: "no-cache" }, { key: "Service-Worker-Allowed", value: "/discover/" }],
+      },
+      {
         source: "/today/sw.js",
         headers: [{ key: "Cache-Control", value: "no-cache" }, { key: "Service-Worker-Allowed", value: "/today/" }],
       },
@@ -34,6 +38,7 @@ const nextConfig = {
   async redirects() {
     return [
       { source: "/about", destination: "/evidence", permanent: false },
+      { source: "/discover", destination: "/discover/1", permanent: false },
       ...unionCodes().map((u) => ({ source: `/t/${u.code}`, destination: `/today/${u.slug}`, permanent: false })),
     ];
   },
