@@ -39,3 +39,4 @@ docs/video/source/raw/
 
 # /today static pages: generated at build time by scripts/gen_today.py (app prebuild)
 app/public/today/
+app/public/field-check/

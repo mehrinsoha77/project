@@ -30,6 +30,10 @@ const nextConfig = {
         headers: [{ key: "Cache-Control", value: "no-cache" }, { key: "Service-Worker-Allowed", value: "/discover/" }],
       },
       {
+        source: "/field-check/sw.js",
+        headers: [{ key: "Cache-Control", value: "no-cache" }, { key: "Service-Worker-Allowed", value: "/field-check/" }],
+      },
+      {
         source: "/today/sw.js",
         headers: [{ key: "Cache-Control", value: "no-cache" }, { key: "Service-Worker-Allowed", value: "/today/" }],
       },
@@ -40,6 +44,8 @@ const nextConfig = {
       { source: "/about", destination: "/evidence", permanent: false },
       { source: "/discover", destination: "/discover/1", permanent: false },
       ...unionCodes().map((u) => ({ source: `/t/${u.code}`, destination: `/today/${u.slug}`, permanent: false })),
+      // /f/NN: the brief's field-check QR -> Screen C for that union (static pages from scripts/gen_today.py).
+      ...unionCodes().map((u) => ({ source: `/f/${u.code}`, destination: `/field-check/${u.slug}`, permanent: false })),
     ];
   },
   // /today is static HTML written by scripts/gen_today.py into public/today (U4). The share link
@@ -58,6 +64,9 @@ const nextConfig = {
         { source: "/today/:u([a-z0-9-]+)/:d(\\d{4}-\\d{2}-\\d{2})", destination: "/today/:u/:d/index.html" },
         { source: "/today/:u([a-z0-9-]+)/en", destination: "/today/:u/en/index.html" },
         { source: "/today/:u([a-z0-9-]+)", destination: "/today/:u/index.html" },
+        { source: "/field-check", destination: "/field-check/index.html" },
+        { source: "/field-check/:u([a-z0-9-]+)/en", destination: "/field-check/:u/en/index.html" },
+        { source: "/field-check/:u([a-z0-9-]+)", destination: "/field-check/:u/index.html" },
       ],
     };
   },
