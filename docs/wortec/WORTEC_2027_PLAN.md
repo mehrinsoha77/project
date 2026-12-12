@@ -32,6 +32,8 @@ every one, and any one of them sinks the "honest numbers" story the whole projec
 
 ---
 
+> **Update 12 Dec 2026 (see `ISEF_AUDIT.md`):** 56% of apparent 28-day retreats ≥ 40 m are gone six months later, but the share is 54% in the dry season vs 61% in the monsoon. So Trap 3 is not mostly flooding; much of it may be tracing flicker. Don't call Trap 3 "floods look like erosion" on any screen or poster until test F1 has run.
+
 ## A. The Discovery Layout (Fix 1, top priority, 5 build days)
 
 New route **`/discover`**, which becomes the landing page. The current landing page moves to `/about-radar` and the dashboard stays
