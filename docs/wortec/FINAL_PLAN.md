@@ -146,4 +146,45 @@ On the Impact slide, show the strongest quote **and** the most critical one. Lab
 - At least 5 real quotes from people who would use it.
 - A live URL, a 3-minute video, and two printed poster sets.
 
+---
+
+## 10. Usability track (added 12 Dec 2026, after the usability audit)
+
+**What the audit got right, checked against the code:**
+- no place names anywhere: segments are `W-12300` plus a lat/lon;
+- risk shown as a raw percentage;
+- no Bangla output for officials;
+- the brief is hidden at the bottom of the Alerts tab;
+- the app has never been tested on a low-end phone.
+
+**What it got wrong:**
+- **A paper output does exist:** an A4 PDF brief for every date (`src/alerts/brief.py`, `app/public/data/briefs/`). It's English and full of IDs.
+- **The Segment tab doesn't list 871 segments.** It shows the history of one chosen segment.
+- The personas (chair only has a phone, leader only uses paper, 3G) are **assumptions**. The 5 calls must confirm them.
+
+**Claims this track must never make:**
+- "the bank near your school **will move 64 m** in 4 weeks". The model gives the chance of losing ≥ 40 m, not an amount.
+- a **LOW** label. "Not on the list" must read "no alert does not mean safe", never "low risk".
+- a **top 5 per screen** (precision@5 was never pre-registered). Keep the validated top 20 and **group it by union**, so each union sees its own few.
+- "usable in 5 minutes" or "works on a phone" before the tests below have passed.
+
+**Policy check:** the current rule is that raw maps stay with officials and public views are aggregated to union level (land values). Segment lists in
+community leaders' hands is a partner decision. Ask about it in the calls; don't build it in by default.
+
+| # | Fix | Effort | Test that proves it |
+|---|---|---|---|
+| U1 | **Union and upazila name for each of the 871 segments** (official admin boundaries, e.g. geoBoundaries ADM4 for Bangladesh). Village names only if a native speaker from the reach checks them; a wrong village name is worse than an ID. | 1 day | A native speaker spot-checks 30 random segments; ≥ 28 are right |
+| U2 | **Bangla one-page brief, per union**, rendered as an HTML print page in the browser with Noto Sans Bengali, then saved to PDF (ReportLab can't shape Bangla conjuncts correctly) | 3 days | Printed on a cheap printer; a native speaker reads it aloud in 30 s; nothing cut off |
+| U3 | **Plain labels:** "সবচেয়ে বেশি ঝুঁকি / Highest" = Warning-eligible (the calibrated ≥ 50% precision level, 2022); "নজরে রাখুন / Watch" = rest of the top 20. No LOW. | 0.5 days | 5 people pick the highest-risk place in under 10 s |
+| U4 | **Phone-first `/today` screen:** pick a union once → its places in the top 20 → tap for the reason → "Print / share PDF". Tabs renamed to questions ("Where first?", "Who should I tell?", "Evidence"). | 3 days | Loads in under 5 s on a throttled 3G profile (Playwright, Moto-class device); works in airplane mode after the first load |
+| U5 | **Approval chain on the Alerts screen:** sender, approver and recipients named before "Approve" | 0.5 days | 5 people correctly say who receives the warning |
+| U6 | The 5 calls double as **usability sessions** over WhatsApp video: the phone screen plus the Bangla PDF | (in the calls) | Report raw times and completions for n = 5. Not "80%", which is meaningless at n = 5 |
+
+**About 8.5 days.** The audit's 20 days includes items that are cut: school and market distances (patchy rural map data), the "match my field report" view, and Bangla for the whole interface. They go on the roadmap.
+
+**Fit with the calendar:**
+- U1–U3 run 21–27 Dec, alongside `/discover` screens 1, 2 and 4.
+- U4–U5 run 28 Dec – 3 Jan. **F2 (track 114) moves to "if time allows".**
+- **Booth demo:** after the 20-second discovery script, add 15 seconds: "This is what an upazila officer gets", then the phone screen, then hand over the Bangla page.
+
 **First action:** write the F1–F4 protocols into `docs/VALIDATION.md` and commit them before running anything.
