@@ -23,11 +23,11 @@ export function RiskLegend({ mode = "risk" }: { mode?: "risk" | "outcome" }) {
     <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-muted-foreground">
       <span className="inline-flex items-center gap-1.5">
         <AlertTriangle className="h-3.5 w-3.5" style={{ color: TIER_COLOR.warning_eligible }} />
-        <Swatch color={TIER_COLOR.warning_eligible} /> Warning-eligible (needs official approval)
+        <Swatch color={TIER_COLOR.warning_eligible} /> Highest: a warning may be drafted; a named official must approve
       </span>
       <span className="inline-flex items-center gap-1.5">
         <Eye className="h-3.5 w-3.5" style={{ color: "#c98500" }} />
-        <Swatch color={TIER_COLOR.watch} /> Watch: top 20 by calibrated risk
+        <Swatch color={TIER_COLOR.watch} /> Watch: the rest of the top 20 (inspect)
       </span>
       <span className="inline-flex items-center gap-1.5">
         <Radar className="h-3.5 w-3.5" />

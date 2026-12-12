@@ -104,7 +104,7 @@ export default function Home() {
             </p>
           </div>
           <Button asChild variant="outline">
-            <Link href="/about#evidence">
+            <Link href="/evidence#evidence">
               Full results <ArrowRight className="h-4 w-4" />
             </Link>
           </Button>
@@ -188,7 +188,7 @@ export default function Home() {
             </Link>
           </Button>
           <Button asChild size="lg" variant="outline">
-            <Link href="/about">Read the method</Link>
+            <Link href="/evidence">Read the method</Link>
           </Button>
         </div>
       </section>

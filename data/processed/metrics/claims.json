@@ -1,5 +1,17 @@
 [
   {
+    "claim": "More than half of apparent 28-day bank retreats of 40 m or more are gone six months later",
+    "status": "Measured",
+    "value": "56.4% (14,711 of 26,099), 2015–2025; monsoon 61.1% (5,666 of 9,276), dry season 53.8% (9,045 of 16,823)",
+    "how": "Labels for every transect and forecast date (data/labels/labels_all.parquet); monsoon = forecast month Jun–Oct"
+  },
+  {
+    "claim": "Why the retreat comes back (flooding, tracing noise, real temporary movement)",
+    "status": "Target",
+    "value": "–",
+    "how": "F1 decomposition against protected control stretches, run once (docs/VALIDATION.md)"
+  },
+  {
     "claim": "Radar bank lines match Sentinel-2 within a median of 20 m",
     "status": "Measured",
     "value": "median 20 m, 90th pct 499 m over 7912 transect comparisons in 16 S1/S2 pairs (≤2 days apart, independent of the geolocation fit); IoU median 0.71 vs optical active channel, 0.38 vs open water only",
@@ -16,6 +28,18 @@
     "status": "Measured",
     "value": "P@20 42.3% vs 4.1%; difference +38.2 pts (95% CI +30.6 to +46.7), 65 forecast dates",
     "how": "Temporal hold-out, moving-block bootstrap over forecast dates"
+  },
+  {
+    "claim": "Model ties or beats persistence on almost every test date",
+    "status": "Measured",
+    "value": "tied or beat on 64 of 65 dates (lost on 2025-10-17, 5 vs 6); mean hits 8.46 vs 0.82 of 20",
+    "how": "Hits in the top 20 per test date, from the same scored-once evaluation"
+  },
+  {
+    "claim": "Replay day: the 20 places listed after the 12 Jul 2023 pass",
+    "status": "Measured",
+    "value": "9 of 20 lost ≥ 40 m by the target pass (2023-08-05); persistence 0 of 20",
+    "how": "Same evaluation; an ordinary test day, chosen as an example (best day 2023-06-06: 20 of 20)"
   },
   {
     "claim": "Model beats persistence on the downstream half of the reach",

@@ -51,3 +51,16 @@ export function segmentLabel(id: string) {
   const [bank, ch] = id.split("-");
   return `${bank === "W" ? "West" : "East"} bank, km ${(Number(ch) / 1000).toFixed(1)}`;
 }
+
+/** U3: tier words, never percentages, on every screen officials see. There is no "LOW" tier:
+ *  a place that isn't on the list is "not on the list", which doesn't mean safe. */
+export const TIER_WORD: Record<string, string> = {
+  warning_eligible: "Highest",
+  watch: "Watch",
+  monitor: "Monitor (retreat on this pass)",
+  none: "Not on the list",
+};
+export const TIER_WORD_BN: Record<string, string> = {
+  warning_eligible: "সবচেয়ে বেশি ঝুঁকি",
+  watch: "নজরে রাখুন",
+};

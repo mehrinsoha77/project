@@ -32,9 +32,94 @@ def _ece(rel: list[dict]) -> float:
     return sum(r["n"] * abs(r["mean_pred"] - r["observed"]) for r in rel) / n if n else float("nan")
 
 
+REPLAY_DATE = "2023-07-12"   # an ordinary test day, the one /discover/2 replays (not the worst, not the best)
+MONSOON_MONTHS = (6, 7, 8, 9, 10)  # the same months as src/models/metrics.py
+
+
+def _share(n: int, k: int) -> dict:
+    return dict(n=int(n), back=int(k), pct=round(100 * k / n, 1) if n else None)
+
+
+def finding() -> dict | None:
+    """The 56%: of apparent 28-day retreats >= 40 m, the share no longer present six months later."""
+    path = config.LABELS_DIR / "labels_all.parquet"
+    if not path.exists():
+        return None
+    import pandas as pd
+    L = pd.read_parquet(path, columns=["forecast_date", "window_retreat_m", "permanent_retreat_m"])
+    seen = L.window_retreat_m >= 40
+    back = seen & (L.permanent_retreat_m < 40)
+    mon = L.forecast_date.dt.month.isin(MONSOON_MONTHS)
+    years = L.forecast_date.dt.year
+    return dict(all=_share(seen.sum(), back.sum()),
+                monsoon=_share((seen & mon).sum(), (back & mon).sum()),
+                dry=_share((seen & ~mon).sum(), (back & ~mon).sum()),
+                years=[int(years.min()), int(years.max())], threshold_m=40, window_days=28, after_months=6,
+                source="data/labels/labels_all.parquet: window_retreat_m >= 40, back = permanent_retreat_m < 40; "
+                       "monsoon = forecast month Jun-Oct")
+
+
+def test_days() -> dict | None:
+    """Hits out of 20 per test date, from the evaluation that scored the test years once (test_results.json)."""
+    tr = _load("test_results")
+    if not tr:
+        return None
+    k = config.TOP_K
+    rows = [dict(date=r["date"], model=round(r["model"] * k), usual=round(r["baseline"] * k))
+            for r in tr["temporal"]["M1_minus_B0"]["per_date"]]
+    n = len(rows)
+    lost = [r for r in rows if r["model"] < r["usual"]]
+    best = max(rows, key=lambda r: (r["model"], r["date"]))
+    return dict(k=k, n=n, rows=rows, best=best,
+                mean_model=round(sum(r["model"] for r in rows) / n, 2),
+                mean_usual=round(sum(r["usual"] for r in rows) / n, 2),
+                tied_or_beat=n - len(lost), lost=lost,
+                source="data/processed/metrics/test_results.json, temporal.M1_minus_B0.per_date (x 20)")
+
+
+def replay() -> dict | None:
+    days = test_days()
+    if not days:
+        return None
+    row = next((r for r in days["rows"] if r["date"] == REPLAY_DATE), None)
+    if row is None:
+        return None
+    pred = config.ROOT / "app" / "public" / "data" / "predictions" / f"{REPLAY_DATE}.json"
+    target = None
+    if pred.exists():
+        target = next((p.get("target") for p in json.loads(pred.read_text()) if p.get("target")), None)
+    return dict(date=REPLAY_DATE, target=target, k=days["k"], model=row["model"], usual=row["usual"])
+
+
+def f1_status() -> dict:
+    p = config.PROCESSED / "f1_decomposition.json"
+    if not p.exists():
+        return dict(run=False)
+    d = json.loads(p.read_text())
+    cats = ["flooding_pct", "noise_pct", "real_temporary_pct", "unexplained_pct"]
+    vals = {c: d[c]["value"] for c in cats if isinstance(d.get(c), dict) and "value" in d[c]}
+    return dict(run=True, values=vals, largest=max(vals, key=vals.get) if vals else None)
+
+
 def ledger() -> list[dict]:
     mv, tr, tm = _load("mask_validation"), _load("test_results"), _load("timing")
     out = []
+
+    f = finding()
+    if f:
+        a, m, d = f["all"], f["monsoon"], f["dry"]
+        out.append(dict(claim="More than half of apparent 28-day bank retreats of 40 m or more are gone six months later",
+                        status="Measured",
+                        value=(f"{a['pct']}% ({a['back']:,} of {a['n']:,}), {f['years'][0]}–{f['years'][1]}; "
+                               f"monsoon {m['pct']}% ({m['back']:,} of {m['n']:,}), dry season {d['pct']}% "
+                               f"({d['back']:,} of {d['n']:,})"),
+                        how="Labels for every transect and forecast date (data/labels/labels_all.parquet); "
+                            "monsoon = forecast month Jun–Oct"))
+    f1 = f1_status()
+    out.append(dict(claim="Why the retreat comes back (flooding, tracing noise, real temporary movement)",
+                    status="Measured" if f1["run"] else "Target",
+                    value=(", ".join(f"{k} {v:.1f}%" for k, v in f1["values"].items()) if f1["run"] else "–"),
+                    how="F1 decomposition against protected control stretches, run once (docs/VALIDATION.md)"))
 
     if mv:
         ok = mv["bank_error_median_m"] <= 20.0
@@ -64,6 +149,21 @@ def ledger() -> list[dict]:
                                f"difference {d['mean']*100:+.1f} pts (95% CI {d['lo']*100:+.1f} to {d['hi']*100:+.1f}), "
                                f"{d['n_dates']} forecast dates"),
                         how="Temporal hold-out, moving-block bootstrap over forecast dates"))
+        days, rp = test_days(), replay()
+        lost = "; ".join(f"lost on {r['date']}, {r['model']} vs {r['usual']}" for r in days["lost"]) or "never lost"
+        out.append(dict(claim="Model ties or beats persistence on almost every test date",
+                        status="Measured" if days["tied_or_beat"] >= days["n"] - 1 else "Not met",
+                        value=(f"tied or beat on {days['tied_or_beat']} of {days['n']} dates ({lost}); "
+                               f"mean hits {days['mean_model']} vs {days['mean_usual']} of {days['k']}"),
+                        how="Hits in the top 20 per test date, from the same scored-once evaluation"))
+        if rp:
+            b = days["best"]
+            out.append(dict(claim="Replay day: the 20 places listed after the 12 Jul 2023 pass",
+                            status="Measured",
+                            value=(f"{rp['model']} of {rp['k']} lost ≥ 40 m by the target pass ({rp['target']}); "
+                                   f"persistence {rp['usual']} of {rp['k']}"),
+                            how=(f"Same evaluation; an ordinary test day, chosen as an example "
+                                 f"(best day {b['date']}: {b['model']} of {days['k']})")))
         s = tr["spatial"]
         ds = s["M1_minus_B0"]["all_dates"]
         out.append(dict(claim="Model beats persistence on the downstream half of the reach",
@@ -120,14 +220,16 @@ status here is **Measured**. Every number v2.0 asserted without an experiment
 is **Dropped**. A measured miss is **Not met** and stays visible.
 
 This file is generated by `python -m src.claims` from
-`data/processed/metrics/*.json`; do not edit the table by hand.
+`data/processed/metrics/*.json` and `data/labels/labels_all.parquet`;
+do not edit the table by hand.
 
 """
 
 FOOTER = """
 
 **Words that never appear in the pitch:** "world-first", "Newton-level",
-"100% works", "unbreakable".
+"100% works", "unbreakable", "invincible", "compliant", and "safe" (except
+in the line "not being on the list doesn't mean safe").
 
 Sources for context figures used in the README (not NadiNet measurements):
 see the *Sources* section of the README.

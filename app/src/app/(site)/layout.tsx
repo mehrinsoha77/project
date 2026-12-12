@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import "leaflet/dist/leaflet.css";
-import "./globals.css";
+import "../globals.css";
 import { SiteHeader } from "@/components/SiteHeader";
 
 export const metadata: Metadata = {
@@ -34,7 +34,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <footer className="mt-16 border-t py-8 text-xs text-muted-foreground">
           <div className="container flex flex-col gap-2 sm:flex-row sm:justify-between">
             <p>
-              NadiNet v3.0 · Advisory decision support. The absence of an alert does not mean a bank is safe.
+              NadiNet v3.0 · Advisory decision support. Not being on the list doesn&apos;t mean safe.{" "}
+              <a href="/evidence" className="font-medium text-foreground underline underline-offset-4">
+                Evidence: how it was tested →
+              </a>
             </p>
             <p>
               Contains modified Copernicus Sentinel data (2015–2025), processed by NadiNet. MIT-licensed code.

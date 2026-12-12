@@ -22,10 +22,10 @@ for a judge to remember this, cut it.
 - **Until F1 is run,** the clause is "…comes back".
 
 ## Where each part is earned
-| Part | Earned by | Status (12 Dec 2026) |
+| Part | Earned by | Status (updated 12 Dec 2026, after the v2 build) |
 |---|---|---|
-| Bangla list, phone and paper | U2, U4, U1/U1b; native-speaker proofreading | Not built |
+| Bangla list, phone and paper | U2, U4, U1/U1b; native-speaker proofreading | Built (`/today`, brief, notice); every Bangla string DRAFT until the native review; village names unverified (U1b) |
 | "more than half … comes back" | 56.4% from `labels_all.parquet` (26,099 cases) | Measured |
 | The F1 clause | F1 decomposition, run once on 18 Dec | Protocol committed; not run |
 | "about 8 of every 20 … under 1" | Test years 2023–25, scored once (P@20 42.3% vs 4.1%) | Measured |
-| "named official approves" | `src/alerts/send_alert.py` approval gate; U5 | Gate built; U5 screen not built |
+| "named official approves" | `src/alerts/send_alert.py` approval gate; U5 | Gate built; U5 chain shown on Dashboard → Warnings (`/who` screen not built) |

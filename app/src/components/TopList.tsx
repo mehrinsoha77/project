@@ -2,7 +2,7 @@
 
 import { AlertTriangle, Eye } from "lucide-react";
 import type { Prediction } from "@/lib/api";
-import { cn, pct, segmentLabel, signedMetres } from "@/lib/utils";
+import { cn, segmentLabel, signedMetres, TIER_WORD, TIER_WORD_BN } from "@/lib/utils";
 import { OUTCOME_COLOR } from "@/components/RiskLegend";
 
 type Props = {
@@ -31,7 +31,7 @@ export function TopList({ preds, selected, onSelect, revealed = false, rankKey =
               <span className="min-w-0 flex-1">
                 <span className="flex items-center gap-1.5 text-sm font-medium">
                   {rankKey === "rank" && p.tier === "warning_eligible" ? (
-                    <AlertTriangle className="h-3.5 w-3.5 shrink-0 text-status-critical" aria-label="Warning-eligible" />
+                    <AlertTriangle className="h-3.5 w-3.5 shrink-0 text-status-critical" aria-label="Highest" />
                   ) : rankKey === "rank" ? (
                     <Eye className="h-3.5 w-3.5 shrink-0 text-[#c98500]" aria-label="Watch" />
                   ) : null}
@@ -41,7 +41,12 @@ export function TopList({ preds, selected, onSelect, revealed = false, rankKey =
                 {rankKey === "b0_rank" && <span className="block text-[11px] text-muted-foreground">retreat in last 12 weeks: {signedMetres(p.ret84)}</span>}
               </span>
               <span className="shrink-0 text-right">
-                <span className="block text-sm font-semibold tabular">{rankKey === "rank" ? pct(p.p) : signedMetres(p.ret84)}</span>
+                <span className={cn("block text-sm font-semibold", rankKey === "rank" && p.tier === "warning_eligible" && "text-status-critical")}>
+                  {rankKey === "rank" ? TIER_WORD[p.tier] ?? p.tier : <span className="tabular">{signedMetres(p.ret84)}</span>}
+                </span>
+                {rankKey === "rank" && TIER_WORD_BN[p.tier] && (
+                  <span className="block text-[11px] text-muted-foreground" lang="bn">{TIER_WORD_BN[p.tier]}</span>
+                )}
                 {outcome ? (
                   <span className="inline-flex items-center gap-1 text-[11px]">
                     <span className="inline-block h-2 w-2 rounded-full" style={{ background: OUTCOME_COLOR[outcome] }} />

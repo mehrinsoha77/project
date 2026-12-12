@@ -4,7 +4,8 @@
   "note": "Written by Claude. Every string must be reviewed by a native speaker from the reach (3 full days) before printing or user sessions. Set status to REVIEWED and fill reviewed_by/reviewed_on only after that review.",
   "reviewed_by": null,
   "reviewed_on": null,
-  "reasons_note": "A reason string may join several parts with '; '. Split on '; ', translate each part, and join the Bangla parts with '; '. A part matching no pattern is a bug: gen_brief.py refuses to print it."
+  "reasons_note": "A reason string may join several parts with '; '. Split on '; ', translate each part, and join the Bangla parts with '; '. A part matching no pattern is a bug: gen_brief.py refuses to print it.",
+  "genitive_note": "{place_of} is the place name in the genitive, made by scripts/gen_notice.py: +র after a vowel or vowel sign, +ের after a consonant (গোহালিয়াবাড়ীর, ... ইউনিয়নের). Check every generated headline in review."
  },
  "digits": "০১২৩৪৫৬৭৮৯",
  "months": [
@@ -47,7 +48,7 @@
   "union.suffix": "ইউনিয়ন",
   "today.list.h2": "আগে যাবেন এই {n}টি জায়গায়",
   "place.village": "{village}, {bank}",
-  "place.km": "কিমি {km}, {bank}",
+  "place.km": "{union}, কিমি {km}, {bank}",
   "bank.W": "পশ্চিম তীর",
   "bank.E": "পূর্ব তীর",
   "tier.high": "সবচেয়ে বেশি ঝুঁকি",
@@ -159,7 +160,7 @@
   "brief.phone.missing": "[ফোন নম্বর এখনো যোগ হয়নি]",
   "brief.qr.missing": "QR: ওয়েব ঠিকানা এখনো ঠিক হয়নি",
   "brief.more": "আরও জায়গা পরের পাতায়",
-  "notice.h1": "{place}-এর নদীতীরে ভাঙনের ঝুঁকি বেশি",
+  "notice.h1": "{place_of} নদীতীরে ভাঙনের ঝুঁকি বেশি",
   "notice.a1": "মালামাল ও গবাদিপশু সরানোর প্রস্তুতি নিন",
   "notice.a2": "তীরের কিনারা থেকে দূরে থাকুন",
   "notice.a3": "ইউনিয়ন পরিষদের নির্দেশনা মেনে চলুন",
@@ -168,9 +169,25 @@
   "notice.listen": "শুনতে স্ক্যান করুন",
   "notice.call": "অথবা ফোন করুন: {phone}",
   "notice.report": "ভাঙন দেখলে জানান: {phone}",
-  "notice.caution": "অন্য জায়গাও ভাঙতে পারে — তীরের কাছে সাবধান থাকুন।",
+  "notice.caution": "অন্য জায়গাও ভাঙতে পারে — তীরের কাছে সাবধান থাকুন",
   "notice.demo": "উদাহরণ — পুরনো তথ্য ({date}), আসল সতর্কবার্তা নয়",
-  "notice.notapproved": "এই সতর্কবার্তা অনুমোদিত হয়নি, তাই নোটিশ তৈরি হবে না।"
+  "notice.notapproved": "এই সতর্কবার্তা অনুমোদিত হয়নি, তাই নোটিশ তৈরি হবে না।",
+  "map.north": "উ",
+  "map.km": "১ কিমি",
+  "map.bridge": "সেতু",
+  "map.caption": "আনুমানিক অবস্থান",
+  "brief.draftnote": "খসড়া — ভাষা যাচাই বাকি",
+  "brief.footer": "NadiNet · pass {pass_id} · printed {printed} · page {i}/{n}",
+  "brief.demo": "উদাহরণ — পুরনো তথ্য, আসল তালিকা নয়",
+  "place.unverified.note": "গ্রামের নাম এখনো যাচাই হয়নি — ইউনিয়ন ও কিলোমিটার দেখানো হলো",
+  "map.river": "নদী",
+  "brief.verystale": "সতর্কতা: এই তালিকা {n} দিন পুরনো",
+  "notice.qr.missing": "QR: শোনার লিংক এখনো ঠিক হয়নি",
+  "notice.phone.missing": "[নম্বর এখনো যোগ হয়নি]",
+  "notice.river": "নদী",
+  "notice.draft": "খসড়া — ভাষা যাচাই বাকি",
+  "notice.refuse.unapproved": "এই সতর্কবার্তা অনুমোদিত হয়নি, তাই নোটিশ তৈরি হবে না।",
+  "notice.refuse.unverified": "গ্রামের নাম যাচাই হয়নি, তাই নোটিশ তৈরি হবে না।"
  },
  "reasons": {
   "r.ret28": {

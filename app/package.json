@@ -5,6 +5,7 @@
   "description": "NadiNet dashboard: Sentinel-1 bank monitoring and 28-day erosion risk for the Jamuna",
   "scripts": {
     "dev": "next dev -p 3000",
+    "prebuild": "python3 ../scripts/gen_today.py",
     "build": "next build",
     "start": "next start -p 3000",
     "lint": "next lint",

@@ -1,0 +1,368 @@
+{
+ "pass_date": "2023-07-12",
+ "pass_id": "20230712_S1A",
+ "asof": "2023-07-14",
+ "freshness": "fresh",
+ "demo": true,
+ "n_listed": 20,
+ "unions": [
+  {
+   "union": "Chandan Baisha",
+   "slug": "chandan-baisha",
+   "code": "01",
+   "upazila": "Sariakandi",
+   "n": 0
+  },
+  {
+   "union": "Kamalpur",
+   "slug": "kamalpur",
+   "code": "02",
+   "upazila": "Sariakandi",
+   "n": 0
+  },
+  {
+   "union": "Gosainbari",
+   "slug": "gosainbari",
+   "code": "03",
+   "upazila": "Dhunat",
+   "n": 0
+  },
+  {
+   "union": "Bhandarbari",
+   "slug": "bhandarbari",
+   "code": "04",
+   "upazila": "Dhunat",
+   "n": 0
+  },
+  {
+   "union": "Maijbari",
+   "slug": "maijbari",
+   "code": "05",
+   "upazila": "Kazipur",
+   "n": 0
+  },
+  {
+   "union": "Kazipur",
+   "slug": "kazipur",
+   "code": "06",
+   "upazila": "Kazipur",
+   "n": 0
+  },
+  {
+   "union": "Kazipur Paurashava",
+   "slug": "kazipur-paurashava",
+   "code": "07",
+   "upazila": "Kazipur",
+   "n": 0
+  },
+  {
+   "union": "Gandail",
+   "slug": "gandail",
+   "code": "08",
+   "upazila": "Kazipur",
+   "n": 0
+  },
+  {
+   "union": "Ratankandi",
+   "slug": "ratankandi",
+   "code": "09",
+   "upazila": "Sirajganj Sadar",
+   "n": 0
+  },
+  {
+   "union": "Subhagachha",
+   "slug": "subhagachha",
+   "code": "10",
+   "upazila": "Kazipur",
+   "n": 0
+  },
+  {
+   "union": "Chhangachha",
+   "slug": "chhangachha",
+   "code": "11",
+   "upazila": "Sirajganj Sadar",
+   "n": 0
+  },
+  {
+   "union": "Khoksabari",
+   "slug": "khoksabari",
+   "code": "12",
+   "upazila": "Sirajganj Sadar",
+   "n": 0
+  },
+  {
+   "union": "Kaoakola",
+   "slug": "kaoakola",
+   "code": "13",
+   "upazila": "Sirajganj Sadar",
+   "n": 0
+  },
+  {
+   "union": "Sirajganj Paurashava",
+   "slug": "sirajganj-paurashava",
+   "code": "14",
+   "upazila": "Sirajganj Sadar",
+   "n": 1
+  },
+  {
+   "union": "Kalia Haripur",
+   "slug": "kalia-haripur",
+   "code": "15",
+   "upazila": "Sirajganj Sadar",
+   "n": 0
+  },
+  {
+   "union": "Saidabad",
+   "slug": "saidabad",
+   "code": "16",
+   "upazila": "Sirajganj Sadar",
+   "n": 1
+  },
+  {
+   "union": "Rajapur",
+   "slug": "rajapur",
+   "code": "17",
+   "upazila": "Belkuchi",
+   "n": 0
+  },
+  {
+   "union": "Belkuchi",
+   "slug": "belkuchi",
+   "code": "18",
+   "upazila": "Belkuchi",
+   "n": 0
+  },
+  {
+   "union": "Belkuchi Paurashava",
+   "slug": "belkuchi-paurashava",
+   "code": "19",
+   "upazila": "Belkuchi",
+   "n": 0
+  },
+  {
+   "union": "Daulatpur",
+   "slug": "daulatpur",
+   "code": "20",
+   "upazila": "Belkuchi",
+   "n": 0
+  },
+  {
+   "union": "Sadia Chandpur",
+   "slug": "sadia-chandpur",
+   "code": "21",
+   "upazila": "Chauhali",
+   "n": 0
+  },
+  {
+   "union": "Khukni",
+   "slug": "khukni",
+   "code": "22",
+   "upazila": "Shahjadpur",
+   "n": 0
+  },
+  {
+   "union": "Jalalpur",
+   "slug": "jalalpur",
+   "code": "23",
+   "upazila": "Shahjadpur",
+   "n": 1
+  },
+  {
+   "union": "Kaijuri",
+   "slug": "kaijuri",
+   "code": "24",
+   "upazila": "Shahjadpur",
+   "n": 1
+  },
+  {
+   "union": "Porjana",
+   "slug": "porjana",
+   "code": "25",
+   "upazila": "Shahjadpur",
+   "n": 0
+  },
+  {
+   "union": "Gala",
+   "slug": "gala",
+   "code": "26",
+   "upazila": "Shahjadpur",
+   "n": 0
+  },
+  {
+   "union": "Karnibari",
+   "slug": "karnibari",
+   "code": "27",
+   "upazila": "Sariakandi",
+   "n": 0
+  },
+  {
+   "union": "Bohail",
+   "slug": "bohail",
+   "code": "28",
+   "upazila": "Sariakandi",
+   "n": 0
+  },
+  {
+   "union": "Satpoa",
+   "slug": "satpoa",
+   "code": "29",
+   "upazila": "Sarishabari",
+   "n": 0
+  },
+  {
+   "union": "Mansur Nagar",
+   "slug": "mansur-nagar",
+   "code": "30",
+   "upazila": "Kazipur",
+   "n": 0
+  },
+  {
+   "union": "Char Girish",
+   "slug": "char-girish",
+   "code": "31",
+   "upazila": "Kazipur",
+   "n": 1
+  },
+  {
+   "union": "Pogaldigha",
+   "slug": "pogaldigha",
+   "code": "32",
+   "upazila": "Sarishabari",
+   "n": 0
+  },
+  {
+   "union": "Aona",
+   "slug": "aona",
+   "code": "33",
+   "upazila": "Sarishabari",
+   "n": 0
+  },
+  {
+   "union": "Pingna",
+   "slug": "pingna",
+   "code": "34",
+   "upazila": "Sarishabari",
+   "n": 0
+  },
+  {
+   "union": "Jhawail",
+   "slug": "jhawail",
+   "code": "35",
+   "upazila": "Gopalpur",
+   "n": 0
+  },
+  {
+   "union": "Arjuna",
+   "slug": "arjuna",
+   "code": "36",
+   "upazila": "Bhuapur",
+   "n": 0
+  },
+  {
+   "union": "Hemnagar",
+   "slug": "hemnagar",
+   "code": "37",
+   "upazila": "Gopalpur",
+   "n": 0
+  },
+  {
+   "union": "Falda",
+   "slug": "falda",
+   "code": "38",
+   "upazila": "Bhuapur",
+   "n": 0
+  },
+  {
+   "union": "Gabsara",
+   "slug": "gabsara",
+   "code": "39",
+   "upazila": "Bhuapur",
+   "n": 0
+  },
+  {
+   "union": "Bhuapur Paurashava",
+   "slug": "bhuapur-paurashava",
+   "code": "40",
+   "upazila": "Bhuapur",
+   "n": 0
+  },
+  {
+   "union": "Gobindasi",
+   "slug": "gobindasi",
+   "code": "41",
+   "upazila": "Bhuapur",
+   "n": 0
+  },
+  {
+   "union": "Nikrail",
+   "slug": "nikrail",
+   "code": "42",
+   "upazila": "Bhuapur",
+   "n": 0
+  },
+  {
+   "union": "Gohaliabari",
+   "slug": "gohaliabari",
+   "code": "43",
+   "upazila": "Kalihati",
+   "n": 5
+  },
+  {
+   "union": "Kakua",
+   "slug": "kakua",
+   "code": "44",
+   "upazila": "Tangail Sadar",
+   "n": 4
+  },
+  {
+   "union": "Hugra",
+   "slug": "hugra",
+   "code": "45",
+   "upazila": "Tangail Sadar",
+   "n": 1
+  },
+  {
+   "union": "Katuli",
+   "slug": "katuli",
+   "code": "46",
+   "upazila": "Tangail Sadar",
+   "n": 5
+  },
+  {
+   "union": "Mahamudnagar",
+   "slug": "mahamudnagar",
+   "code": "47",
+   "upazila": "Tangail Sadar",
+   "n": 0
+  },
+  {
+   "union": "Silimpur",
+   "slug": "silimpur",
+   "code": "48",
+   "upazila": "Tangail Sadar",
+   "n": 0
+  },
+  {
+   "union": "Deoli",
+   "slug": "deoli",
+   "code": "49",
+   "upazila": "Delduar",
+   "n": 0
+  },
+  {
+   "union": "Bhara",
+   "slug": "bhara",
+   "code": "50",
+   "upazila": "Nagarpur",
+   "n": 0
+  },
+  {
+   "union": "Elasin",
+   "slug": "elasin",
+   "code": "51",
+   "upazila": "Delduar",
+   "n": 0
+  }
+ ],
+ "base_url_set": false
+}
