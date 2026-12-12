@@ -233,3 +233,44 @@ run without `--rerun-reason`.
   Categories are never merged.
 - **The headline clause** (`docs/FINAL_GOAL.md`) is chosen by the **largest** category. If the 95% CIs of the two largest
   overlap, the clause names both.
+
+### F5: does the finding hold on a second reach of the Jamuna? (run once, after F1; must be in the ledger before the deck is final)
+
+**Why the reach in the request was replaced.** The request named "Sirajganj to Bhuapur, ~40 km, 20 segments".
+- **It isn't a second reach.** Sirajganj town (24.460 N, 89.705 E) and Bhuapur (24.458 N, 89.867 E; Wikipedia) are at the same
+  latitude, about 16 km apart *across* the river, and both lie inside the main reach (24.09–24.85 N, 89.56–89.98 E).
+- **The size doesn't add up.** 20 segments of 200 m is 4 km, not 40 km.
+- **Run as written,** it would re-measure data that F1 already uses. It wouldn't be a generalization test.
+
+**Reach (pre-registered; the team confirms it in a commit before the run):** the Jamuna **upstream** of the main reach, from its
+northern edge at 24.85 N to 25.20 N (towards Bahadurabad Ghat). That's about 40 km, imaged by the same track 150.
+- **Transects:** the same code and spacing (`src/banks/transects.py`, 200 m), which gives about 200 per bank. **All of them are used**,
+  not a sample of 20.
+- **Downstream alternative:** if the team chooses the reach below the main one (23.90–24.09 N, to the Padma confluence), that
+  choice is committed before any mask is processed there.
+
+**Data and labels:**
+- **Passes:** the track-150 passes from 1 May 2023 to 30 Jun 2024. That covers the 24-day start window, the 28-day target and the 180-day permanence window.
+- **Forecast dates:** June–November 2023 (one monsoon season, as requested).
+- **Labels:** the same rules as the main reach (R and P, threshold 40 m, `src/labels/make_labels.py`). The same geolocation
+  correction and mask settings, unchanged.
+
+**Measurement:**
+- **The came-back share:** came-back events ÷ events.
+- **The F1 decomposition, with the same code.** Unless the second reach has its own pre-listed protected stretch, the **noise
+  rates q[s,c] are taken from the main reach's controls for the same forecast dates**. That assumes the tracing noise per row is
+  similar on both reaches, and the report says so.
+
+**Prediction, fixed now:** the second reach's **flooding + noise share** is within **±10 percentage points** of the main reach's
+flooding + noise share **for the same forecast dates (June–November 2023)**. The came-back shares are also reported side by side.
+
+**Decision:**
+- **Within ±10 points:** "the finding held on a second reach of the Jamuna" is earned.
+  "Generalizes to braided rivers" is **not** earned: two reaches of one river aren't braided rivers in general.
+- **Outside ±10 points:** the claim becomes "the finding holds on one reach of the Jamuna; a second reach showed [X]%."
+
+**Output:** `data/processed/f5_generalization.json`, logged in `data/processed/metrics/f5_runs.log`. Runs once.
+
+**Feasibility:** it needs the S1 GRD scenes from the Requester Pays bucket (the team's AWS credentials) and the pipeline run
+on the new reach. At about 112 s per pass for about 35 passes, that's roughly 1–2 hours of processing plus downloads.
+Not started on 12 Dec 2026.
