@@ -1,0 +1,265 @@
+{
+ "_meta": {
+  "status": "DRAFT",
+  "note": "Written by Claude. Every string must be reviewed by a native speaker from the reach (3 full days) before printing or user sessions. Set status to REVIEWED and fill reviewed_by/reviewed_on only after that review.",
+  "reviewed_by": null,
+  "reviewed_on": null,
+  "reasons_note": "A reason string may join several parts with '; '. Split on '; ', translate each part, and join the Bangla parts with '; '. A part matching no pattern is a bug: gen_brief.py refuses to print it."
+ },
+ "digits": "০১২৩৪৫৬৭৮৯",
+ "months": [
+  "জানুয়ারি",
+  "ফেব্রুয়ারি",
+  "মার্চ",
+  "এপ্রিল",
+  "মে",
+  "জুন",
+  "জুলাই",
+  "আগস্ট",
+  "সেপ্টেম্বর",
+  "অক্টোবর",
+  "নভেম্বর",
+  "ডিসেম্বর"
+ ],
+ "strings": {
+  "app.name": "নদীনেট",
+  "nav.back": "পেছনে",
+  "nav.skip": "মূল অংশে যান",
+  "sheet.close": "বন্ধ করুন",
+  "lang.label": "ভাষা",
+  "demo.banner": "ডেমো — পুরনো তথ্য ({date})। কিছুই কাউকে পাঠানো হবে না।",
+  "draft.banner": "খসড়া — ভাষা এখনো যাচাই হয়নি",
+  "fresh.pass": "স্যাটেলাইট পাস: {date}",
+  "fresh.next": "পরের আপডেট: আনুমানিক {date}",
+  "stale.banner": "এই তালিকা {n} দিন পুরনো। নতুন স্যাটেলাইট ছবি এখনো আসেনি; পরের ছবি আনুমানিক {date}।",
+  "verystale.banner": "সতর্কতা: এই তালিকা {n} দিন পুরনো। নদী এর মধ্যে বদলে থাকতে পারে — শুধু এর ওপর ভরসা করবেন না।",
+  "expired.banner": "এই তালিকার মেয়াদ শেষ ({date} পর্যন্ত ছিল)।",
+  "expired.tier": "মেয়াদ শেষ",
+  "offline.banner": "ইন্টারনেট নেই। {date}-এর জমা রাখা তালিকা দেখানো হচ্ছে।",
+  "loading": "তালিকা আনা হচ্ছে…",
+  "slow": "নেটওয়ার্ক ধীর। একটু অপেক্ষা করুন, বা পরে আবার চেষ্টা করুন।",
+  "retry": "আবার চেষ্টা করুন",
+  "error.list": "তালিকা খোলা যায়নি।",
+  "error.call": "সমস্যা থাকলে ফোন করুন: {phone}",
+  "today.h1": "এই পক্ষে আগে কোথায় যাবেন",
+  "today.union.label": "ইউনিয়ন বেছে নিন",
+  "today.union.option": "{union}, {upazila}",
+  "union.suffix": "ইউনিয়ন",
+  "today.list.h2": "আগে যাবেন এই {n}টি জায়গায়",
+  "place.village": "{village}, {bank}",
+  "place.km": "কিমি {km}, {bank}",
+  "bank.W": "পশ্চিম তীর",
+  "bank.E": "পূর্ব তীর",
+  "tier.high": "সবচেয়ে বেশি ঝুঁকি",
+  "tier.watch": "নজরে রাখুন",
+  "today.map.h2": "মানচিত্র",
+  "today.map.caption": "আনুমানিক অবস্থান। নম্বর তালিকার সাথে মিলবে।",
+  "today.share": "তালিকা পাঠান / প্রিন্ট করুন",
+  "today.share.title": "তালিকা পাঠান বা প্রিন্ট করুন",
+  "today.share.pdf": "PDF ব্রিফ খুলুন",
+  "today.share.csv": "CSV নামান",
+  "today.share.link": "লিংক পাঠান",
+  "today.share.copied": "লিংক কপি হয়েছে",
+  "today.share.offline": "লিংক পাঠাতে ইন্টারনেট লাগবে",
+  "today.field": "মাঠের খবর দিন",
+  "today.empty.h": "এই পক্ষে {union}-এর কোনো জায়গা তালিকায় নেই।",
+  "today.empty.body": "তালিকায় না থাকার মানে নিরাপদ নয়। তীরে ভাঙন দেখলে মাঠের খবর দিন।",
+  "today.empty.link": "পাশের ইউনিয়নের তালিকা →",
+  "today.other.unions": "অন্য ইউনিয়ন",
+  "footer.notsafe": "তালিকায় না থাকার মানে নিরাপদ নয়।",
+  "footer.skill": "পরীক্ষায় (২০২৩–২৫) তালিকার প্রতি ২০টির মধ্যে গড়ে প্রায় ৮টিতে সত্যিই ভাঙন হয়েছে।",
+  "footer.evidence": "প্রমাণ দেখুন →",
+  "sheet.why": "কেন তালিকায়",
+  "sheet.draft": "সতর্কবার্তার খসড়া",
+  "sheet.watchnote": "সতর্কবার্তা শুধু 'সবচেয়ে বেশি ঝুঁকি' জায়গার জন্য।",
+  "sheet.history": "গত ১২ মাসে তীর",
+  "sheet.history.retreat": "১২ মাসে তীর {n} মিটার পিছিয়েছে",
+  "sheet.history.advance": "১২ মাসে তীর {n} মিটার এগিয়েছে",
+  "sheet.history.none": "তথ্য নেই",
+  "who.title": "সতর্কবার্তা",
+  "who.h1": "সতর্কবার্তার খসড়া",
+  "who.sms.label": "এসএমএস বার্তা (বদলাতে পারেন)",
+  "who.sms.count": "{n} অক্ষর · {p}টি এসএমএস অংশ",
+  "who.sms.long": "বার্তাটি {p}টি অংশে যাবে — খরচ বাড়বে। ছোট করুন।",
+  "who.sms.empty": "বার্তা লিখুন",
+  "who.voice.play": "কণ্ঠবার্তা শুনুন",
+  "who.voice.stop": "থামান",
+  "who.roles.h2": "কে কী করবেন",
+  "who.drafter": "খসড়া করেছেন",
+  "who.drafter.you": "আপনি ({role})",
+  "who.role.change": "পদবী বদলান",
+  "who.approver": "অনুমোদন দেবেন",
+  "who.recipients": "যাদের কাছে যাবে",
+  "who.recipients.value": "{union}-এর নিবন্ধিত পরিবার ও স্বেচ্ছাসেবক",
+  "who.recipients.demo": "ডেমো: কোনো ফোন নম্বর নেই",
+  "who.status.h2": "অবস্থা",
+  "who.step.1": "খসড়া",
+  "who.step.2": "অনুমোদনের জন্য পাঠানো",
+  "who.step.3": "অনুমোদিত",
+  "who.step.4": "পাঠানো হয়েছে",
+  "who.send": "অনুমোদনের জন্য পাঠান",
+  "who.sending": "পাঠানো হচ্ছে…",
+  "who.rule": "অনুমোদন ছাড়া কোনো বার্তা কারও কাছে যাবে না।",
+  "who.sent": "পাঠানো হয়েছে। {approver} অনুমোদন দিলে বার্তা যাবে।",
+  "who.offline": "ইন্টারনেট নেই। খসড়া ফোনে জমা আছে; ইন্টারনেট এলে আবার চাপুন।",
+  "who.error": "পাঠানো যায়নি ({code})। খসড়া জমা আছে। আবার চেষ্টা করুন।",
+  "who.expired": "তালিকার মেয়াদ শেষ — নতুন তালিকা এলে খসড়া করুন।",
+  "who.notallowed": "এই জায়গার জন্য সতর্কবার্তা খসড়া করা যায় না — এটি 'সবচেয়ে বেশি ঝুঁকি' তালিকায় নেই।",
+  "who.restored": "আগের খসড়া ফিরিয়ে আনা হয়েছে",
+  "who.back": "তালিকায় ফিরুন",
+  "who.approve": "অনুমোদন করুন",
+  "who.return": "ফেরত পাঠান",
+  "who.reason": "কারণ লিখুন",
+  "who.age": "তালিকার বয়স: {n} দিন",
+  "who.notice": "কমিউনিটি নোটিশ (PDF)",
+  "who.demo.approved": "ডেমো: আসলে কিছু পাঠানো হয়নি।",
+  "role.h": "আপনার পদবী",
+  "role.pio": "পিআইও",
+  "role.uno": "ইউএনও",
+  "role.bwdb": "বাপাউবো প্রকৌশলী",
+  "role.ngo": "এনজিও কর্মকর্তা",
+  "role.up": "ইউপি চেয়ারম্যান বা সদস্য",
+  "role.other": "অন্য",
+  "field.title": "মাঠের খবর",
+  "field.h1": "মাঠের খবর — {union}",
+  "field.intro": "প্রতিটি জায়গা দেখে একটি উত্তর বেছে নিন। ইন্টারনেট না থাকলেও খবর ফোনে জমা থাকবে।",
+  "field.unsent": "{n}টি খবর ফোনে জমা, পাঠানো বাকি",
+  "field.sendnow": "এখন পাঠান",
+  "field.q": "কী দেখলেন?",
+  "field.eroding": "ভাঙছে",
+  "field.stable": "স্থির",
+  "field.notreached": "যেতে পারিনি",
+  "field.note": "মন্তব্য (ইচ্ছা হলে)",
+  "field.submit": "জমা দিন",
+  "field.saving": "জমা হচ্ছে…",
+  "field.saved": "ফোনে জমা হয়েছে। ইন্টারনেট এলে পাঠানো হবে।",
+  "field.status.none": "এখনো খবর নেই",
+  "field.status.saved": "{answer} · ফোনে জমা",
+  "field.status.sent": "{answer} · পাঠানো হয়েছে ✓",
+  "field.pick": "একটি উত্তর বেছে নিন",
+  "field.storage": "ফোনে জমা করা যায়নি — ফোনে জায়গা খালি করুন বা পরে চেষ্টা করুন।",
+  "field.offline": "ইন্টারনেট নেই — পরে পাঠানো হবে।",
+  "field.empty": "এই পক্ষে কোনো জায়গা তালিকায় নেই। তবু ভাঙন দেখলে ইউনিয়ন পরিষদকে জানান।",
+  "field.csv": "CSV নামান",
+  "brief.title": "নদীনেট — {union}, {upazila}",
+  "brief.passline": "স্যাটেলাইট পাস: {date} · পরের আপডেট: আনুমানিক {next}",
+  "brief.instruction": "এই পক্ষে আগে এই জায়গাগুলো পরিদর্শন করুন",
+  "brief.col.n": "#",
+  "brief.col.place": "জায়গা ও কারণ",
+  "brief.col.result": "পরিদর্শনের ফল",
+  "brief.report": "পরিদর্শনের ফল {date}-এর মধ্যে জানান",
+  "brief.report2": "QR স্ক্যান করুন, বা ফোন করুন: {phone}",
+  "brief.qr1": "মাঠের খবর",
+  "brief.qr2": "অনলাইন তালিকা",
+  "brief.approval": "জনসাধারণের কাছে সতর্কবার্তা যায় শুধু অনুমোদিত কর্মকর্তার মাধ্যমে।",
+  "brief.paper": "ইন্টারনেট না থাকলে এই কাগজই তালিকা।",
+  "brief.old": "এই তালিকা {n} দিন পুরনো",
+  "brief.refuse": "এই তালিকার মেয়াদ শেষ ({date} পর্যন্ত ছিল)। নতুন তালিকা না আসা পর্যন্ত ব্রিফ তৈরি হবে না।",
+  "brief.empty": "এই পক্ষে এই ইউনিয়নের কোনো জায়গা তালিকায় নেই। তালিকায় না থাকার মানে নিরাপদ নয়।",
+  "brief.phone.missing": "[ফোন নম্বর এখনো যোগ হয়নি]",
+  "brief.qr.missing": "QR: ওয়েব ঠিকানা এখনো ঠিক হয়নি",
+  "brief.more": "আরও জায়গা পরের পাতায়",
+  "notice.h1": "{place}-এর নদীতীরে ভাঙনের ঝুঁকি বেশি",
+  "notice.a1": "মালামাল ও গবাদিপশু সরানোর প্রস্তুতি নিন",
+  "notice.a2": "তীরের কিনারা থেকে দূরে থাকুন",
+  "notice.a3": "ইউনিয়ন পরিষদের নির্দেশনা মেনে চলুন",
+  "notice.mark": "এই অংশ",
+  "notice.approved": "অনুমোদন: {role}, {upazila} · {date}",
+  "notice.listen": "শুনতে স্ক্যান করুন",
+  "notice.call": "অথবা ফোন করুন: {phone}",
+  "notice.report": "ভাঙন দেখলে জানান: {phone}",
+  "notice.caution": "অন্য জায়গাও ভাঙতে পারে — তীরের কাছে সাবধান থাকুন।",
+  "notice.demo": "উদাহরণ — পুরনো তথ্য ({date}), আসল সতর্কবার্তা নয়",
+  "notice.notapproved": "এই সতর্কবার্তা অনুমোদিত হয়নি, তাই নোটিশ তৈরি হবে না।"
+ },
+ "reasons": {
+  "r.ret28": {
+   "pattern": "^Bank retreated (?P<m>[\\d,]+) m in the last 4 weeks$",
+   "text": "গত ৪ সপ্তাহে তীর {m} মিটার সরেছে"
+  },
+  "r.ret84": {
+   "pattern": "^Bank retreated (?P<m>[\\d,]+) m in the last 12 weeks$",
+   "text": "গত ১২ সপ্তাহে তীর {m} মিটার সরেছে"
+  },
+  "r.rawlast": {
+   "pattern": "^latest pass shows a further (?P<m>[\\d,]+) m \\(unconfirmed\\)$",
+   "text": "সর্বশেষ ছবিতে আরও {m} মিটার (এখনো নিশ্চিত নয়)"
+  },
+  "r.pattern": {
+   "pattern": "^Little recent retreat, but the recent pattern still raises risk$",
+   "text": "সম্প্রতি তীর কম সরেছে, তবে সাম্প্রতিক ধরন ঝুঁকি বাড়াচ্ছে"
+  },
+  "r.year": {
+   "pattern": "^Lost (?P<m>[\\d,]+) m of bank over the past year$",
+   "text": "গত এক বছরে {m} মিটার তীর ভেঙেছে"
+  },
+  "r.year.generic": {
+   "pattern": "^Past-year history raises risk$",
+   "text": "গত এক বছরের ভাঙন ঝুঁকি বাড়াচ্ছে"
+  },
+  "r.channel.closer4w": {
+   "pattern": "^Main flowing channel is (?P<m>[\\d,]+) m from the bank and moved (?P<k>[\\d,]+) m closer in 4 weeks$",
+   "text": "মূল স্রোত তীর থেকে {m} মিটার দূরে, ৪ সপ্তাহে {k} মিটার কাছে এসেছে"
+  },
+  "r.channel.closer": {
+   "pattern": "^Main flowing channel is (?P<m>[\\d,]+) m from the bank and moved (?P<k>[\\d,]+) m closer$",
+   "text": "মূল স্রোত তীর থেকে {m} মিটার দূরে, এবং {k} মিটার কাছে এসেছে"
+  },
+  "r.channel": {
+   "pattern": "^Main flowing channel is (?P<m>[\\d,]+) m from the bank$",
+   "text": "মূল স্রোত তীর থেকে {m} মিটার দূরে"
+  },
+  "r.channel.generic": {
+   "pattern": "^Main channel position$",
+   "text": "মূল স্রোতের অবস্থান"
+  },
+  "r.nochar": {
+   "pattern": "^No char shields this bank from the flow$",
+   "text": "তীরের সামনে স্রোত আটকানোর মতো কোনো চর নেই"
+  },
+  "r.littlechar": {
+   "pattern": "^Little char protection in front of the bank$",
+   "text": "তীরের সামনে চরের আড়াল কম"
+  },
+  "r.width": {
+   "pattern": "^A (?P<m>[\\d,]+) m-wide channel runs along the bank$",
+   "text": "তীর ঘেঁষে {m} মিটার চওড়া একটি ধারা বইছে"
+  },
+  "r.deep": {
+   "pattern": "^Deep water close to the bank$",
+   "text": "তীরের কাছে গভীর পানি"
+  },
+  "r.bend": {
+   "pattern": "^Bank sits on an outer bend / in a recess$",
+   "text": "তীরটি নদীর বাঁকের বাইরের দিকে"
+  },
+  "r.rising": {
+   "pattern": "^River is rising \\(more open water than 12 days ago\\)$",
+   "text": "নদীর পানি বাড়ছে (১২ দিন আগের চেয়ে বেশি পানি)"
+  },
+  "r.falling": {
+   "pattern": "^River is falling after high water$",
+   "text": "বড় পানির পর নদীর পানি নামছে"
+  },
+  "r.stage": {
+   "pattern": "^River stage is typical of high-erosion periods$",
+   "text": "পানির উচ্চতা ভাঙনের সময়ের মতো"
+  },
+  "r.monsoon": {
+   "pattern": "^Monsoon season$",
+   "text": "বর্ষাকাল"
+  },
+  "r.neigh": {
+   "pattern": "^Neighbouring segments retreated (?P<m>[\\d,]+) m on average in 12 weeks$",
+   "text": "পাশের জায়গাগুলোতে ১২ সপ্তাহে গড়ে {m} মিটার তীর সরেছে"
+  },
+  "r.neigh.generic": {
+   "pattern": "^Nearby segments are active$",
+   "text": "আশপাশেও ভাঙন চলছে"
+  },
+  "r.height": {
+   "pattern": "^Bank height about (?P<h>-?[\\d.]+) m above the river \\(DEM\\)$",
+   "text": "তীর নদী থেকে প্রায় {h} মিটার উঁচু"
+  }
+ }
+}

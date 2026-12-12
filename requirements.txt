@@ -29,6 +29,7 @@ pydantic>=2.6
 httpx>=0.27
 reportlab>=4.1
 matplotlib>=3.8
+segno>=1.6             # QR codes on the printed brief and notice (pure Python)
 
 # Dev
 pytest>=8

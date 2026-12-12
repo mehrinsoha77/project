@@ -1,0 +1,231 @@
+{
+ "_meta": {
+  "status": "DRAFT",
+  "note": "Bangla spellings drafted by Claude from memory of common usage; not checked against BBS or LGED Bangla lists. A native speaker from the reach must check every name before any print or session. Paurashavas already end in পৌরসভা: never append ইউনিয়ন to them.",
+  "reviewed_by": null,
+  "reviewed_on": null,
+  "keys": "English names exactly as in data/processed/place_names.json (geoBoundaries gbOpen BGD ADM3/ADM4)"
+ },
+ "upazila": {
+  "Belkuchi": "বেলকুচি",
+  "Bhuapur": "ভূঞাপুর",
+  "Chauhali": "চৌহালী",
+  "Delduar": "দেলদুয়ার",
+  "Dhunat": "ধুনট",
+  "Gopalpur": "গোপালপুর",
+  "Kalihati": "কালিহাতী",
+  "Kazipur": "কাজীপুর",
+  "Nagarpur": "নাগরপুর",
+  "Sariakandi": "সারিয়াকান্দি",
+  "Sarishabari": "সরিষাবাড়ী",
+  "Shahjadpur": "শাহজাদপুর",
+  "Sirajganj Sadar": "সিরাজগঞ্জ সদর",
+  "Tangail Sadar": "টাঙ্গাইল সদর"
+ },
+ "union": {
+  "Aona": {
+   "bn": "আওনা",
+   "paurashava": false
+  },
+  "Arjuna": {
+   "bn": "অর্জুনা",
+   "paurashava": false
+  },
+  "Belkuchi": {
+   "bn": "বেলকুচি",
+   "paurashava": false
+  },
+  "Belkuchi Paurashava": {
+   "bn": "বেলকুচি পৌরসভা",
+   "paurashava": true
+  },
+  "Bhandarbari": {
+   "bn": "ভান্ডারবাড়ী",
+   "paurashava": false
+  },
+  "Bhara": {
+   "bn": "ভারড়া",
+   "paurashava": false
+  },
+  "Bhuapur Paurashava": {
+   "bn": "ভূঞাপুর পৌরসভা",
+   "paurashava": true
+  },
+  "Bohail": {
+   "bn": "বোহাইল",
+   "paurashava": false
+  },
+  "Chandan Baisha": {
+   "bn": "চন্দনবাইশা",
+   "paurashava": false
+  },
+  "Char Girish": {
+   "bn": "চরগিরিশ",
+   "paurashava": false
+  },
+  "Chhangachha": {
+   "bn": "ছোনগাছা",
+   "paurashava": false
+  },
+  "Daulatpur": {
+   "bn": "দৌলতপুর",
+   "paurashava": false
+  },
+  "Deoli": {
+   "bn": "দেউলী",
+   "paurashava": false
+  },
+  "Elasin": {
+   "bn": "এলাসিন",
+   "paurashava": false
+  },
+  "Falda": {
+   "bn": "ফলদা",
+   "paurashava": false
+  },
+  "Gabsara": {
+   "bn": "গাবসারা",
+   "paurashava": false
+  },
+  "Gala": {
+   "bn": "গালা",
+   "paurashava": false
+  },
+  "Gandail": {
+   "bn": "গান্ধাইল",
+   "paurashava": false
+  },
+  "Gobindasi": {
+   "bn": "গোবিন্দাসী",
+   "paurashava": false
+  },
+  "Gohaliabari": {
+   "bn": "গোহালিয়াবাড়ী",
+   "paurashava": false
+  },
+  "Gosainbari": {
+   "bn": "গোসাইবাড়ী",
+   "paurashava": false
+  },
+  "Hemnagar": {
+   "bn": "হেমনগর",
+   "paurashava": false
+  },
+  "Hugra": {
+   "bn": "হুগড়া",
+   "paurashava": false
+  },
+  "Jalalpur": {
+   "bn": "জালালপুর",
+   "paurashava": false
+  },
+  "Jhawail": {
+   "bn": "ঝাওয়াইল",
+   "paurashava": false
+  },
+  "Kaijuri": {
+   "bn": "কৈজুরী",
+   "paurashava": false
+  },
+  "Kakua": {
+   "bn": "কাকুয়া",
+   "paurashava": false
+  },
+  "Kalia Haripur": {
+   "bn": "কালিয়া হরিপুর",
+   "paurashava": false
+  },
+  "Kamalpur": {
+   "bn": "কামালপুর",
+   "paurashava": false
+  },
+  "Kaoakola": {
+   "bn": "কাওয়াকোলা",
+   "paurashava": false
+  },
+  "Karnibari": {
+   "bn": "কর্ণিবাড়ী",
+   "paurashava": false
+  },
+  "Katuli": {
+   "bn": "কাতুলী",
+   "paurashava": false
+  },
+  "Kazipur": {
+   "bn": "কাজীপুর",
+   "paurashava": false
+  },
+  "Kazipur Paurashava": {
+   "bn": "কাজীপুর পৌরসভা",
+   "paurashava": true
+  },
+  "Khoksabari": {
+   "bn": "খোকশাবাড়ী",
+   "paurashava": false
+  },
+  "Khukni": {
+   "bn": "খুকনী",
+   "paurashava": false
+  },
+  "Mahamudnagar": {
+   "bn": "মাহমুদনগর",
+   "paurashava": false
+  },
+  "Maijbari": {
+   "bn": "মাইজবাড়ী",
+   "paurashava": false
+  },
+  "Mansur Nagar": {
+   "bn": "মনসুর নগর",
+   "paurashava": false
+  },
+  "Nikrail": {
+   "bn": "নিকরাইল",
+   "paurashava": false
+  },
+  "Pingna": {
+   "bn": "পিংনা",
+   "paurashava": false
+  },
+  "Pogaldigha": {
+   "bn": "পোগলদিঘা",
+   "paurashava": false
+  },
+  "Porjana": {
+   "bn": "পোরজনা",
+   "paurashava": false
+  },
+  "Rajapur": {
+   "bn": "রাজাপুর",
+   "paurashava": false
+  },
+  "Ratankandi": {
+   "bn": "রতনকান্দি",
+   "paurashava": false
+  },
+  "Sadia Chandpur": {
+   "bn": "সদিয়া চাঁদপুর",
+   "paurashava": false
+  },
+  "Saidabad": {
+   "bn": "সয়দাবাদ",
+   "paurashava": false
+  },
+  "Satpoa": {
+   "bn": "সাতপোয়া",
+   "paurashava": false
+  },
+  "Silimpur": {
+   "bn": "ছিলিমপুর",
+   "paurashava": false
+  },
+  "Sirajganj Paurashava": {
+   "bn": "সিরাজগঞ্জ পৌরসভা",
+   "paurashava": true
+  },
+  "Subhagachha": {
+   "bn": "শুভগাছা",
+   "paurashava": false
+  }
+ }
+}

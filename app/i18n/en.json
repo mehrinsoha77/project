@@ -1,0 +1,263 @@
+{
+ "_meta": {
+  "status": "DRAFT",
+  "note": "English source strings; reviewed together with bn.json.",
+  "reasons_note": "A reason string may join several parts with '; '. Split on '; ', translate each part, and join the Bangla parts with '; '. A part matching no pattern is a bug: gen_brief.py refuses to print it."
+ },
+ "digits": "0123456789",
+ "months": [
+  "January",
+  "February",
+  "March",
+  "April",
+  "May",
+  "June",
+  "July",
+  "August",
+  "September",
+  "October",
+  "November",
+  "December"
+ ],
+ "strings": {
+  "app.name": "NadiNet",
+  "nav.back": "Back",
+  "nav.skip": "Skip to main content",
+  "sheet.close": "Close",
+  "lang.label": "Language",
+  "demo.banner": "Demo: past data ({date}). Nothing will be sent to anyone.",
+  "draft.banner": "DRAFT: wording not yet proofread",
+  "fresh.pass": "Satellite pass: {date}",
+  "fresh.next": "Next update: about {date}",
+  "stale.banner": "This list is {n} days old. No new satellite image yet; the next is expected about {date}.",
+  "verystale.banner": "Caution: this list is {n} days old. The river may have changed; don't rely on it alone.",
+  "expired.banner": "This list has expired (it covered up to {date}).",
+  "expired.tier": "Expired",
+  "offline.banner": "No internet. Showing the saved list from {date}.",
+  "loading": "Loading the list…",
+  "slow": "The network is slow. Wait a little, or try again later.",
+  "retry": "Try again",
+  "error.list": "The list couldn't be opened.",
+  "error.call": "If it keeps happening, call: {phone}",
+  "today.h1": "Where to inspect first this fortnight",
+  "today.union.label": "Choose a union",
+  "today.union.option": "{union}, {upazila}",
+  "union.suffix": "Union",
+  "today.list.h2": "Go to these {n} places first",
+  "place.village": "{village}, {bank}",
+  "place.km": "km {km}, {bank}",
+  "bank.W": "west bank",
+  "bank.E": "east bank",
+  "tier.high": "Highest",
+  "tier.watch": "Watch",
+  "today.map.h2": "Map",
+  "today.map.caption": "Approximate positions. The numbers match the list.",
+  "today.share": "Send or print the list",
+  "today.share.title": "Send or print the list",
+  "today.share.pdf": "Open the PDF brief",
+  "today.share.csv": "Download CSV",
+  "today.share.link": "Send the link",
+  "today.share.copied": "Link copied",
+  "today.share.offline": "Sending a link needs internet",
+  "today.field": "Report from the field",
+  "today.empty.h": "No place in {union} is on this fortnight's list.",
+  "today.empty.body": "Not being on the list doesn't mean safe. If you see erosion, report it.",
+  "today.empty.link": "Neighbouring unions →",
+  "today.other.unions": "Other unions",
+  "footer.notsafe": "Not being on the list doesn't mean safe.",
+  "footer.skill": "In tests on 2023–25, about 8 of every 20 listed places really lost land.",
+  "footer.evidence": "See the evidence →",
+  "sheet.why": "Why it's on the list",
+  "sheet.draft": "Draft a warning",
+  "sheet.watchnote": "Warnings are only for 'Highest' places.",
+  "sheet.history": "The bank over the last 12 months",
+  "sheet.history.retreat": "In 12 months the bank retreated {n} m",
+  "sheet.history.advance": "In 12 months the bank built out {n} m",
+  "sheet.history.none": "No data",
+  "who.title": "Warning",
+  "who.h1": "Draft warning",
+  "who.sms.label": "SMS text (you can edit it)",
+  "who.sms.count": "{n} characters · {p} SMS parts",
+  "who.sms.long": "This will go as {p} parts and cost more. Shorten it.",
+  "who.sms.empty": "Write the message",
+  "who.voice.play": "Listen to the voice message",
+  "who.voice.stop": "Stop",
+  "who.roles.h2": "Who does what",
+  "who.drafter": "Drafted by",
+  "who.drafter.you": "You ({role})",
+  "who.role.change": "Change role",
+  "who.approver": "Must approve",
+  "who.recipients": "Will reach",
+  "who.recipients.value": "Registered households and volunteers in {union}",
+  "who.recipients.demo": "Demo: no phone numbers",
+  "who.status.h2": "Status",
+  "who.step.1": "Draft",
+  "who.step.2": "Sent for approval",
+  "who.step.3": "Approved",
+  "who.step.4": "Sent",
+  "who.send": "Send for approval",
+  "who.sending": "Sending…",
+  "who.rule": "No message reaches anyone without approval.",
+  "who.sent": "Sent. The message goes out once {approver} approves.",
+  "who.offline": "No internet. The draft is saved on this phone; press again when you're online.",
+  "who.error": "Couldn't send ({code}). The draft is saved. Try again.",
+  "who.expired": "The list has expired. Draft when a new list arrives.",
+  "who.notallowed": "A warning can't be drafted here: it isn't a 'Highest' place.",
+  "who.restored": "Your earlier draft was restored",
+  "who.back": "Back to the list",
+  "who.approve": "Approve",
+  "who.return": "Send back",
+  "who.reason": "Write a reason",
+  "who.age": "Age of the list: {n} days",
+  "who.notice": "Community notice (PDF)",
+  "who.demo.approved": "Demo: nothing was actually sent.",
+  "role.h": "Your role",
+  "role.pio": "PIO",
+  "role.uno": "UNO",
+  "role.bwdb": "BWDB engineer",
+  "role.ngo": "NGO officer",
+  "role.up": "UP chair or member",
+  "role.other": "Other",
+  "field.title": "Field report",
+  "field.h1": "Field report: {union}",
+  "field.intro": "Visit each place and pick one answer. Reports stay on the phone even without internet.",
+  "field.unsent": "{n} reports saved on this phone, not yet sent",
+  "field.sendnow": "Send now",
+  "field.q": "What did you see?",
+  "field.eroding": "Eroding",
+  "field.stable": "Stable",
+  "field.notreached": "Couldn't reach",
+  "field.note": "Note (optional)",
+  "field.submit": "Save",
+  "field.saving": "Saving…",
+  "field.saved": "Saved on this phone. It will be sent when you're online.",
+  "field.status.none": "No report yet",
+  "field.status.saved": "{answer} · saved on phone",
+  "field.status.sent": "{answer} · sent ✓",
+  "field.pick": "Pick one answer",
+  "field.storage": "Couldn't save on this phone. Free up space or try later.",
+  "field.offline": "No internet. It will be sent later.",
+  "field.empty": "No places are listed this fortnight. If you still see erosion, tell the union parishad.",
+  "field.csv": "Download CSV",
+  "brief.title": "NadiNet — {union}, {upazila}",
+  "brief.passline": "Satellite pass: {date} · Next update: about {next}",
+  "brief.instruction": "Inspect these places first this fortnight",
+  "brief.col.n": "#",
+  "brief.col.place": "Place and reason",
+  "brief.col.result": "Inspection result",
+  "brief.report": "Report the inspection results by {date}",
+  "brief.report2": "Scan the QR code, or call: {phone}",
+  "brief.qr1": "Field report",
+  "brief.qr2": "Online list",
+  "brief.approval": "Public warnings go out only through an approving official.",
+  "brief.paper": "Without internet, this paper is the list.",
+  "brief.old": "This list is {n} days old",
+  "brief.refuse": "This list has expired (it covered up to {date}). No brief until a new list arrives.",
+  "brief.empty": "No place in this union is on this fortnight's list. Not being on the list doesn't mean safe.",
+  "brief.phone.missing": "[phone number not added yet]",
+  "brief.qr.missing": "QR: web address not set yet",
+  "brief.more": "More places on the next page",
+  "notice.h1": "High risk of riverbank erosion at {place}",
+  "notice.a1": "Get ready to move belongings and livestock",
+  "notice.a2": "Keep away from the edge of the bank",
+  "notice.a3": "Follow the union parishad's guidance",
+  "notice.mark": "This stretch",
+  "notice.approved": "Approved: {role}, {upazila} · {date}",
+  "notice.listen": "Scan to listen",
+  "notice.call": "Or call: {phone}",
+  "notice.report": "If you see erosion, call: {phone}",
+  "notice.caution": "Other places can erode too. Take care near the bank.",
+  "notice.demo": "Example: past data ({date}), not a real warning",
+  "notice.notapproved": "This warning hasn't been approved, so no notice is made."
+ },
+ "reasons": {
+  "r.ret28": {
+   "pattern": "^Bank retreated (?P<m>[\\d,]+) m in the last 4 weeks$",
+   "text": "Bank retreated {m} m in the last 4 weeks"
+  },
+  "r.ret84": {
+   "pattern": "^Bank retreated (?P<m>[\\d,]+) m in the last 12 weeks$",
+   "text": "Bank retreated {m} m in the last 12 weeks"
+  },
+  "r.rawlast": {
+   "pattern": "^latest pass shows a further (?P<m>[\\d,]+) m \\(unconfirmed\\)$",
+   "text": "The latest pass shows a further {m} m (unconfirmed)"
+  },
+  "r.pattern": {
+   "pattern": "^Little recent retreat, but the recent pattern still raises risk$",
+   "text": "Little recent retreat, but the recent pattern still raises risk"
+  },
+  "r.year": {
+   "pattern": "^Lost (?P<m>[\\d,]+) m of bank over the past year$",
+   "text": "Lost {m} m of bank over the past year"
+  },
+  "r.year.generic": {
+   "pattern": "^Past-year history raises risk$",
+   "text": "Past-year history raises risk"
+  },
+  "r.channel.closer4w": {
+   "pattern": "^Main flowing channel is (?P<m>[\\d,]+) m from the bank and moved (?P<k>[\\d,]+) m closer in 4 weeks$",
+   "text": "Main flowing channel is {m} m from the bank and moved {k} m closer in 4 weeks"
+  },
+  "r.channel.closer": {
+   "pattern": "^Main flowing channel is (?P<m>[\\d,]+) m from the bank and moved (?P<k>[\\d,]+) m closer$",
+   "text": "Main flowing channel is {m} m from the bank and moved {k} m closer"
+  },
+  "r.channel": {
+   "pattern": "^Main flowing channel is (?P<m>[\\d,]+) m from the bank$",
+   "text": "Main flowing channel is {m} m from the bank"
+  },
+  "r.channel.generic": {
+   "pattern": "^Main channel position$",
+   "text": "Main channel position"
+  },
+  "r.nochar": {
+   "pattern": "^No char shields this bank from the flow$",
+   "text": "No char shields this bank from the flow"
+  },
+  "r.littlechar": {
+   "pattern": "^Little char protection in front of the bank$",
+   "text": "Little char protection in front of the bank"
+  },
+  "r.width": {
+   "pattern": "^A (?P<m>[\\d,]+) m-wide channel runs along the bank$",
+   "text": "A {m} m-wide channel runs along the bank"
+  },
+  "r.deep": {
+   "pattern": "^Deep water close to the bank$",
+   "text": "Deep water close to the bank"
+  },
+  "r.bend": {
+   "pattern": "^Bank sits on an outer bend / in a recess$",
+   "text": "Bank sits on an outer bend or in a recess"
+  },
+  "r.rising": {
+   "pattern": "^River is rising \\(more open water than 12 days ago\\)$",
+   "text": "River is rising (more open water than 12 days ago)"
+  },
+  "r.falling": {
+   "pattern": "^River is falling after high water$",
+   "text": "River is falling after high water"
+  },
+  "r.stage": {
+   "pattern": "^River stage is typical of high-erosion periods$",
+   "text": "River stage is typical of high-erosion periods"
+  },
+  "r.monsoon": {
+   "pattern": "^Monsoon season$",
+   "text": "Monsoon season"
+  },
+  "r.neigh": {
+   "pattern": "^Neighbouring segments retreated (?P<m>[\\d,]+) m on average in 12 weeks$",
+   "text": "Neighbouring stretches retreated {m} m on average in 12 weeks"
+  },
+  "r.neigh.generic": {
+   "pattern": "^Nearby segments are active$",
+   "text": "Nearby stretches are active"
+  },
+  "r.height": {
+   "pattern": "^Bank height about (?P<h>-?[\\d.]+) m above the river \\(DEM\\)$",
+   "text": "Bank about {h} m above the river"
+  }
+ }
+}

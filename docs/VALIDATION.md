@@ -147,3 +147,130 @@ afterwards, as reporting only:
   (`metrics/sensitivity_large_events.json`): the model still beats
   persistence (+26.6 pts, 95% CI +19.8 to +34.6 at 300 m);
 * export fixes (PDF brief path, smaller radar previews) — presentation only.
+
+## Pre-registered tests, Dec 2026 (WORTEC 2027)
+
+Rules for every test below:
+1. **The protocol is committed before the test runs.** Git dates are the proof.
+2. **Each test runs once,** on the date given. A rerun needs `--rerun-reason`, and it's logged.
+3. **The result goes into `docs/CLAIMS_LEDGER.md` the same day,** whatever it shows.
+4. **Frozen:** no model, label, feature or threshold changes. The 2023–25 test years are never re-scored.
+5. **Disclosure:** before these protocols were written, the following had been looked at:
+   - the overall came-back share (56.4%; 26,099 events, 14,711 came back);
+   - its monsoon/dry split (61.1% / 53.8%) and its train/test split (57.3% / 55.2%);
+   - the stage proxy's min/median/max over the 271 passes (86.8 / 573.0 / 1191.1 km²).
+
+   **Nothing was looked at for the control stretches,** and no decomposition was computed.
+
+### F1: what is the 56.4% made of? (three-way decomposition plus a residual; run once on 18 Dec 2026)
+
+**Question.** Of the came-back events (window retreat R ≥ 40 m that isn't there through the next low water,
+P < 40 m), what fraction is
+- (a) **flooding** that drains;
+- (b) **noise**: tracing artefacts from side channels, sand bars or mask errors;
+- (c) **real temporary** bank movement;
+- and what fraction is **unexplained**?
+
+**Control stretches** (`src/analysis/controls.py`; chosen from geometry only, before any bank position at them was opened):
+
+| Name | Bank | Chainage | Transects | Why it can't retreat |
+|---|---|---|---|---|
+| Sirajganj town protection | W | 43.3–47.7 km (`W-43300` … `W-47700`) | 23 | Hard point and town embankment along the riverfront of Sirajganj town (24.460 N, 89.705 E) ±2.2 km |
+| Bangabandhu Bridge guide bunds | W | 52.3–53.9 km (`W-52300` … `W-53900`) | 9 | Within 1.5 km of the bridge axis (`near_bridge`) |
+| Bangabandhu Bridge guide bunds | E | 54.7–57.3 km (`E-54700` … `E-57300`) | 14 | Same |
+
+- **Changing the town extent:** a public source for the exact hard-point extent wasn't found, so the town range is the town's riverfront.
+  Before the run it may be **narrowed, never widened,** from a BWDB drawing, in a commit made before 18 Dec.
+- **If the protection itself failed:** news reports describe 80–100 m sections of the town protection eroding in some years.
+  The validity check below catches that.
+
+**Classification** (`src/analysis/decompose.py`). Every label row with R and P defined is used. All conditions use the label definitions above.
+- **Event:** R ≥ 40 m. **Came back:** event with P < 40 m.
+- **Stage class H** (high, rising): the stage proxy (open-water area of the braid belt, km²) at the target pass is ≥ the
+  75th percentile of all 271 passes, **and** higher than at the forecast pass. Everything else is **O**.
+- **Coherent (C):** at least one neighbouring transect on the same bank (±200 m) also has an event on the same forecast date.
+  Otherwise **isolated (I)**.
+- **Control noise rate per cell:** q[s,c] = control came-back events in (s,c) ÷ control rows in s.
+  Expected noise at non-control transects: noise[s,c] = min(n[s,c], q[s,c] × m[s]), where m[s] is the non-control rows in s.
+- **The four parts.** They're shares of N, the came-back events at non-control transects, and they add to 100%:
+  - **noise** = Σ noise[s,c]
+  - **flooding** = (n[H,·] − noise[H,·]): events on high rising stage beyond noise
+  - **real temporary** = n[O,C] − noise[O,C]: coherent events on other dates beyond noise
+  - **unexplained** = n[O,I] − noise[O,I]: isolated events on other dates beyond noise
+- **Pooling,** fixed on the full data: if a stage class has < 5 control came-back events in either coherence class, its rate is
+  pooled over coherence; if it has < 5 in total, one rate is used for both stage classes. The pooled noise is split in
+  proportion to the non-control events.
+- **CIs:** 95% percentile, from a moving-block bootstrap over forecast dates (blocks of 3; 2,000 replicates; seed 20261218).
+- **Periods:** main result on all years (2015–2025, as for the 56.4%); also reported separately for 2015–2021 and 2023–2025.
+
+**Validity check, reported alongside the result.** If the control stretches' *permanent* retreat rate (R and P ≥ 40 m per row) is
+≥ 50% of the non-control rate, the controls aren't fixed banks. The result is then flagged "control contaminated: noise likely
+overestimated". All four numbers are still reported.
+
+**Changes from the request that defined this test, and why:**
+- **(a) "reverses within the same dry season (before November)" is replaced by "high and rising stage".** Every came-back event
+  already reverses within six months by definition, so the timing adds nothing measurable. The stage condition is what
+  separates flooding.
+- **(b) "appears in a control stretch with the same magnitude" is measured as a rate.** A single event at a non-control bank can't be
+  matched to a control event, but the control rate per stratum estimates how many came-back events noise alone produces.
+- **(c) "persists 6+ months but returns within 24 months" contradicts the question.** Events that persist six months are, by
+  definition, not among the 56.4%. So (c) here is *coherent* came-back events beyond noise on normal stage. The request's
+  slow-return question is answered separately, as **F1-S**.
+- **An unexplained residual is added,** so the parts add to 100% without forcing events into a category.
+
+**F1-S (secondary): slow returns.** Of the events that **stayed** gone (R and P ≥ 40 m) at non-control transects, the share whose
+bank is back within 40 m of the forecast-date position two years later. That position is the median over passes within ±45 days of
+t + 730 days, with at least 2 passes. Events without that data are counted as "no data". It's reported, never mixed into F1.
+
+**Output:** `data/processed/f1_decomposition.json`, with `flooding_pct`, `noise_pct`, `real_temporary_pct` and
+`unexplained_pct`. Each has a value, a 95% CI and a label. The file also holds the counts per cell, the pooling used, the
+validity check, the by-period results and F1-S. The run is logged in `data/processed/metrics/f1_runs.log`.
+`scripts/f1_decomposition.py` refuses to run while these protocol files have uncommitted changes, and refuses a second
+run without `--rerun-reason`.
+
+**Reporting rules:**
+- **Every percentage is reported, whatever it shows.** A category under 5% is "small but present", never rounded to zero.
+  Categories are never merged.
+- **The headline clause** (`docs/FINAL_GOAL.md`) is chosen by the **largest** category. If the 95% CIs of the two largest
+  overlap, the clause names both.
+
+### F5: does the finding hold on a second reach of the Jamuna? (run once, after F1; must be in the ledger before the deck is final)
+
+**Why the reach in the request was replaced.** The request named "Sirajganj to Bhuapur, ~40 km, 20 segments".
+- **It isn't a second reach.** Sirajganj town (24.460 N, 89.705 E) and Bhuapur (24.458 N, 89.867 E; Wikipedia) are at the same
+  latitude, about 16 km apart *across* the river, and both lie inside the main reach (24.09–24.85 N, 89.56–89.98 E).
+- **The size doesn't add up.** 20 segments of 200 m is 4 km, not 40 km.
+- **Run as written,** it would re-measure data that F1 already uses. It wouldn't be a generalization test.
+
+**Reach (pre-registered; the team confirms it in a commit before the run):** the Jamuna **upstream** of the main reach, from its
+northern edge at 24.85 N to 25.20 N (towards Bahadurabad Ghat). That's about 40 km, imaged by the same track 150.
+- **Transects:** the same code and spacing (`src/banks/transects.py`, 200 m), which gives about 200 per bank. **All of them are used**,
+  not a sample of 20.
+- **Downstream alternative:** if the team chooses the reach below the main one (23.90–24.09 N, to the Padma confluence), that
+  choice is committed before any mask is processed there.
+
+**Data and labels:**
+- **Passes:** the track-150 passes from 1 May 2023 to 30 Jun 2024. That covers the 24-day start window, the 28-day target and the 180-day permanence window.
+- **Forecast dates:** June–November 2023 (one monsoon season, as requested).
+- **Labels:** the same rules as the main reach (R and P, threshold 40 m, `src/labels/make_labels.py`). The same geolocation
+  correction and mask settings, unchanged.
+
+**Measurement:**
+- **The came-back share:** came-back events ÷ events.
+- **The F1 decomposition, with the same code.** Unless the second reach has its own pre-listed protected stretch, the **noise
+  rates q[s,c] are taken from the main reach's controls for the same forecast dates**. That assumes the tracing noise per row is
+  similar on both reaches, and the report says so.
+
+**Prediction, fixed now:** the second reach's **flooding + noise share** is within **±10 percentage points** of the main reach's
+flooding + noise share **for the same forecast dates (June–November 2023)**. The came-back shares are also reported side by side.
+
+**Decision:**
+- **Within ±10 points:** "the finding held on a second reach of the Jamuna" is earned.
+  "Generalizes to braided rivers" is **not** earned: two reaches of one river aren't braided rivers in general.
+- **Outside ±10 points:** the claim becomes "the finding holds on one reach of the Jamuna; a second reach showed [X]%."
+
+**Output:** `data/processed/f5_generalization.json`, logged in `data/processed/metrics/f5_runs.log`. Runs once.
+
+**Feasibility:** it needs the S1 GRD scenes from the Requester Pays bucket (the team's AWS credentials) and the pipeline run
+on the new reach. At about 112 s per pass for about 35 passes, that's roughly 1–2 hours of processing plus downloads.
+Not started on 12 Dec 2026.
