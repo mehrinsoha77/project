@@ -47,7 +47,7 @@
   "union.suffix": "ইউনিয়ন",
   "today.list.h2": "আগে যাবেন এই {n}টি জায়গায়",
   "place.village": "{village}, {bank}",
-  "place.km": "কিমি {km}, {bank}",
+  "place.km": "{union}, কিমি {km}, {bank}",
   "bank.W": "পশ্চিম তীর",
   "bank.E": "পূর্ব তীর",
   "tier.high": "সবচেয়ে বেশি ঝুঁকি",
@@ -170,7 +170,17 @@
   "notice.report": "ভাঙন দেখলে জানান: {phone}",
   "notice.caution": "অন্য জায়গাও ভাঙতে পারে — তীরের কাছে সাবধান থাকুন।",
   "notice.demo": "উদাহরণ — পুরনো তথ্য ({date}), আসল সতর্কবার্তা নয়",
-  "notice.notapproved": "এই সতর্কবার্তা অনুমোদিত হয়নি, তাই নোটিশ তৈরি হবে না।"
+  "notice.notapproved": "এই সতর্কবার্তা অনুমোদিত হয়নি, তাই নোটিশ তৈরি হবে না।",
+  "map.north": "উ",
+  "map.km": "১ কিমি",
+  "map.bridge": "সেতু",
+  "map.caption": "আনুমানিক অবস্থান",
+  "brief.draftnote": "খসড়া — ভাষা যাচাই বাকি",
+  "brief.footer": "NadiNet · pass {pass_id} · printed {printed} · page {i}/{n}",
+  "brief.demo": "উদাহরণ — পুরনো তথ্য, আসল তালিকা নয়",
+  "place.unverified.note": "গ্রামের নাম এখনো যাচাই হয়নি — ইউনিয়ন ও কিলোমিটার দেখানো হলো",
+  "map.river": "নদী",
+  "brief.verystale": "সতর্কতা: এই তালিকা {n} দিন পুরনো"
  },
  "reasons": {
   "r.ret28": {

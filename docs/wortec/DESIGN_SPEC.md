@@ -614,7 +614,7 @@ The images are **a day apart, and the label says so.** Never say "same moment".
 | Panel titles | 32 and 384, y 96, 320 each, 30 | `fs-h1` 700 | "NadiNet's 20" · "The usual guess" |
 | Panel subtitles | 32 and 384, y 126, 320 each, 22 | `fs-small` `slate` | "ranked by the model" · "the places that eroded most recently" |
 | Maps | 32 and 384, y 160, 320 × 512 each | C5 style; the whole reach is fitted (geographic aspect 0.54 → about 277 × 512) | 20 pins each, as **14 px dots with no digits** (4.3): outlined (2 px `ink`, `paper` fill, 2 px halo) at step 0; the hits fill `risk-high` at step 1 |
-| Timeline | 736, 160, 512, 56 | track 512×8 `river-shallow` at y 184; marker a 24 px `river-deep` circle | "12 Jul 2023" left / "9 Aug 2023" right, `fs-small` |
+| Timeline | 736, 160, 512, 56 | track 512×8 `river-shallow` at y 184; marker a 24 px `river-deep` circle | "12 Jul 2023" left / "5 Aug 2023" right (the forecast's target pass: `target` in predictions/2023-07-12.json), `fs-small` |
 | Counter A | 736, 240, 512, 164 | label `fs-h1` 700 + `fs-hero` `river-deep` | "NadiNet" / "9/20" |
 | Counter B | 736, 420, 512, 164 | label `fs-h1` 700 + `fs-hero` `ink` | "The usual guess" / "0/20" |
 | Caption | 736, 600, 512, ≤ 78 | `fs-small` `ink` | "Filled = the bank there really lost 40 m or more within 4 weeks. On an average test day NadiNet gets about 8 of 20; the usual guess, under 1." |
@@ -647,6 +647,22 @@ The images are **a day apart, and the label says so.** Never say "same moment".
 ---
 
 ## Part 3 — Paper
+
+### 3.0 v2 paper rules (12 Dec 2026): these override the numbers below wherever they differ
+The v2 build request set stricter paper rules. They are what `app/src/app/(print)/print.css`, `scripts/gen_brief.py` and the gate `scripts/check_print.mjs` implement:
+
+| Rule | v2 value | Was (below) | How it's checked |
+|---|---|---|---|
+| Paper | **90 gsm minimum**, A4, uncoated | 80 gsm (70 must pass) | Printing instruction (3.4); a PDF can't check paper |
+| Bangla headline | **24 pt minimum** (brief title 24 pt; notice headline 40 pt) | brief title 22 pt | `check_print.mjs`: the h1's computed size |
+| Bangla body | **14 pt minimum**: every Bangla word, including table header, reason line, checkbox labels, map labels, QR captions and the digits in the discs | 13 pt minimum | `check_print.mjs`: every Bangla text node, SVG text scaled to print size |
+| Lines | **≥ 2 pt** everywhere: rules, table lines, checkbox borders, disc rings, the map frame and bank lines. CSS borders are **3 px (2.25 pt)**, because Chrome floors border widths to whole pixels and "2pt" prints as 1.5 pt | ≥ 1 pt | `check_print.mjs`: computed borders and SVG stroke widths |
+| QR codes | Symbol **≥ 30 mm** without its quiet zone (38.5 mm with it), ECC M, version 3, URL ≤ 42 bytes (`/f/NN`, `/t/NN` short paths) | 25 mm on the brief | `check_print.mjs` measures the symbol |
+| Ink | 100% black, as before | same | `check_print.mjs`: every computed colour and SVG fill/stroke is #000 or #fff |
+| Nothing cut off | No sheet's content overflows A4; nothing crosses the 15 mm margins | — | `check_print.mjs` |
+| Very stale, on paper | One line in a 2 pt box, 18 pt 700: "সতর্কতা: এই তালিকা {n} দিন পুরনো" | — | Shown by the page's own date check on the day it's printed |
+| Rows per page | Packed by measured height, not a fixed count. Budgets assume the worst case (demo/draft line and very-stale box both present), so the fresh demo brief for Gohaliabari puts 3 places on page 1 and 2 on page 2 | max 6 rows | `gen_brief.py` wrap model (fitted to Chromium on all 1,707 distinct strings; never under-counts) + `check_print.mjs` |
+| Notes | 3 lines: not-safe line, approval line, skill line. "ইন্টারনেট না থাকলে এই কাগজই তালিকা" was dropped for space | 4 lines | — |
 
 ### 3.1 Rules for every printed page
 | Property | Value | Why |
@@ -748,7 +764,7 @@ It's generated **only from an approved warning** (2.2.2, approver view). Coordin
 | Start (ms) | Element | Change | Duration | Easing |
 |---|---|---|---|---|
 | 0 | Timeline marker | x 0 → 512 px | 1,200 | ease-in-out |
-| 0, 300, 600, 900, 1,200 | Date label above the marker | 12 Jul → 19 Jul → 26 Jul → 2 Aug → 9 Aug 2023 | instant | — |
+| 0, 300, 600, 900, 1,200 | Date label above the marker | 12 Jul → 18 Jul → 24 Jul → 30 Jul → 5 Aug 2023 | instant | — |
 | 1,200 + 80·(k−1), k = 1…9 | NadiNet hit pin k (in rank order) | fill none → `risk-high`; scale 1 → 1.3 → 1 | 240 each | ease-out |
 | 2,080 | Counters | "–/20" → "9/20" and "0/20" (cross-fade) | 300 | linear |
 | **2,380** | **End** | — | — | — |
@@ -817,8 +833,8 @@ It's generated **only from an approved warning** (2.2.2, approver view). Coordin
 | **A6** | Large text | Root font-size 20.8 px (130%) and 32 px (200%) at 320 and 360 px, plus a real phone at "largest" | No clipping or overlap; `scrollWidth ≤ viewport` |
 | **A7** | Reflow | Laptop at 400% zoom (1280 → 320 CSS px) | Single column, no horizontal scroll |
 | **A8** | Language tags | Script: `html[lang=bn]` on Bangla pages; every Latin run `lang="en"` | 100% |
-| **R1** | Print sizes | Script over the PDF text (character sizes) | Bangla ≥ 13 pt; Latin ≥ 9 pt |
-| **R2** | Print ink and lines | PDF content check: fill and stroke colours are black or white only; stroke widths | Only K; strokes ≥ 1 pt |
+| **R1** | Print sizes | `scripts/check_print.mjs` | Bangla headline ≥ 24 pt; all other Bangla ≥ 14 pt; Latin IDs ≥ 9 pt (v2, 3.0) |
+| **R2** | Print ink and lines | `scripts/check_print.mjs` | Only black and white; every line ≥ 2 pt; QR symbol ≥ 30 mm; nothing cut off (v2, 3.0) |
 | **R3** | QR codes | Measured size, ECC level, URL length | ≥ 25 / 30 mm, M, ≤ 42 bytes |
 | **R4** | Print test | 3.4 | Every cell passes |
 | **R5** | PDF files | Size; fonts embedded (`pdffonts`) | Brief ≤ 150 KB, notice ≤ 200 KB; all fonts embedded |
