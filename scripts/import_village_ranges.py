@@ -3,7 +3,7 @@
 
 The native speaker labels; a second person checks; only then do names reach paper. Three steps:
 
-    python scripts/import_village_ranges.py sheet                # 1. the labeller's sheet: the 173 frequent stretches
+    python scripts/import_village_ranges.py sheet                # 1. the labeller's sheet: the 165 frequent stretches
     python scripts/import_village_ranges.py check-sheet LABELS   # 2. 40 random labelled stretches for the checker
     python scripts/import_village_ranges.py import LABELS CHECK  # 3. write names; VERIFIED only if >= 36 of 40 agree
 

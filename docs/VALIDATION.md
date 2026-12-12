@@ -147,6 +147,15 @@ afterwards, as reporting only:
   (`metrics/sensitivity_large_events.json`): the model still beats
   persistence (+26.6 pts, 95% CI +19.8 to +34.6 at 300 m);
 * export fixes (PDF brief path, smaller radar previews) — presentation only.
+* export ranking matched to the evaluation (12 Dec 2026, presentation only). The dashboard
+  export used to rank every place on a date and break ties its own way, while the evaluation
+  ranks only places whose 28-day outcome was measured, with its seeded tie-break. On 15 test
+  dates the export's model top 20 differed by one hit, and on 3 dates (2024-02-25, 2024-03-08,
+  2024-10-10) its persistence top 20 differed a lot. `src/api/export.py` now takes the ranks
+  from the same frame the evaluation scored (`match_evaluation_ranks`); places with no measured
+  outcome (2,325 of 48,454 rows on test dates) are ranked after the scored ones. Nothing was
+  re-scored and no metric changed: the export's top-20 hits now equal `test_results.json` on
+  all 65 dates (`tests/test_export_ranks.py`).
 
 ## Pre-registered tests, Dec 2026 (WORTEC 2027)
 

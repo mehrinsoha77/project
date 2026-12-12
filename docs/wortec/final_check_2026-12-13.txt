@@ -1,7 +1,7 @@
 NadiNet final check, 13 Dec 2026 (Asia/Dhaka)
 
 1. Tests, build and browser gates
-  ok   pytest: ............................                                             [100%]
+  ok   pytest: ..............................                                           [100%]
   ok   npm run build: green
   ok   print gate (check_print.mjs): 52 pages
   ok   /today gate (check_today.mjs): TODAY CHECK PASSED
@@ -17,9 +17,9 @@ NadiNet final check, 13 Dec 2026 (Asia/Dhaka)
 3. Bangla, place names, paper
   FAIL native-speaker review: bn.json: status DRAFT, reviewed_by None (needs a 3-day review by a native speaker from the reach)
   FAIL native-speaker review: admin_names_bn.json: status DRAFT, reviewed_by None (needs a 3-day review by a native speaker from the reach)
-  FAIL U1b village names (labelled and checked): 0 of 173 frequent stretches VERIFIED; second-person check 0 of 0 agree (needs 36 of 40); papers print '[union], km' until then
+  FAIL U1b village names (labelled and checked): 0 of 165 frequent stretches VERIFIED; second-person check 0 of 0 agree (needs 36 of 40); papers print '[union], km' until then
   FAIL public address set for QR codes (NADINET_BASE_URL): not set: the brief's QR boxes say the address isn't set yet
-  FAIL brief's field-check QR (/f/NN) has a target: Screen C (/field-check) isn't built and /f/NN has no redirect, so that QR would open a 404
+  ok   brief's field-check QR (/f/NN) has a target
   FAIL Bangla clip address set (NADINET_CLIP_URL): not set: the notice's listen QR box says the link isn't set yet
   FAIL union parishad phone numbers (data/processed/contacts.json): missing: notices print no union parishad number
   ok   notices: 1 notice(s), 0 live (a live one needs a named approval and a VERIFIED village)
@@ -46,13 +46,12 @@ NadiNet final check, 13 Dec 2026 (Asia/Dhaka)
   FAIL H13 The Bangla clip recorded by a native speaker; `NADINET_CLIP_URL` set: NOT DONE; disclose as: "No Bangla audio clip."
   FAIL H14 Twilio test: one SMS and one voice call reach the team's test phone af…: NOT DONE; disclose as: "The SMS and voice gateways were tested in console mode only."
 
-27 CHECK(S) FAILED:
+26 CHECK(S) FAILED:
 - every ledger claim is measured: not measured: Why the retreat comes back (flooding, tracing noise, real temporary movement)
 - native-speaker review: bn.json: status DRAFT, reviewed_by None (needs a 3-day review by a native speaker from the reach)
 - native-speaker review: admin_names_bn.json: status DRAFT, reviewed_by None (needs a 3-day review by a native speaker from the reach)
-- U1b village names (labelled and checked): 0 of 173 frequent stretches VERIFIED; second-person check 0 of 0 agree (needs 36 of 40); papers print '[union], km' until then
+- U1b village names (labelled and checked): 0 of 165 frequent stretches VERIFIED; second-person check 0 of 0 agree (needs 36 of 40); papers print '[union], km' until then
 - public address set for QR codes (NADINET_BASE_URL): not set: the brief's QR boxes say the address isn't set yet
-- brief's field-check QR (/f/NN) has a target: Screen C (/field-check) isn't built and /f/NN has no redirect, so that QR would open a 404
 - Bangla clip address set (NADINET_CLIP_URL): not set: the notice's listen QR box says the link isn't set yet
 - union parishad phone numbers (data/processed/contacts.json): missing: notices print no union parishad number
 - F1 decomposition run: not run (scheduled 18 Dec 2026); the headline clause stays 'comes back'
