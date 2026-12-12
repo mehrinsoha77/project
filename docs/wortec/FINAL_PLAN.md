@@ -4,7 +4,8 @@
 **Scoring:** Creativity 20% · Relevance 20% · Impact 20% · **Clarity 25%** · Prototype 15%.
 
 This file is self-contained and is the one plan the team follows. `WORTEC_2027_PLAN.md` and `ISEF_AUDIT.md` are
-background; where they disagree with this file, this file wins.
+background; where they disagree with this file, this file wins. **Exact design values** (pixels, colours, type, states,
+paper in mm and pt, QA checks) are in `DESIGN_SPEC.md`: this file wins on scope and dates, and the spec wins on pixels.
 
 **Days available:** 46 (12 Dec → 27 Jan); about 25 working days of build time before the 18 Jan freeze.
 **Bangladesh dates that slow things down:** 16 Dec (Victory Day), 25 Dec, 1 Jan, and Fri–Sat weekends.
@@ -181,7 +182,9 @@ Before the deck is final, add "56.4%", "86 m", "64 of 65" and "9 of 20" to `src/
    *(The Bangla in this plan is a draft written by Claude and must be proofread.)*
 4. **Only the validated ranking:** the top 20, grouped by union, **ranked 1…n within the union**. No top 5, no extra scoring.
 5. **Never "LOW", never "safe", never a distance the bank "will" move.** The model gives the chance of losing ≥ 40 m in four weeks, nothing more.
-6. **Freshness is visible:** pass date, expected next update, and an "out of date" banner once a list is more than 24 days old.
+6. **Freshness is visible:** pass date and expected next update. The radar passes every 12 days, with gaps of up to 72 days, so:
+   a "stale" banner after 14 days, "very stale" after 24, and **"expired" after 28**, when the 4-week forecast window is over
+   and drafting a warning is blocked (DESIGN_SPEC 1.8).
 7. **No model numbers on user screens.** One plain skill line only: "In tests on 2023–25, about 8 of every 20 listed places really lost land."
 8. **Evidence is a footer link** to `/evidence`, never a tab.
 
@@ -209,19 +212,20 @@ Headline (≤ 15 words): **"এই পক্ষে আগে কোথায় 
 │ স্যাটেলাইট পাস: ১২ জুলাই ২০২৩         │
 │ পরের আপডেট: ~২৪ জুলাই               │
 ├────────────────────────────────────┤
-│  simple line map: two bank lines,  │
-│  numbered pins 1…n for this union  │
-├────────────────────────────────────┤
 │ ১  [গ্রাম], পশ্চিম তীর  ● সবচেয়ে বেশি ঝুঁকি │
 │    গত ৪ সপ্তাহে তীর ৩০ মিটার সরেছে   │
-│ ২  [গ্রাম], পূর্ব তীর    ● নজরে রাখুন  │
+│ ২  [গ্রাম], পূর্ব তীর    ○ নজরে রাখুন  │
 │    …                               │
+├────────────────────────────────────┤
+│  simple line map: two bank lines,  │
+│  numbered pins 1…n for this union  │
 ├────────────────────────────────────┤
 │ [প্রিন্ট / শেয়ার]   [মাঠের খবর দিন]    │
 │ তালিকায় না থাকার মানে নিরাপদ নয়।       │
 │ প্রমাণ →                            │
 └────────────────────────────────────┘
 ```
+- **On the phone the list comes before the map,** so place 1 is visible without scrolling (DESIGN_SPEC 2.1.1).
 - **Tapping a row** opens an inline sheet: all reasons, a 12-month bank sparkline (this replaces the old Segment tab), and buttons
   **"সতর্কবার্তার খসড়া"** (Warning-eligible only) and **"মাঠের খবর"** (field check).
 - **Laptop layout:** list and map side by side, plus **PDF / CSV export**, a **multi-union select**, and a **share link**
@@ -271,9 +275,10 @@ Evidence becomes a footer link.
 └──────────────────────────────────────────────────────────┘
 ```
 - It's regenerated automatically after every radar pass.
-- It prints "এই তালিকা পুরনো" ("this list is out of date") if printed more than 24 days after the pass.
+- It prints "এই তালিকা {n} দিন পুরনো" ("this list is n days old") if printed more than 14 days after the pass, boxed after 24 days.
+  After 28 days it **refuses to generate**, because the forecast window is over (DESIGN_SPEC 1.8, 3.2).
 
-**Output 2: Approved community notice** (A4 or A5, Bangla, large type, pictures). It exists **only after an official approves a Warning.**
+**Output 2: Approved community notice** (A4 only: shrinking to A5 would push the text below the 13 pt Bangla minimum; Bangla, large type, pictures). It exists **only after an official approves a Warning.**
 ```
 ┌──────────────────────────────────────────┐
 │   [গ্রাম]-এর নদীতীরে ভাঙনের ঝুঁকি বেশি          │
@@ -288,10 +293,11 @@ Evidence becomes a footer link.
 │   অনুমোদন: [পদবী], [তারিখ]                    │
 │   শুনতে: [QR] বা [ফোন নম্বর]   ← recorded clip │
 │   ভাঙন দেখলে জানান: [ইউপি অফিসের ফোন]           │
-│   তালিকায় না থাকার মানে নিরাপদ নয়।               │
+│   অন্য জায়গাও ভাঙতে পারে — তীরের কাছে সাবধান থাকুন। │
 └──────────────────────────────────────────┘
 ```
 - **No percentages, no model talk.**
+- **The last line isn't "তালিকায় না থাকার মানে নিরাপদ নয়"**, because the community never sees a list. It says "other places can erode too; take care near the bank". (Draft; needs proofreading.)
 - **Feedback goes through the union parishad phone.** There's no anonymous web form: it's easier for people with low literacy, and it keeps a person in the loop.
 
 ### 5.6 Fixes
@@ -301,7 +307,7 @@ Evidence becomes a footer link.
 | **U1b** | **Village names as distance ranges along each bank** (e.g. "W 12.0–13.4 km: [village]"). A native speaker from the reach labels them on a map, starting with the 173 stretches that appear on ≥ 5 dates; a second person checks | 0.5 build + about 2 team days | The second checker agrees on ≥ 36 of 40 random ranges. **Unchecked ranges print "[union], km 12.4", never a guessed name** |
 | **U2** | Official brief (5.5, Output 1), browser-rendered with Noto Sans Bengali | 3 | Round 0 paper test (Part 7) |
 | **U3** | Labels "সবচেয়ে বেশি ঝুঁকি / Highest" (Warning-eligible) and "নজরে রাখুন / Watch" (rest of the top 20) | 0.5 | Task T1 in the sessions |
-| **U4** | `/today`: phone and laptop layouts, rank within union, inline history, freshness banner, offline after the first visit | 3.5 | Under 5 s on throttled 3G (Playwright); full journey in airplane mode; tasks T1–T3 |
+| **U4** | `/today`: phone and laptop layouts, rank within union, inline history, freshness banner, offline after the first visit. Built as **static HTML pages** (no framework, system Bangla font): the current Next.js pages ship 87.6–263 KB of JS (measured) | 3 (+ the 0.5-day prototype, which becomes its first half) | Place 1 on screen ≤ 3 s on a 3G profile and ≤ 5 s on slow 3G; first visit ≤ 36 KB (DESIGN_SPEC P1–P2); full journey in airplane mode; tasks T1–T3 |
 | **U5** | Screen B approval chain with roles per union | 0.5 | Task T4 |
 | **U7** | Community notice (5.5, Output 2), approval-gated | 1 | Task T6 |
 | **U8** | PDF + CSV export, multi-union select, share link | 1 | Task T3; an NGO participant shares to a second phone |
@@ -498,7 +504,7 @@ Biggest problem seen: ______        Strongest quote: ______
 | Dates | Build (code) | Team (people) | Gate to pass |
 |---|---|---|---|
 | **Sat 12 – Tue 15 Dec** | Commit F1/F3/F4 protocols; CI; pin Python; U1 union names; village-range sheet template | Check the theme list; 12 session requests; recruit 2 native speakers; Bangla consent form | Protocol commit dated before any result |
-| **Wed 16 – Sun 20 Dec** | Run **F1** and **F4** (18 Dec); ledger; fix the headline wording; median-error CI; start U2 | Village ranges labelled (frequent stretches first); expert email | F1/F4 in the ledger |
+| **Wed 16 – Sun 20 Dec** | **Clickable prototype** (static HTML, 12 Jul 2023 data) 16–17 Dec; run **F1** and **F4** (18 Dec); ledger; fix the headline wording; median-error CI; start U2 | Village ranges labelled (frequent stretches first); expert email; **Round P: 3-user prototype test, 19–20 Dec** (DESIGN_SPEC Part 6) | F1/F4 in the ledger; Round P results logged and DESIGN_SPEC at v1.1 **before U4 code starts on 21 Dec** |
 | **Mon 21 – Sun 27 Dec** | U2 official brief; U3 labels; U1b import village names; U10 tab clean-up; start U4 | Second-person village check; Bangla proofreading; **Round 0 paper test, 27 Dec** | Paper test passes (T5 by 2 native speakers) |
 | **Mon 28 Dec – Sun 3 Jan** | U4 `/today` (phone, laptop, offline); U5; U7 community notice; U8 export/share; `/discover` 56% and replay screens | **Round 1 sessions, 2–3 Jan** | 3G and offline tests pass; round 1 sheets complete |
 | **Mon 4 – Sun 10 Jan** | Round-1 fixes (by 6 Jan); U9 if on time; video; literature review (2 days); `REPRODUCE.md`; posters | **Round 2 sessions, 7–10 Jan** (Sirajganj field day); deploy; voiceover; Bangla clip; Twilio test | Round 2 results vs targets in 5.7, logged |
