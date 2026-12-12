@@ -17,7 +17,7 @@ for a judge to remember this, cut it.
 | `real_temporary_pct` | "…comes back: the bank really moves and returns" |
 | `unexplained_pct` | "…comes back, and we can explain only part of why" |
 
-- **If two categories are within each other's 95% CIs,** the clause names both: "…comes back, mostly [a] and [b]".
+- **If the 95% CIs of the two largest categories overlap,** the clause names both: "…comes back, mostly [a] and [b]".
 - **A category under 5% is reported as "small but present",** never rounded to zero.
 - **Until F1 is run,** the clause is "…comes back".
 
