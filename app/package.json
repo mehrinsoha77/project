@@ -2,6 +2,9 @@
   "name": "nadinet-app",
   "version": "3.0.0",
   "private": true,
+  "engines": {
+    "node": "22.x"
+  },
   "description": "NadiNet dashboard: Sentinel-1 bank monitoring and 28-day erosion risk for the Jamuna",
   "scripts": {
     "dev": "next dev -p 3000",
