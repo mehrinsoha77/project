@@ -436,6 +436,10 @@ def main(argv=None) -> int:
         index.append({"union": name, "slug": u["slug"], "code": u["code"], "upazila": upz, "n": len(items)})
 
     unions_path.write_text(json.dumps(codes, ensure_ascii=False, indent=1), encoding="utf-8")
+    # segment -> union lookup for the dashboard's warning panel (U5: approval chain per union)
+    seg_path = out.parent / "segments.json"
+    seg_path.write_text(json.dumps({s["segment_id"]: [s["union"], s["upazila"], code_of[s["union"]]["slug"], s["km"]]
+                                    for s in places if s["union"]}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     (out / "index.json").write_text(json.dumps(
         {"pass_date": a.date, "pass_id": pass_id, "asof": asof.isoformat(), "freshness": state, "demo": bool(a.demo),
          "n_listed": len(listed), "unions": index, "base_url_set": base is not None}, ensure_ascii=False, indent=1),

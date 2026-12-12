@@ -2,7 +2,7 @@
 
 import dynamic from "next/dynamic";
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { Info, Layers } from "lucide-react";
+import { Download, Info, Layers, Link2, ListChecks, Printer } from "lucide-react";
 import { api, type Banks, type Metrics, type Pass, type PredIndex, type Prediction, type Reach } from "@/lib/api";
 import { bankGeometry, positionsFor, type LatLon } from "@/lib/banks";
 import type { MapLine, MapMarker } from "@/components/Map";
@@ -13,7 +13,7 @@ import { TopList } from "@/components/TopList";
 import { SegmentCard } from "@/components/SegmentCard";
 import { AlertPanel } from "@/components/AlertPanel";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { fmtDate, segmentLabel } from "@/lib/utils";
+import { fmtDate, segmentLabel, TIER_WORD } from "@/lib/utils";
 
 const RiverMap = dynamic(() => import("@/components/Map"), {
   ssr: false,
@@ -33,6 +33,10 @@ export default function Dashboard() {
   const [radar, setRadar] = useState(true);
   const [street, setStreet] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [initial, setInitial] = useState<string | null>(null);
+  const [copied, setCopied] = useState(false);
+  const [places, setPlaces] = useState<Record<string, [string, string, string, number]>>({});
+  const [briefDate, setBriefDate] = useState<string | null>(null);
 
   useEffect(() => {
     Promise.all([api.reach(), api.passes(), api.predIndex(), api.metrics()])
@@ -41,7 +45,17 @@ export default function Dashboard() {
         setPasses(p);
         setIndex(ix);
         setMetrics(m);
-        setI(ix.length - 1);
+        // Deep link from the /today sheet: /dashboard?d=<date>&seg=<id> (U8 share link too)
+        const q = new URLSearchParams(window.location.search);
+        const d = q.get("d");
+        const seg = q.get("seg");
+        const k = d ? ix.findIndex((x) => x.date === d) : -1;
+        setI(k >= 0 ? k : ix.length - 1);
+        if (seg && /^[WE]-\d{5}$/.test(seg)) {
+          setSel(seg);
+          setInitial(seg);
+          setTab("alerts");
+        }
       })
       .catch((e) => setError(String(e)));
   }, []);
@@ -85,7 +99,7 @@ export default function Dashboard() {
           positions: seg,
           color: TIER_COLOR[p.tier],
           weight: p.tier === "warning_eligible" ? 8 : 6,
-          tooltip: `#${p.rank} ${segmentLabel(p.id)} · ${(p.p * 100).toFixed(0)}%`,
+          tooltip: `#${p.rank} ${segmentLabel(p.id)} · ${TIER_WORD[p.tier]}`,
         });
         markers.push({ id: `${p.id}|rk`, at: pt, color: TIER_COLOR[p.tier], radius: 4, label: `${p.rank}`, stroke: "#000" });
       } else if (p.mon) {
@@ -99,10 +113,40 @@ export default function Dashboard() {
     return { lines, markers };
   }, [geom, prevGeom, preds, sel]);
 
+  useEffect(() => {
+    fetch("/data/print/segments.json").then((r) => (r.ok ? r.json() : {})).then(setPlaces).catch(() => {});
+    fetch("/data/print/brief/index.json").then((r) => (r.ok ? r.json() : null)).then((b) => setBriefDate(b?.pass_date ?? null)).catch(() => {});
+  }, []);
+
+  // U10: no Segment tab. Choosing a stretch shows its history inline under the list.
   const select = useCallback((id: string) => {
     setSel(id);
-    setTab("segment");
+    setTab("top");
+    setTimeout(() => document.getElementById("segment-inline")?.scrollIntoView({ block: "nearest", behavior: "smooth" }), 50);
   }, []);
+
+  // U8: export and share
+  const downloadCsv = () => {
+    if (!preds || !date) return;
+    const top = preds.filter((p) => p.tier === "watch" || p.tier === "warning_eligible").sort((a, b) => a.rank - b.rank);
+    const rows = [["rank", "stretch_id", "union", "upazila", "km", "tier", "top_reason", "pass_date"]].concat(
+      top.map((p) => {
+        const pl = places[p.id] ?? ["", "", "", ""];
+        return [String(p.rank), p.id, pl[0], pl[1], String(pl[3] ?? ""), TIER_WORD[p.tier], p.reasons?.[0] ?? "", date];
+      }),
+    );
+    const csv = "\ufeff" + rows.map((r) => r.map((c) => (/[",\n]/.test(c) ? `"${c.replace(/"/g, '""')}"` : c)).join(",")).join("\r\n");
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" }));
+    a.download = `nadinet-top20-${date}.csv`;
+    a.click();
+  };
+  const copyLink = () => {
+    const u = `${window.location.origin}/dashboard?d=${date}${sel ? `&seg=${sel}` : ""}`;
+    navigator.clipboard?.writeText(u).then(() => setCopied(true), () => window.prompt("", u));
+  };
+  useEffect(() => setCopied(false), [date, sel]);
+  const selUnion = sel ? places[sel] : undefined;
   const focus: LatLon | null = sel && geom ? geom.points.get(sel) ?? null : null;
 
   if (error) return <div className="container py-10 text-sm text-status-critical">Could not load data: {error}. Run `python -m src.api.export`.</div>;
@@ -155,26 +199,40 @@ export default function Dashboard() {
               <TabsTrigger value="top" className="flex-1">
                 Top 20
               </TabsTrigger>
-              <TabsTrigger value="segment" className="flex-1">
-                Segment
-              </TabsTrigger>
               <TabsTrigger value="alerts" className="flex-1">
-                Alerts
+                Warnings
               </TabsTrigger>
             </TabsList>
             <TabsContent value="top">
+              <div className="mb-2 flex flex-wrap gap-1.5 text-xs">
+                <button onClick={downloadCsv} className="inline-flex items-center gap-1 rounded-md border px-2 py-1.5 hover:bg-muted">
+                  <Download className="h-3.5 w-3.5" /> CSV
+                </button>
+                <button onClick={copyLink} className="inline-flex items-center gap-1 rounded-md border px-2 py-1.5 hover:bg-muted">
+                  <Link2 className="h-3.5 w-3.5" /> {copied ? "Link copied" : "Copy link"}
+                </button>
+                {selUnion && (
+                  <a href={`/today/${selUnion[2]}/${date}`} className="inline-flex items-center gap-1 rounded-md border px-2 py-1.5 hover:bg-muted">
+                    <ListChecks className="h-3.5 w-3.5" /> {selUnion[0]} field list (বাংলা)
+                  </a>
+                )}
+                {selUnion && briefDate === date && (
+                  <a href={`/print/brief/${selUnion[2]}`} className="inline-flex items-center gap-1 rounded-md border px-2 py-1.5 hover:bg-muted">
+                    <Printer className="h-3.5 w-3.5" /> Print brief
+                  </a>
+                )}
+              </div>
+              <p role="status" className="sr-only">{copied ? "Link copied" : ""}</p>
               {preds ? <TopList preds={preds} selected={sel} onSelect={select} /> : <p className="text-sm text-muted-foreground">Loading…</p>}
+              {sel && (
+                <div id="segment-inline" className="mt-3">
+                  <SegmentCard id={sel} reach={reach} pred={preds?.find((p) => p.id === sel)} forecastDate={date} onClose={() => setSel(null)} />
+                </div>
+              )}
               <p className="mt-2 flex gap-1.5 text-[11px] text-muted-foreground">
                 <Info className="mt-0.5 h-3 w-3 shrink-0" />
-                Risk = calibrated probability of losing ≥ {metrics?.label_stats?.threshold_m ?? 20} m within 28 days. The absence of an alert does not mean a bank is safe.
+                The list ranks stretches by their calibrated risk of losing ≥ {metrics?.label_stats?.threshold_m ?? 20} m within 28 days; officials see tier words, not percentages. Not being on the list doesn&apos;t mean safe.
               </p>
-            </TabsContent>
-            <TabsContent value="segment">
-              {sel ? (
-                <SegmentCard id={sel} reach={reach} pred={preds?.find((p) => p.id === sel)} forecastDate={date} onClose={() => setSel(null)} />
-              ) : (
-                <p className="text-sm text-muted-foreground">Click a segment on the map or in the Top 20 list.</p>
-              )}
             </TabsContent>
             <TabsContent value="alerts">
               {preds && (
@@ -184,6 +242,7 @@ export default function Dashboard() {
                   onFocus={select}
                   jumpDate={warnIdx >= 0 && warnIdx !== i ? index[warnIdx].date : undefined}
                   onJump={() => setI(warnIdx)}
+                  initial={initial}
                 />
               )}
             </TabsContent>

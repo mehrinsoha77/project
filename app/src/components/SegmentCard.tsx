@@ -5,7 +5,7 @@ import { MapPin, X } from "lucide-react";
 import { api, type Prediction, type Reach } from "@/lib/api";
 import { BankSeriesChart } from "@/components/charts";
 import { Badge } from "@/components/ui/badge";
-import { BANK_LABEL, cn, fmtDate, pct, segmentLabel, signedMetres } from "@/lib/utils";
+import { BANK_LABEL, cn, fmtDate, segmentLabel, signedMetres, TIER_WORD } from "@/lib/utils";
 import { TIER_COLOR } from "@/components/RiskLegend";
 
 const YEARS = Array.from({ length: 11 }, (_, i) => 2015 + i);
@@ -34,12 +34,7 @@ export function useSegmentHistory(id: string | null) {
   return data;
 }
 
-const TIER_LABEL: Record<string, string> = {
-  warning_eligible: "Warning-eligible",
-  watch: "Watch",
-  monitor: "Monitor",
-  none: "Below Watch",
-};
+const TIER_LABEL = TIER_WORD;
 
 type Props = {
   id: string;
@@ -82,11 +77,8 @@ export function SegmentCard({ id, reach, pred, forecastDate, revealed = true, on
       {pred ? (
         <div className="grid grid-cols-3 gap-2 px-3 py-2 text-xs">
           <div>
-            <div className="text-[11px] text-muted-foreground">28-day risk</div>
-            <div className="text-base font-semibold">{pct(pred.p)}</div>
-            <div className="mt-1 h-1.5 w-full rounded-full bg-river-light/60 dark:bg-river-dark/40">
-              <div className="h-full rounded-full bg-river" style={{ width: `${Math.max(2, pred.p * 100)}%` }} />
-            </div>
+            <div className="text-[11px] text-muted-foreground">On the list as</div>
+            <div className={cn("text-base font-semibold", pred.tier === "warning_eligible" && "text-status-critical")}>{TIER_WORD[pred.tier]}</div>
             <div className="mt-0.5 text-[10px] text-muted-foreground">rank {pred.rank} · persistence rank {pred.b0_rank}</div>
           </div>
           <div>

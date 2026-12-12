@@ -13,7 +13,7 @@ export function StatsPanel({ pass, preds, totalSegments }: Props) {
     { label: "Radar pass", value: pass ? fmtDate(pass.date) : "–", sub: pass ? `${pass.platform} · track 150 · 05:56 local` : "" },
     { label: "Segments seen", value: `${observed} / ${totalSegments}`, sub: "200 m segments with a bank line on this pass" },
     { label: "Retreat on this pass", value: String(monitor), sub: "Monitor: moved ≥ threshold since last pass (unconfirmed)" },
-    { label: "Watch · Warning-eligible", value: `${watch} · ${warn}`, sub: "Warnings still need an official's approval" },
+    { label: "On the list · Highest", value: `${watch} · ${warn}`, sub: "Highest: a named official must approve any warning" },
   ];
   return (
     <div className="grid grid-cols-2 gap-2 lg:grid-cols-4">
