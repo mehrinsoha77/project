@@ -76,6 +76,7 @@ body { font-family: "Noto Sans Bengali", sans-serif; font-size: 14pt; line-heigh
 .n-listen { display: flex; gap: 6mm; align-items: flex-start; margin: 3mm 0 0; }
 .n-listen .qr svg, .n-listen .qr-missing { width: 38.5mm; height: 38.5mm; }
 .n-listen p { font-size: 18pt; font-weight: 700; margin: 0 0 2mm; line-height: 1.45; }
-.n-caution { font-size: 18pt; font-weight: 700; margin: auto 0 0; border-top: 3px solid #000; padding-top: 2mm; line-height: 1.45; }
-.n-foot { font-size: 14pt; margin: 1mm 0 0; }
+.n-listen .n-cap { font-size: 14pt; font-weight: 400; margin: 0.5mm 0 0; text-align: center; }
+.n-caution { font-size: 18pt; font-weight: 700; margin: 1mm 0 0; border-top: 3px solid #000; padding-top: 2mm; line-height: 1.45; }
+.n-foot { font-size: 14pt; margin: auto 0 0; }
 .n-blocked { font-size: 24pt; font-weight: 700; }

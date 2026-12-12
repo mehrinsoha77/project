@@ -42,3 +42,17 @@ export const readBrief = (slug: string) => (/^[a-z0-9-]+$/.test(slug) ? read<Bri
 export function bnDigits(s: string | number, digits: string): string {
   return String(s).replace(/[0-9]/g, (c) => digits[Number(c)]);
 }
+
+export type Notice = {
+  schema: number; warning_id: string; union: string; slug: string; upazila: string; segment: string;
+  pass_date: string; approved_at: string; demo: boolean; strings_status: string; names_status: string;
+  village_verified: boolean;
+  text: { headline: string; actions: string[]; approval: string; listen: string; call: string; report: string;
+    caution: string; foot: string; draft: string; qr_missing: string };
+  pictograms: string[]; drawing: string; qr: QR; phones_missing: string[]; git_rev: string;
+};
+
+export const noticeIndex = () =>
+  read<{ union: string; slug: string; warning_id: string; demo: boolean }[]>("notice/index.json") ?? [];
+export const readNotice = (slug: string, id: string) =>
+  /^[a-z0-9-]+$/.test(slug) && /^[a-z0-9-]+$/.test(id) ? read<Notice>(`notice/${slug}/${id}.json`) : null;

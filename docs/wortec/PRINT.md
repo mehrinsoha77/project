@@ -28,3 +28,21 @@ node scripts/check_print.mjs http://localhost:3123 /print/brief/gohaliabari --pd
 | Rendering on phones | Chrome on a Samsung A-series and a Redmi, and Safari on an iPhone, show the brief page without broken conjuncts | **Not done** |
 
 The PDFs in `docs/wortec/print/` were made by `check_print.mjs` from the demo pass (12 Jul 2023). Print those for the gate.
+
+## The community notice (U7)
+```bash
+python scripts/gen_notice.py --date 2023-07-24 --segment E-61100 --demo     # → /print/notice/gohaliabari/2023-07-24-e-61100
+```
+- It's made **only from an approval record** with a named official and a role: `data/processed/alerts/audit.jsonl`, written by `dispatch_warning`. The demo reads only `data/demo/approvals_demo.jsonl`, and every demo notice prints "উদাহরণ — পুরনো তথ্য …, আসল সতর্কবার্তা নয়".
+- Only for a **Highest** place. 12 Jul 2023 has none, so the demo notice uses the next pass, **24 Jul 2023**, where E-61100 in Gohaliabari (Kalihati) was Highest.
+- A live notice is **refused until the village name is VERIFIED** (U1b). The demo names the union instead.
+- The last line is always "অন্য জায়গাও ভাঙতে পারে — তীরের কাছে সাবধান থাকুন".
+- There are no percentages, stretch IDs or model talk on the sheet, and every digit is Bengali.
+- Without `NADINET_CLIP_URL` the listen QR box says the link isn't set. Without `contacts.json` both phone lines say the number hasn't been added.
+
+| Human gate (not done) | Pass rule |
+|---|---|
+| Native speaker, 30 s, notice pinned at 1.5 m | Names the village and at least one action |
+| 2 printers, 90 gsm | Nothing cut off; pictograms and bank sketch visible on a photocopy |
+| Listen QR | Scans on a cheap Android phone and plays the Bangla clip (needs the clip and its URL: Module 12) |
+| Pictograms (drawn for this project, DRAFT) | 2 of 3 people name each one correctly (DESIGN_SPEC 3.3); redraw if not |
