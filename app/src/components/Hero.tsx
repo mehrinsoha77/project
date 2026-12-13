@@ -26,23 +26,24 @@ export function Hero({ wow, stats }: { wow: Wow; stats: Stat[] }) {
             <Satellite className="h-3.5 w-3.5 text-river" /> Sentinel-1 radar · Jamuna, Bangladesh · 2015–2025
           </p>
           <h1 className="text-3xl font-semibold leading-tight tracking-tight sm:text-5xl">
-            Watching the Jamuna&apos;s banks <span className="text-river">through monsoon cloud</span>.
+            More than half the riverbank a satellite sees vanish <span className="text-river">comes back</span>.
           </h1>
           <p className="mt-4 max-w-xl text-base text-muted-foreground sm:text-lg">
-            NadiNet maps the river&apos;s banks after every free Sentinel-1 radar pass and tells local officials which
-            200&nbsp;m stretches are most likely to lose land in the next 28 days — tested against what really happened.
+            We count only the land that stays gone. NadiNet reads the Jamuna&apos;s banks through monsoon cloud after every free
+            Sentinel-1 radar pass and tells local officials which 200&nbsp;m stretches to check first — tested against what
+            really happened.
           </p>
           <div className="mt-6 flex flex-wrap gap-3">
             <Button asChild size="lg">
-              <Link href="/demo">
-                Watch the replay <ArrowRight className="h-4 w-4" />
+              <Link href="/discover/1">
+                See how <ArrowRight className="h-4 w-4" />
               </Link>
             </Button>
             <Button asChild size="lg" variant="outline">
-              <Link href="/dashboard">Open the dashboard</Link>
+              <Link href="/today">Where to check first</Link>
             </Button>
           </div>
-          <div className="mt-8 grid grid-cols-1 gap-2 sm:grid-cols-3">
+          <div className="mt-8 grid grid-cols-1 gap-2 sm:grid-cols-2">
             {stats.map((s) => (
               <div key={s.label} className="rounded-lg border bg-card p-3">
                 <div className="text-[11px] text-muted-foreground">{s.label}</div>

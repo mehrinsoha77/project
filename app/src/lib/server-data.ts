@@ -18,4 +18,5 @@ function read<T>(rel: string): T | null {
 export const serverData = {
   metrics: () => read<Metrics>("metrics.json") ?? {},
   wow: () => read<NonNullable<Wow>>("wow/wow.json"),
+  finding: () => read<{ finding: { numbers: Record<string, { n: number; back: number; pct: number }> } }>("discover.json")?.finding?.numbers ?? null,
 };

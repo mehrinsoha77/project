@@ -467,7 +467,7 @@ Biggest problem seen: ______        Strongest quote: ______
 | 5 | Why trust the list: **56% comes back**; we count only what lasts | "One reach; cause per F1: [result]." |
 | 6 | Traps caught by measuring: map 100 m → 20 m; radar judged fairly 38% → 71% | "Fixes the map, not the ranking; 90th percentile 499 m." |
 | 7 | Proof: 42.3% vs 4.1%; 9/20 vs 0/20; downstream 36.1% vs 4.8% | "Test years scored once; rules committed in advance." |
-| 8 | Pre-registered tests F1, F4, F3, with results | "Any test that failed is shown here." |
+| 8 | Pre-registered tests F1, F4, F3, F5, with results (F4 run 13 Dec 2026: persistence no better than a random pick; model +36.8 pts over random) | "Any test that failed or wasn't run is shown here." |
 | 9 | A person decides: the approval chain; what we refuse to do (no LOW, no "safe", no automatic warnings) | "No public warning has been sent." |
 | 10 | Next: pilot with field checks, second river, paper; ledger QR | "Not built: field validation, gauge data, a second river." |
 
@@ -481,7 +481,7 @@ Biggest problem seen: ______        Strongest quote: ______
 | Deploy API (Render, `render.yaml`); set `NADINET_API_URL` on Vercel | Team | 4–6 Jan | `/api/health` ok; an alert draft works when deployed |
 | New 3-minute video around Parts 6.1–6.2 (Playwright recorder in `docs/video/source/`) | Build | 4–8 Jan | Captions match the script word for word |
 | Voiceover | Team | 8–10 Jan | Audio aligned, 1080p export |
-| Bangla warning clip (native speaker from Sirajganj/Tangail; script in `app/public/voices/README.md`) | Team | by 10 Jan | `warning_bangla.mp3` in place; the UI stops saying "missing" |
+| ~~Bangla warning clip~~ **Cut from scope 13 Dec 2026** (with U11, the audio link). The community notice reaches families through the union parishad phone; its QR opens /today | — | — | — |
 | Live Twilio test (trial account; verified test phone only) | Team | by 10 Jan | Real SMS and call received, screenshotted, logged |
 | YouTube (unlisted) and submission link | Team | by 12 Jan | Plays in an incognito window |
 

@@ -1,10 +1,23 @@
 # NadiNet v3.0 — নদীনেট
 
-**Free Sentinel-1 radar watches the Jamuna's banks through monsoon cloud, after every satellite pass, and ranks 200 m bank segments by their risk of losing land in the next 28 days — tested against what actually happened in held-out years.**
+**Satellites see riverbanks move through monsoon cloud, but more than half of what they see disappear comes back. NadiNet counts only the land that stays gone. That turns a signal no better than a random pick into a list, after every radar pass (every 12 days), that an upazila officer can act on: on a phone or on paper, in Bangla.**
 
 ![Landing page: a 99%-cloud Sentinel-2 scene next to the Sentinel-1 radar pass of the same week](docs/img/landing.png)
 
 > NadiNet is advisory decision support for officials and NGOs. The absence of an alert does not mean a bank is safe. A person approves every public warning.
+
+## The finding
+
+| | |
+|---|---|
+| **56.4%** of apparent 28-day bank retreats of 40 m or more are gone six months later | 14,711 of **26,099** cases, 2015–2025 |
+| Monsoon | **61.1%** (5,666 of 9,276) |
+| Dry season | **53.8%** (9,045 of 16,823) |
+| Why it comes back (flooding, tracing noise or real temporary movement) | **Not yet measured.** Pre-registered test F1 runs once on 18 Dec 2026 ([protocol](docs/VALIDATION.md)) |
+| What it does to the usual guess | "It eroded recently" picks 4.1% real losses in its top 20, **no better than a random pick** of 20 stretches (5.5%; difference −1.4 pts, 95% CI −3.3 to +0.1; pre-registered test F4) |
+
+This is why the usual guess fails: most of the loss it reacts to comes back. NadiNet's labels count only land still gone six months later, so its top 20 holds 42.3% real losses on the same days (below).
+All numbers: [claims ledger](docs/CLAIMS_LEDGER.md). Reproduce the 56.4% from git with the one-liner in [docs/wortec/FINAL_PLAN.md](docs/wortec/FINAL_PLAN.md) §4.6.
 
 ## Demo video
 
