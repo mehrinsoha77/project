@@ -223,8 +223,10 @@ def bangla_places_paper(r: Report) -> None:
             "Screen C (/field-check) isn't built and /f/NN has no redirect, so that QR would open a 404")
     notices = load(DATA / "print" / "notice" / "index.json")
     live = [n for n in notices if not n.get("demo")]
-    r.check(bool(os.environ.get("NADINET_CLIP_URL")), "Bangla clip address set (NADINET_CLIP_URL)",
-            "not set: the notice's listen QR box says the link isn't set yet")
+    qr_urls = [(load(DATA / "print" / "notice" / n["slug"] / f"{n['warning_id']}.json").get("qr") or {}).get("url", "")
+               for n in notices]
+    r.check(all("/t/" in u for u in qr_urls), "notice QR opens /today (voice clip cut from scope)",
+            f"a notice QR doesn't point at /t/NN: {qr_urls}", f"{len(qr_urls)} notice(s)")
     contacts = ROOT / "data" / "processed" / "contacts.json"
     r.check(contacts.exists(), "union parishad phone numbers (data/processed/contacts.json)",
             "missing: notices print no union parishad number")

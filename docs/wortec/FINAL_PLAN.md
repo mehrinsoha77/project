@@ -196,7 +196,7 @@ Before the deck is final, add "56.4%", "86 m", "64 of 65" and "9 of 20" to `src/
 | Upazila PIO or committee chair | Phone | `/today`, plus the **official brief** | "Where do I send my team first?" |
 | BWDB engineer | Laptop | `/today` wide layout; PDF + CSV export; multi-union filter | "Which stretches in my area need a site visit?" |
 | NGO programme officer | Laptop + phone | `/today` with multi-union filter; share link; official brief | "Which communities should my field team visit?" |
-| Community leader | Paper (and the voice call) | The **approved community notice**, only after an official approves a Warning | "Which bank should I warn my neighbours about?" |
+| Community leader | Paper, through the union parishad phone (voice clip cut) | The **approved community notice**, only after an official approves a Warning | "Which bank should I warn my neighbours about?" |
 
 **Why the community leader gets a notice and not the list:** the project's rule is that stretch-level risk lists stay with officials, because
 they can move land prices, and that public messages go out only after approval. The community notice is the approved message
@@ -315,7 +315,7 @@ Evidence becomes a footer link.
 | **U8** | PDF + CSV export, multi-union select, share link | 1 | Task T3; an NGO participant shares to a second phone |
 | **U9** | Field check (Screen C) | 1.5 | Task T7. **Build only if U1–U8 are done by 3 Jan** |
 | **U10** | Remove the Segment tab (history inline); Evidence becomes a footer link | 0.5 | No user ever lands on a page with only charts |
-| **U11** | Audio link on the community notice (QR or phone number to the recorded clip) | 0.25 | Plays on a basic Android phone; depends on the Bangla clip being recorded |
+| ~~**U11**~~ | **Cut from scope 13 Dec 2026** with the voice clip. The notice's QR opens /today instead | — | — |
 
 **About 12.75 build days.** The cost is paid for by cuts listed in Part 13 (F2, Zenodo, permanence sensitivity, Poster 3 merged).
 

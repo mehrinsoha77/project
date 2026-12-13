@@ -48,7 +48,9 @@ def test_warning_needs_named_official_then_is_logged_not_sent(client):
     ok = c.post(f"/api/alerts/{d['alert_id']}/approve", json=dict(official_name="Test Official", role="UNO")).json()
     assert ok["status"] == "logged_not_sent"
     out = (tmp / "outbox.jsonl").read_text(encoding="utf-8").splitlines()
-    assert len(out) == 2 and all(json.loads(x)["status"] == "logged_not_sent" for x in out)
+    # SMS only: the Bangla voice clip is cut from scope and speech is never synthesised
+    assert len(out) == 1 and all(json.loads(x)["status"] == "logged_not_sent" for x in out)
+    assert json.loads(out[0])["kind"] == "sms"
     assert "+8801700000000" not in (tmp / "outbox.jsonl").read_text()          # numbers are masked
     again = c.post(f"/api/alerts/{d['alert_id']}/approve", json=dict(official_name="Test Official", role="UNO"))
     assert again.status_code == 409

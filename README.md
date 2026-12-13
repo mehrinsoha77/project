@@ -54,7 +54,7 @@ The Jamuna erodes homes, farmland and embankments every year, and much of the da
 
 1. **Detection** — after each Sentinel-1 pass, the bank line of both mainland banks at 10 m, through any cloud.
 2. **Risk ranking** — a calibrated probability, per 200 m segment, of losing ≥ 40 m of land within 28 days *that is still lost six months later* (the threshold is 2× the measured bank-position error).
-3. **Alerts** — a weekly PDF brief and dashboard for upazila/union committees, BWDB and NGOs. A Warning (prerecorded Bangla voice call + SMS) goes to residents **only after an official approves it**.
+3. **Alerts** — a weekly PDF brief and dashboard for upazila/union committees, BWDB and NGOs. A Warning (SMS, plus a printed Bangla community notice through the union parishad; no voice call, since the recorded Bangla clip is cut from scope and NadiNet never synthesises speech) goes to residents **only after an official approves it**.
 
 What it does **not** claim: a 24-hour collapse forecast, sub-metre maps, bed shear stress or pore pressure, zero-shot use on other rivers, or any number not in the ledger.
 
@@ -149,7 +149,7 @@ Python 3.13 · rasterio/GDAL (HTTP range reads of COGs) · NumPy/SciPy/scikit-im
 
 * **Upazila and union disaster management committees** (Kazipur, Sirajganj Sadar, Chauhali, Shahjadpur; Bhuapur, Tangail Sadar, Nagarpur) and **BWDB field offices** — weekly ranked list to target inspections and emergency works.
 * **NGOs in char and riverbank areas** — relocation support and anticipatory cash.
-* **Riverbank households** — reached only through those institutions, by an official-approved Bangla voice call and SMS.
+* **Riverbank households** — reached only through those institutions, by an official-approved SMS and printed Bangla notice.
 
 Partners, funding and the honest moat: [docs/PARTNERS.md](docs/PARTNERS.md).
 

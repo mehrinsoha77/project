@@ -510,7 +510,7 @@ y≈1128 [   অনুমোদনের জন্য পাঠান   ]       
 |---|---|
 | Typing in the textarea | Autosaves to `localStorage.draft.{id}` every 1,000 ms |
 | Back, Android or browser | Leaves without a dialog. Coming back restores the draft, with C15 "আগের খসড়া ফিরিয়ে আনা হয়েছে" |
-| Tap "কণ্ঠবার্তা শুনুন" | Plays `/voices/warning_bangla.mp3`. The label changes to "■ থামান"; tapping again stops it. One audio at a time |
+| Tap "কণ্ঠবার্তা শুনুন" | **Cut from scope 13 Dec 2026** (no clip; the button isn't shown). Was: plays `/voices/warning_bangla.mp3`. The label changes to "■ থামান"; tapping again stops it. One audio at a time |
 | Tap "পদবী বদলান" | Opens the role sheet |
 | Keyboard | Tab through: back → language → textarea → voice → change role → send. Ctrl+Enter in the textarea does **not** send: sending is always an explicit button |
 | Screen reader | The counter is `aria-live="polite"` (announced after 1,000 ms of no typing); the stepper uses `aria-current="step"`; success and error are announced through C15 |
@@ -713,8 +713,8 @@ It's generated **only from an approved warning** (2.2.2, approver view). Coordin
 | Drawing | 15 | 58 | 180 × 76 | line art 2.5 pt; labels 18 pt | The river, the bank, houses, and the warned stretch marked with a 4 pt bracket labelled "এই অংশ". Drawn per village from the map geometry, simplified: **no satellite image** (it would be grey dots on paper) |
 | Actions 1–3 | 15 | 140, 164, 188 | 180 × 22 each | pictogram 20 × 20 mm at x 15 (2.5 pt lines); text at x 41–195, 24 pt 700 | 1: "মালামাল ও গবাদিপশু সরানোর প্রস্তুতি নিন" · 2: "তীরের কিনারা থেকে দূরে থাকুন" · 3: "ইউনিয়ন পরিষদের নির্দেশনা মেনে চলুন" |
 | Approval | 15 | 214 | 180 × 9 | 18 pt | "অনুমোদন: {পদবী}, {উপজেলা} · {তারিখ}" |
-| Listen QR → the recorded clip | 15 | 228 | 30 × 30 | caption 14 pt at y 260 | "শুনতে স্ক্যান করুন" |
-| Phone lines | 55 | 228 | 140 × 28 | 18 pt 700, two lines | "অথবা ফোন করুন: {নম্বর}" / "ভাঙন দেখলে জানান: {ইউপি অফিসের নম্বর}" |
+| QR → `/today` for the union (`/t/NN`; the voice clip is cut from scope, 13 Dec 2026) | 15 | 228 | 30 × 30 | caption 14 pt at y 260 | "আরও জানতে স্ক্যান করুন" |
+| Phone lines | 55 | 228 | 140 × 28 | 18 pt 700, two lines | "প্রশ্ন থাকলে ফোন করুন: {নম্বর}" / "ভাঙন দেখলে জানান: {ইউপি অফিসের নম্বর}" |
 | Caution line | 15 | 266 | 180 × 9 | 18 pt 700 | "অন্য জায়গাও ভাঙতে পারে — তীরের কাছে সাবধান থাকুন।" |
 | Footer | 15 | 276 | 180 × 6 | 14 pt | Demo: "উদাহরণ — পুরনো তথ্য ({তারিখ}), আসল সতর্কবার্তা নয়"; live: "নদীনেট · {তারিখ}" |
 

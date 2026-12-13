@@ -50,8 +50,9 @@ Rehearse at least five full runs. Fallbacks are at the end.
 6. Open the **Dashboard → Alerts** tab. Select a Warning-eligible segment,
    type a union name, *Draft Warning for official review*. An "official"
    enters a name and role and approves. With the API running, the console
-   gateway writes the SMS and the voice call to the outbox (or Twilio rings the
-   test phone, if configured). Show the Bangla text on screen.
+   gateway writes the SMS to the outbox (or Twilio texts the test phone, if
+   configured). No voice call: the Bangla clip is cut from scope. Show the
+   Bangla text on screen, then the printed community notice.
 
 ## 10 minutes — the deep dive
 
