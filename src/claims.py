@@ -101,6 +101,44 @@ def f1_status() -> dict:
     return dict(run=True, values=vals, largest=max(vals, key=vals.get) if vals else None)
 
 
+def preregistered_rows() -> list[dict]:
+    """F4, F3 and F5 (docs/VALIDATION.md, 'Pre-registered tests'): one row each, whatever they show."""
+    rows = []
+    f4 = _json(config.PROCESSED / "f4_random_baseline.json")
+    if f4:
+        p, m = f4["persistence_minus_random"], f4["model_minus_random"]
+        pts = lambda d: f"{100 * d['mean']:+.1f} pts (95% CI {100 * d['lo']:+.1f} to {100 * d['hi']:+.1f})"
+        rows.append(dict(claim="F4: persistence is no better than a random pick of 20 stretches",
+                         status="Measured" if f4["persistence_verdict"] == "about_chance" else "Not met",
+                         value=(f"persistence {100 * f4['mean_persistence']:.1f}% vs random {100 * f4['mean_random']:.1f}%: "
+                                f"{pts(p)}, {f4['n_dates']} test dates"),
+                         how="Pre-registered F4; 4,000 random draws per date, same precision@20, moving-block bootstrap"))
+        rows.append(dict(claim="F4: the model beats a random pick of 20 stretches",
+                         status="Measured" if f4["model_above_random"] else "Not met",
+                         value=f"model {100 * f4['mean_model']:.1f}% vs random {100 * f4['mean_random']:.1f}%: {pts(m)}",
+                         how="Pre-registered F4 (same run)"))
+    else:
+        rows.append(dict(claim="F4: persistence and the model against a random pick", status="Target",
+                         how="Pre-registered F4 (docs/VALIDATION.md)"))
+    f3 = _json(config.PROCESSED / "f3_prospective_2026.json")
+    rows.append(dict(claim="F3: the frozen model beats persistence on 2026, a year it never saw",
+                     status=("Measured" if f3 and f3.get("passed") else "Not met") if f3 else "Target",
+                     value=(f"model {100 * f3['mean_model']:.1f}% vs persistence {100 * f3['mean_persistence']:.1f}%, "
+                            f"{f3['n_dates']} dates" if f3 and "mean_model" in f3 else "–"),
+                     how="Pre-registered F3, run once on 15 Jan 2027 with model rev df83b06"))
+    f5 = _json(config.PROCESSED / "f5_generalization.json")
+    rows.append(dict(claim="F5: the came-back finding holds on a second reach of the Jamuna",
+                     status=("Measured" if f5.get("within_10_pts") else "Not met") if f5 else "Target",
+                     value=(f"second reach flooding+noise {f5['second_pct']:.1f}% vs main {f5['main_pct']:.1f}%"
+                            if f5 and "second_pct" in f5 else "–"),
+                     how="Pre-registered F5 (upstream reach 24.85–25.20 N, monsoon 2023); needs the team's AWS access"))
+    return rows
+
+
+def _json(p) -> dict | None:
+    return json.loads(p.read_text()) if p.exists() else None
+
+
 def ledger() -> list[dict]:
     mv, tr, tm = _load("mask_validation"), _load("test_results"), _load("timing")
     out = []
@@ -194,6 +232,8 @@ def ledger() -> list[dict]:
     else:
         out.append(dict(claim="Time from a pass becoming available to an updated map", status="Target",
                         how="Timed end-to-end runs on five recent passes"))
+
+    out.extend(preregistered_rows())
 
     out.append(dict(claim="Radar coherence adds predictive value", status="Not built",
                     how="Needs SLC interferometric processing; not built in this run, so no claim is made"))

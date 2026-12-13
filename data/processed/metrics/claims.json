@@ -60,6 +60,30 @@
     "how": "Timed end-to-end runs (download → mask → banks → features → ranked list)"
   },
   {
+    "claim": "F4: persistence is no better than a random pick of 20 stretches",
+    "status": "Measured",
+    "value": "persistence 4.1% vs random 5.5%: -1.4 pts (95% CI -3.3 to +0.1), 65 test dates",
+    "how": "Pre-registered F4; 4,000 random draws per date, same precision@20, moving-block bootstrap"
+  },
+  {
+    "claim": "F4: the model beats a random pick of 20 stretches",
+    "status": "Measured",
+    "value": "model 42.3% vs random 5.5%: +36.8 pts (95% CI +29.5 to +44.4)",
+    "how": "Pre-registered F4 (same run)"
+  },
+  {
+    "claim": "F3: the frozen model beats persistence on 2026, a year it never saw",
+    "status": "Target",
+    "value": "–",
+    "how": "Pre-registered F3, run once on 15 Jan 2027 with model rev df83b06"
+  },
+  {
+    "claim": "F5: the came-back finding holds on a second reach of the Jamuna",
+    "status": "Target",
+    "value": "–",
+    "how": "Pre-registered F5 (upstream reach 24.85–25.20 N, monsoon 2023); needs the team's AWS access"
+  },
+  {
     "claim": "Radar coherence adds predictive value",
     "status": "Not built",
     "how": "Needs SLC interferometric processing; not built in this run, so no claim is made"

@@ -20,6 +20,10 @@ do not edit the table by hand.
 | Model beats persistence on the downstream half of the reach | **Measured** | P@20 36.1% vs 4.8%; difference +31.2 pts (95% CI +23.8 to +39.8) | Spatial hold-out: trained upstream half, tested downstream half, 2023–2025 |
 | Risk probabilities are calibrated | **Measured** | Brier 0.0414 vs persistence 0.0517; expected calibration error 0.013 | Brier score and reliability diagram on test years (target: ECE ≤ 0.05 and Brier below persistence) |
 | Time from a pass becoming available to an updated map | **Measured** | processing median 112 s per pass on 5 recent passes (4 vCPU, Linux x86_64, Python 3.13.16); archive latency (sensing → on AWS) median 2.9 h | Timed end-to-end runs (download → mask → banks → features → ranked list) |
+| F4: persistence is no better than a random pick of 20 stretches | **Measured** | persistence 4.1% vs random 5.5%: -1.4 pts (95% CI -3.3 to +0.1), 65 test dates | Pre-registered F4; 4,000 random draws per date, same precision@20, moving-block bootstrap |
+| F4: the model beats a random pick of 20 stretches | **Measured** | model 42.3% vs random 5.5%: +36.8 pts (95% CI +29.5 to +44.4) | Pre-registered F4 (same run) |
+| F3: the frozen model beats persistence on 2026, a year it never saw | **Target** | – | Pre-registered F3, run once on 15 Jan 2027 with model rev df83b06 |
+| F5: the came-back finding holds on a second reach of the Jamuna | **Target** | – | Pre-registered F5 (upstream reach 24.85–25.20 N, monsoon 2023); needs the team's AWS access |
 | Radar coherence adds predictive value | **Not built** | – | Needs SLC interferometric processing; not built in this run, so no claim is made |
 | 24-hour collapse forecast | **Dropped** | – | Not supported by the 6–12 day revisit |
 | Sub-meter risk maps | **Dropped** | – | Not supported by 10 m pixels |

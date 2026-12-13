@@ -1,0 +1,493 @@
+{
+  "test": "F4",
+  "n_dates": 65,
+  "draws_per_date": 4000,
+  "seed": 20261213,
+  "mean_model": 0.4230769230769231,
+  "mean_persistence": 0.04076923076923077,
+  "mean_random": 0.05496365384615422,
+  "mean_positive_rate": 0.05504150166028855,
+  "persistence_minus_random": {
+    "mean": -0.014194423076923457,
+    "lo": -0.032993014423077324,
+    "hi": 0.0011521538461534955,
+    "n_dates": 65,
+    "block": 3,
+    "n_boot": 4000
+  },
+  "model_minus_random": {
+    "mean": 0.36811326923076887,
+    "lo": 0.29452131730769193,
+    "hi": 0.44408375480769174,
+    "n_dates": 65,
+    "block": 3,
+    "n_boot": 4000
+  },
+  "persistence_verdict": "about_chance",
+  "persistence_sentence": "Persistence was no better than a random pick (the CI includes 0).",
+  "model_above_random": true,
+  "per_date": [
+    {
+      "date": "2023-01-01",
+      "model": 0.3,
+      "persistence": 0.0,
+      "random": 0.040262499999999944,
+      "positive_rate": 0.03968253968253968
+    },
+    {
+      "date": "2023-01-13",
+      "model": 0.55,
+      "persistence": 0.0,
+      "random": 0.06021250000000096,
+      "positive_rate": 0.061170212765957445
+    },
+    {
+      "date": "2023-01-25",
+      "model": 0.7,
+      "persistence": 0.0,
+      "random": 0.0613375000000011,
+      "positive_rate": 0.061046511627906974
+    },
+    {
+      "date": "2023-02-06",
+      "model": 0.85,
+      "persistence": 0.0,
+      "random": 0.05035000000000062,
+      "positive_rate": 0.049689440993788817
+    },
+    {
+      "date": "2023-02-18",
+      "model": 0.55,
+      "persistence": 0.0,
+      "random": 0.0405999999999999,
+      "positive_rate": 0.04105960264900662
+    },
+    {
+      "date": "2023-03-02",
+      "model": 0.55,
+      "persistence": 0.0,
+      "random": 0.03046249999999918,
+      "positive_rate": 0.030463576158940398
+    },
+    {
+      "date": "2023-03-14",
+      "model": 0.3,
+      "persistence": 0.0,
+      "random": 0.04518750000000028,
+      "positive_rate": 0.044382801664355064
+    },
+    {
+      "date": "2023-03-26",
+      "model": 0.3,
+      "persistence": 0.0,
+      "random": 0.05271250000000076,
+      "positive_rate": 0.0546218487394958
+    },
+    {
+      "date": "2023-04-07",
+      "model": 0.6,
+      "persistence": 0.05,
+      "random": 0.10581250000000156,
+      "positive_rate": 0.10668563300142248
+    },
+    {
+      "date": "2023-04-19",
+      "model": 0.25,
+      "persistence": 0.05,
+      "random": 0.046075000000000324,
+      "positive_rate": 0.045992115637319315
+    },
+    {
+      "date": "2023-05-01",
+      "model": 0.25,
+      "persistence": 0.0,
+      "random": 0.04515000000000039,
+      "positive_rate": 0.045
+    },
+    {
+      "date": "2023-05-13",
+      "model": 0.1,
+      "persistence": 0.05,
+      "random": 0.012624999999999862,
+      "positive_rate": 0.012678288431061807
+    },
+    {
+      "date": "2023-05-25",
+      "model": 0.9,
+      "persistence": 0.4,
+      "random": 0.3121624999999992,
+      "positive_rate": 0.3109118086696562
+    },
+    {
+      "date": "2023-06-06",
+      "model": 1.0,
+      "persistence": 0.25,
+      "random": 0.28689999999999943,
+      "positive_rate": 0.28593508500772796
+    },
+    {
+      "date": "2023-06-30",
+      "model": 0.9,
+      "persistence": 0.4,
+      "random": 0.2038625000000007,
+      "positive_rate": 0.20174346201743462
+    },
+    {
+      "date": "2023-07-12",
+      "model": 0.45,
+      "persistence": 0.0,
+      "random": 0.031674999999999065,
+      "positive_rate": 0.03076923076923077
+    },
+    {
+      "date": "2023-07-24",
+      "model": 0.85,
+      "persistence": 0.0,
+      "random": 0.044412500000000264,
+      "positive_rate": 0.04383886255924171
+    },
+    {
+      "date": "2023-08-05",
+      "model": 0.85,
+      "persistence": 0.0,
+      "random": 0.0326249999999992,
+      "positive_rate": 0.032520325203252036
+    },
+    {
+      "date": "2023-08-17",
+      "model": 0.65,
+      "persistence": 0.0,
+      "random": 0.03399999999999926,
+      "positive_rate": 0.03357314148681055
+    },
+    {
+      "date": "2023-08-29",
+      "model": 0.35,
+      "persistence": 0.0,
+      "random": 0.017424999999999684,
+      "positive_rate": 0.01761006289308176
+    },
+    {
+      "date": "2023-09-10",
+      "model": 0.0,
+      "persistence": 0.0,
+      "random": 0.004000000000000021,
+      "positive_rate": 0.003787878787878788
+    },
+    {
+      "date": "2023-09-22",
+      "model": 0.05,
+      "persistence": 0.0,
+      "random": 0.001437499999999997,
+      "positive_rate": 0.0014245014245014246
+    },
+    {
+      "date": "2023-10-04",
+      "model": 0.35,
+      "persistence": 0.0,
+      "random": 0.020762499999999504,
+      "positive_rate": 0.019762845849802372
+    },
+    {
+      "date": "2023-10-16",
+      "model": 0.4,
+      "persistence": 0.0,
+      "random": 0.030549999999999137,
+      "positive_rate": 0.028985507246376812
+    },
+    {
+      "date": "2024-01-20",
+      "model": 0.5,
+      "persistence": 0.05,
+      "random": 0.05436250000000091,
+      "positive_rate": 0.05361930294906166
+    },
+    {
+      "date": "2024-02-01",
+      "model": 0.2,
+      "persistence": 0.0,
+      "random": 0.029312499999999228,
+      "positive_rate": 0.029451137884872823
+    },
+    {
+      "date": "2024-02-13",
+      "model": 0.1,
+      "persistence": 0.0,
+      "random": 0.0190999999999996,
+      "positive_rate": 0.019316493313521546
+    },
+    {
+      "date": "2024-02-25",
+      "model": 0.6,
+      "persistence": 0.0,
+      "random": 0.05923750000000105,
+      "positive_rate": 0.0594059405940594
+    },
+    {
+      "date": "2024-03-08",
+      "model": 0.4,
+      "persistence": 0.05,
+      "random": 0.07285000000000155,
+      "positive_rate": 0.07377049180327869
+    },
+    {
+      "date": "2024-05-19",
+      "model": 0.45,
+      "persistence": 0.0,
+      "random": 0.06521250000000103,
+      "positive_rate": 0.0658682634730539
+    },
+    {
+      "date": "2024-05-31",
+      "model": 0.55,
+      "persistence": 0.3,
+      "random": 0.10396250000000193,
+      "positive_rate": 0.10588235294117647
+    },
+    {
+      "date": "2024-08-11",
+      "model": 0.0,
+      "persistence": 0.0,
+      "random": 0.0026875000000000037,
+      "positive_rate": 0.0027472527472527475
+    },
+    {
+      "date": "2024-08-23",
+      "model": 0.05,
+      "persistence": 0.0,
+      "random": 0.0015499999999999965,
+      "positive_rate": 0.0013908205841446453
+    },
+    {
+      "date": "2024-09-04",
+      "model": 0.0,
+      "persistence": 0.0,
+      "random": 0.0,
+      "positive_rate": 0.0
+    },
+    {
+      "date": "2024-09-16",
+      "model": 0.15,
+      "persistence": 0.0,
+      "random": 0.00979999999999998,
+      "positive_rate": 0.010043041606886656
+    },
+    {
+      "date": "2024-09-28",
+      "model": 0.25,
+      "persistence": 0.0,
+      "random": 0.018062499999999645,
+      "positive_rate": 0.017167381974248927
+    },
+    {
+      "date": "2024-10-10",
+      "model": 0.5,
+      "persistence": 0.0,
+      "random": 0.023874999999999424,
+      "positive_rate": 0.02395964691046658
+    },
+    {
+      "date": "2024-10-22",
+      "model": 0.3,
+      "persistence": 0.05,
+      "random": 0.02676249999999927,
+      "positive_rate": 0.02654867256637168
+    },
+    {
+      "date": "2024-11-03",
+      "model": 0.65,
+      "persistence": 0.1,
+      "random": 0.04713750000000044,
+      "positive_rate": 0.048209366391184574
+    },
+    {
+      "date": "2024-11-15",
+      "model": 0.35,
+      "persistence": 0.0,
+      "random": 0.05303750000000068,
+      "positive_rate": 0.0547945205479452
+    },
+    {
+      "date": "2024-11-27",
+      "model": 0.25,
+      "persistence": 0.05,
+      "random": 0.058175000000000844,
+      "positive_rate": 0.058823529411764705
+    },
+    {
+      "date": "2024-12-09",
+      "model": 0.4,
+      "persistence": 0.1,
+      "random": 0.08880000000000196,
+      "positive_rate": 0.0887218045112782
+    },
+    {
+      "date": "2024-12-21",
+      "model": 0.75,
+      "persistence": 0.15,
+      "random": 0.10431250000000197,
+      "positive_rate": 0.10568031704095113
+    },
+    {
+      "date": "2025-01-02",
+      "model": 0.55,
+      "persistence": 0.0,
+      "random": 0.057600000000000894,
+      "positive_rate": 0.05747126436781609
+    },
+    {
+      "date": "2025-01-14",
+      "model": 0.35,
+      "persistence": 0.0,
+      "random": 0.05341250000000068,
+      "positive_rate": 0.05408970976253298
+    },
+    {
+      "date": "2025-01-26",
+      "model": 0.45,
+      "persistence": 0.0,
+      "random": 0.05650000000000087,
+      "positive_rate": 0.05652173913043478
+    },
+    {
+      "date": "2025-02-07",
+      "model": 0.4,
+      "persistence": 0.0,
+      "random": 0.06141250000000101,
+      "positive_rate": 0.06125356125356125
+    },
+    {
+      "date": "2025-02-19",
+      "model": 0.6,
+      "persistence": 0.0,
+      "random": 0.09247500000000164,
+      "positive_rate": 0.09315866084425037
+    },
+    {
+      "date": "2025-03-03",
+      "model": 0.55,
+      "persistence": 0.0,
+      "random": 0.10272500000000173,
+      "positive_rate": 0.10230547550432277
+    },
+    {
+      "date": "2025-03-27",
+      "model": 0.75,
+      "persistence": 0.0,
+      "random": 0.07987500000000171,
+      "positive_rate": 0.08149171270718232
+    },
+    {
+      "date": "2025-04-08",
+      "model": 0.75,
+      "persistence": 0.05,
+      "random": 0.0721500000000015,
+      "positive_rate": 0.07272727272727272
+    },
+    {
+      "date": "2025-04-20",
+      "model": 0.65,
+      "persistence": 0.05,
+      "random": 0.06713750000000127,
+      "positive_rate": 0.06779661016949153
+    },
+    {
+      "date": "2025-05-02",
+      "model": 0.6,
+      "persistence": 0.0,
+      "random": 0.0709500000000013,
+      "positive_rate": 0.06976744186046512
+    },
+    {
+      "date": "2025-05-14",
+      "model": 0.25,
+      "persistence": 0.0,
+      "random": 0.05430000000000071,
+      "positive_rate": 0.055916775032509754
+    },
+    {
+      "date": "2025-06-07",
+      "model": 0.0,
+      "persistence": 0.0,
+      "random": 0.044125000000000233,
+      "positive_rate": 0.04395604395604396
+    },
+    {
+      "date": "2025-07-13",
+      "model": 0.15,
+      "persistence": 0.0,
+      "random": 0.013562499999999847,
+      "positive_rate": 0.013636363636363636
+    },
+    {
+      "date": "2025-07-25",
+      "model": 0.7,
+      "persistence": 0.0,
+      "random": 0.04197499999999997,
+      "positive_rate": 0.0426179604261796
+    },
+    {
+      "date": "2025-08-06",
+      "model": 0.4,
+      "persistence": 0.0,
+      "random": 0.05211250000000066,
+      "positive_rate": 0.052795031055900624
+    },
+    {
+      "date": "2025-08-18",
+      "model": 0.55,
+      "persistence": 0.0,
+      "random": 0.049400000000000666,
+      "positive_rate": 0.047697368421052634
+    },
+    {
+      "date": "2025-08-30",
+      "model": 0.45,
+      "persistence": 0.0,
+      "random": 0.03176249999999907,
+      "positive_rate": 0.032167832167832165
+    },
+    {
+      "date": "2025-09-11",
+      "model": 0.0,
+      "persistence": 0.0,
+      "random": 0.004512500000000029,
+      "positive_rate": 0.004815409309791332
+    },
+    {
+      "date": "2025-09-23",
+      "model": 0.05,
+      "persistence": 0.0,
+      "random": 0.0038125000000000203,
+      "positive_rate": 0.0036036036036036037
+    },
+    {
+      "date": "2025-10-05",
+      "model": 0.15,
+      "persistence": 0.0,
+      "random": 0.011574999999999915,
+      "positive_rate": 0.011764705882352941
+    },
+    {
+      "date": "2025-10-17",
+      "model": 0.25,
+      "persistence": 0.3,
+      "random": 0.04685000000000034,
+      "positive_rate": 0.04844290657439446
+    },
+    {
+      "date": "2025-10-29",
+      "model": 0.4,
+      "persistence": 0.2,
+      "random": 0.055575000000000804,
+      "positive_rate": 0.0549645390070922
+    }
+  ],
+  "sources": {
+    "model_and_persistence": "data/processed/metrics/test_results.json temporal.M1_minus_B0.per_date",
+    "random": "data/labels/test_2023_2025.parquet with src.models.metrics.precision_at_k"
+  },
+  "generated": "2026-12-13T14:39:33+00:00",
+  "git_rev": "d4ce7f2",
+  "rerun_reason": null
+}
