@@ -176,7 +176,8 @@ def numbers_and_words(r: Report) -> None:
     r.check(not target, "every ledger claim is measured", "not measured: " + "; ".join(target))
 
     import gen_discover
-    built = gen_discover.build(os.environ.get("NADINET_BASE_URL") or None)
+    import gen_brief
+    built = gen_discover.build(gen_brief.site_base_url())
     have_d = load(DATA / "discover.json")
     for d in (built, have_d):
         d.pop("generated", None), d.pop("git_rev", None)
@@ -214,7 +215,7 @@ def bangla_places_paper(r: Report) -> None:
             "papers print '[union], km' until then")
 
     brief = load(DATA / "print" / "brief" / "index.json")
-    r.check(bool(brief.get("base_url_set")), "public address set for QR codes (NADINET_BASE_URL)",
+    r.check(bool(brief.get("base_url_set")), "public address set for QR codes (config/site.json)",
             "not set: the brief's QR boxes say the address isn't set yet")
     nextcfg = (APP / "next.config.js").read_text()
     has_f = "/f/" in nextcfg or (APP / "src" / "app" / "(site)" / "field-check").exists()

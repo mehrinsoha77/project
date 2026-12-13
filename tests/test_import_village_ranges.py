@@ -16,8 +16,8 @@ def places():
     return json.loads(ivr.PLACES.read_text())
 
 
-def test_frequent_is_the_173(places):
-    assert len(ivr.frequent()) == 173
+def test_frequent_is_the_165(places):
+    assert len(ivr.frequent()) == 165
 
 
 def _labels(tmp_path, places):
@@ -39,7 +39,7 @@ def test_36_of_40_verifies(tmp_path, places):
     labels = _labels(tmp_path, places)
     out = ivr.apply(copy.deepcopy(places), labels, _check(tmp_path, labels, 36), "resident", "teacher")
     v = [s for s in out["segments"] if s["verification_status"] == "VERIFIED"]
-    assert len(v) == 173 and out["u1b"]["passed"]
+    assert len(v) == 165 and out["u1b"]["passed"]
     s = next(x for x in v if x["segment_id"] == labels[0]["segment_id"])
     assert s["village_range_start_km"] <= s["km"] <= s["village_range_end_km"]
 
@@ -48,7 +48,7 @@ def test_35_of_40_does_not(tmp_path, places):
     labels = _labels(tmp_path, places)
     out = ivr.apply(copy.deepcopy(places), labels, _check(tmp_path, labels, 35), "resident", "teacher")
     assert not any(s["verification_status"] == "VERIFIED" for s in out["segments"])
-    assert sum(s["verification_status"] == "LABELLED" for s in out["segments"]) == 173
+    assert sum(s["verification_status"] == "LABELLED" for s in out["segments"]) == 165
 
 
 def test_blank_answers_refused(tmp_path, places):

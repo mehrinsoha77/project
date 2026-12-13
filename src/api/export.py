@@ -75,6 +75,7 @@ def predictions_all(years: tuple[int, ...] = (config.VAL_YEAR, *config.TEST_YEAR
     X["rank"] = X.groupby("forecast_date").cumcount() + 1
     X = X.sort_values(["forecast_date", "ret_84_m"], ascending=[True, False], na_position="last")
     X["b0_rank"] = X.groupby("forecast_date").cumcount() + 1
+    X = match_evaluation_ranks(X)
     val = X[X["year"] == config.VAL_YEAR].rename(columns={"p": "M1"})
     stats = json.loads((config.METRICS_DIR / "label_stats.json").read_text())
     th = tier_thresholds(val.dropna(subset=["y"]), stats["threshold_m"])
@@ -87,6 +88,30 @@ def predictions_all(years: tuple[int, ...] = (config.VAL_YEAR, *config.TEST_YEAR
     X = X.merge(tr, on="transect_id", how="left")
     X.attrs["tier_thresholds"] = th.__dict__
     return X.sort_values(["forecast_date", "rank"]).reset_index(drop=True)
+
+
+def match_evaluation_ranks(X: pd.DataFrame) -> pd.DataFrame:
+    """On the scored test dates, use the evaluation's own ranks (src/models/evaluate.py, rank_within_date).
+
+    The evaluation ranks only places whose 28-day outcome was measured, with its seeded tie-break; the export
+    used to rank every place and break ties its own way, so on some dates its top 20 (and persistence's)
+    differed from the scored one. This reads the same frame the evaluation scored. It does not score
+    anything or write any metric. Places with no measured outcome go after the scored ones, in model order.
+    """
+    from src.models.data import load_dataset
+    from src.models.evaluate import score_temporal
+    from src.models.metrics import rank_within_date
+
+    ev = score_temporal(load_dataset())
+    ev = ev.assign(_re=rank_within_date(ev, "M1"), _rb=rank_within_date(ev, "B0_persistence"))
+    X = X.merge(ev[["transect_id", "forecast_date", "_re", "_rb"]], on=["transect_id", "forecast_date"], how="left")
+    scored = X["forecast_date"].isin(ev["forecast_date"].unique())
+    big = len(X) + 1
+    for col, ev_col, order in (("rank", "_re", "rank"), ("b0_rank", "_rb", "b0_rank")):
+        key = X[ev_col].fillna(big + X[order])        # scored places first, in the evaluation's order
+        new = key.groupby(X["forecast_date"]).rank(method="first").astype(int)
+        X[col] = np.where(scored, new, X[col])
+    return X.drop(columns=["_re", "_rb"])
 
 
 def save_predictions(pred: pd.DataFrame) -> None:

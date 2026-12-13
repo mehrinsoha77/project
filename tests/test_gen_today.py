@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import gzip
+import html
 import importlib.util
 import json
 import re
@@ -47,3 +48,33 @@ def test_share_link_rewrites_exist():
     cfg = (ROOT / "app" / "next.config.js").read_text()
     assert 'destination: "/today/:u/:d/index.html"' in cfg and 'q("u", U), q("d", D)' in cfg
     assert "/today/multi/index.html" in cfg
+
+
+def test_field_check_pages(tmp_path):
+    """Screen C: one page per union per language for the brief's pass; three answers; no name, GPS or photo."""
+    out = tmp_path / "today"
+    assert gt.main(["--dates", "2023-07-12", "--out", str(out)]) == 0
+    fc = tmp_path / "field-check"
+    unions = json.loads((ROOT / "app/public/data/print/unions.json").read_text())
+    for u in unions:
+        assert (fc / u["slug"] / "index.html").exists() and (fc / u["slug"] / "en" / "index.html").exists()
+    for f in ("index.html", "fc.js", "sw.js"):
+        assert (fc / f).exists()
+    page = (fc / "gohaliabari" / "index.html").read_text()
+    assert page.count('class="row"') == 5
+    data = json.loads(re.search(r'<script id="d" type="application/json">(.*?)</script>', page, re.S).group(1))
+    assert data["pass"] == "2023-07-12" and data["union"] == "Gohaliabari"
+    js = (fc / "fc.js").read_text()
+    for answer in ("eroding", "stable", "not_reached"):
+        assert answer in js
+    assert "geolocation" not in js and "getUserMedia" not in js and 'type="file"' not in page   # no GPS, no photo
+    assert "maxlength=\"200\"" in js
+    # the today page links to it, and the brief's /f/NN QR redirects to it
+    assert 'href="/field-check/gohaliabari"' in (out / "gohaliabari" / "2023-07-12" / "index.html").read_text()
+    cfg = (ROOT / "app" / "next.config.js").read_text()
+    assert "/f/${u.code}" in cfg and "/field-check/${u.slug}" in cfg
+    empty = (fc / "aona" / "index.html").read_text()
+    assert 'class="row"' not in empty and "কোনো জায়গা তালিকায় নেই" in empty
+    # honest about sync: there is no server endpoint yet, so the page must not promise sending
+    en = html.unescape((fc / "gohaliabari" / "en" / "index.html").read_text())
+    assert "isn't set up yet" in en and "will be sent when you" not in en + js

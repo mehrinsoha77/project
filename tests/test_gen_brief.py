@@ -45,7 +45,12 @@ def test_demo_brief_places_every_listed_stretch(tmp_path):
     s = json.loads((out / "sirajganj-paurashava.json").read_text())
     assert "ইউনিয়ন" not in s["text"]["title"] and "পৌরসভা" in s["text"]["title"]
     # without NADINET_BASE_URL there is no QR code that goes nowhere
-    assert g["qr"]["field"] is None and g["qr"]["today"] is None
+    base = gb.site_base_url()                                   # config/site.json (committed)
+    if base:
+        assert g["qr"]["field"]["url"] == f"{base}/f/{g['code']}" and g["qr"]["today"]["url"] == f"{base}/t/{g['code']}"
+        assert all(q["ok_size"] and q["version"] <= 3 and q["bytes"] <= 42 for q in g["qr"].values())
+    else:
+        assert g["qr"]["field"] is None and g["qr"]["today"] is None
 
 
 def test_every_committed_reason_has_a_bangla_template():

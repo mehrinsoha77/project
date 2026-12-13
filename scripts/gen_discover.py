@@ -8,7 +8,7 @@ data/processed/metrics/test_results.json. The page components only lay the strin
 The replay's pins come from app/public/data/predictions/2023-07-12.json (rank and b0_rank <= 20). The script refuses
 to write if their hit counts differ from the scored evaluation.
 
-    python scripts/gen_discover.py            # QR to /evidence only if NADINET_BASE_URL is set
+    python scripts/gen_discover.py            # QR to /evidence only if a public address is set (config/site.json)
 """
 from __future__ import annotations
 
@@ -250,7 +250,8 @@ def main(argv=None) -> None:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--out", type=Path, default=OUT)
     a = ap.parse_args(argv)
-    data = build(os.environ.get("NADINET_BASE_URL") or None)
+    import gen_brief
+    data = build(gen_brief.site_base_url())
     a.out.parent.mkdir(parents=True, exist_ok=True)
     a.out.write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     r, s = data["replay"], data["series"]

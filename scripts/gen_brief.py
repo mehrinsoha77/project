@@ -14,7 +14,7 @@ Freshness (DESIGN_SPEC 1.8): age 0-14 days fresh; 15-24 a stale line; 25-28 a bo
 > 28 the generator REFUSES (exit code 3) and writes nothing. The page repeats the same check in the
 browser on the day it is printed, so an old page can't be printed as if it were current.
 
-QR codes need the public web address: set NADINET_BASE_URL (for example https://nadinet.example.org).
+QR codes need the public web address: config/site.json (base_url), or NADINET_BASE_URL to override it.
 Without it the brief prints a box saying the address isn't set, rather than a code that goes nowhere.
 The union parishad phone number comes from data/processed/contacts.json ({"<union>": "<number>"});
 it is missing until the team collects it, and the brief says so.
@@ -33,6 +33,17 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 ROOT = Path(__file__).resolve().parents[1]
+
+
+def site_base_url() -> str | None:
+    """Public address for QR codes: NADINET_BASE_URL, else config/site.json (committed), else None."""
+    env = os.environ.get("NADINET_BASE_URL", "").strip()
+    if env:
+        return env.rstrip("/")
+    f = ROOT / "config" / "site.json"
+    if f.exists():
+        return (json.loads(f.read_text(encoding="utf-8")).get("base_url") or "").rstrip("/") or None
+    return None
 APP_DATA = ROOT / "app" / "public" / "data"
 OUT = APP_DATA / "print" / "brief"
 UNIONS = APP_DATA / "print" / "unions.json"
@@ -359,7 +370,7 @@ def main(argv=None) -> int:
     by_id = {s["segment_id"]: s for s in places}
     admin = load(ADMIN_BN)
     contacts = load(CONTACTS) if CONTACTS.exists() else {}
-    base = os.environ.get("NADINET_BASE_URL", "").rstrip("/") or None
+    base = site_base_url()
     out = Path(a.out)
     unions_path = out.parent / "unions.json"
     codes = union_codes(places, unions_path)
@@ -448,7 +459,7 @@ def main(argv=None) -> int:
     print(f"brief {a.date} ({state}, age {age} d): {len(index)} unions, {len(with_places)} with listed places, "
           f"{sum(i['n'] for i in index)}/{len(listed)} places placed")
     if base is None:
-        print("NOTE: NADINET_BASE_URL is not set, so the QR boxes say the address isn't set yet.")
+        print("NOTE: no public address (config/site.json or NADINET_BASE_URL), so the QR boxes say it isn't set yet.")
     return 0
 
 

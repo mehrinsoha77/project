@@ -24,6 +24,7 @@ from __future__ import annotations
 import argparse
 import datetime as dt
 import gzip
+import hashlib
 import html
 import json
 import math
@@ -322,7 +323,8 @@ def page(L: Lang, ctx: dict) -> str:
 <div class="tools">{pdf}<button class="btn sec" data-a="csv">{esc(s["today.share.csv"])}</button>
 <button class="btn sec" data-a="copy">{esc(s["today.share.link"])}</button>
 <details class="multi"><summary>{esc(s["today.other.unions"])} ▾</summary><div><form id="mf"><button class="btn pri">OK</button></form></div></details></div>
-{listing}<p class="status" id="ss" role="status"></p><button class="btn pri" id="share">{esc(s["today.share"])}</button></div>
+{listing}<a class="btn sec" href="/field-check/{ctx["slug"]}{"/en" if L.code == "en" else ""}">{esc(s["today.field"])}</a>
+<p class="status" id="ss" role="status"></p><button class="btn pri" id="share">{esc(s["today.share"])}</button></div>
 <div class="right"><h2>{esc(s["today.map.h2"])}</h2>{ctx["map"]}<p class="cap">{esc(s["today.map.caption"])}</p></div></main>
 <footer><p><b>{esc(s["footer.notsafe"])}</b></p><p class="sl">{esc(s["footer.skill"])}</p><a class="lnk" href="/evidence">{esc(s["footer.evidence"])}</a></footer>
 <div class="bk" id="bk" hidden></div><div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="st" hidden></div>
@@ -356,15 +358,128 @@ return'<li><a class="row" href="/today/'+x.slug+'/'+d+(en?'/en':'')+'?p='+p.n+'"
 function(){clearTimeout(slow);M.innerHTML='<p class="bn err" role="alert">'+e(T.err)+'</p><a class="btn sec" href="">'+e(T.retry)+'</a>'})})();"""
 
 
+# ---- Screen C: field check (DESIGN_SPEC 2.3). One page per union for the pass on the printed brief. ----
+FIELD_OUT = ROOT / "app" / "public" / "field-check"
+FIELD_CSS = """.opt{display:flex;align-items:center;gap:12px;width:100%;min-height:56px;margin:0 0 12px;padding:0 16px;border:1px solid #56606B;
+border-radius:4px;background:#fff;font:inherit;font-size:1.125rem;font-weight:700;color:#1B1F23;cursor:pointer;text-align:left}
+.opt[aria-checked=true]{background:#DDEBF3;border:2px solid #0B4F6C}.opt .ck{margin-left:auto;visibility:hidden;color:#0B4F6C}
+.opt[aria-checked=true] .ck{visibility:visible}textarea{width:100%;min-height:120px;font:inherit;border:1px solid #56606B;border-radius:4px;padding:8px}
+.fs{display:block;color:#56606B}.fs.sv{color:#1B1F23;font-weight:700}label.lb{display:block;font-weight:700;margin:24px 0 8px}
+table{border-collapse:collapse;width:100%;font-size:.9375rem}th,td{text-align:left;padding:8px;border-bottom:1px solid #DDEBF3;vertical-align:top}
+.cnt{background:#DDEBF3}.sec.dang{color:#A3161A;border-color:#A3161A}.priv{color:#56606B;font-size:.9375rem}
+@media (min-width:1024px){main.fc{display:block;max-width:880px}}"""
+
+FIELD_JS = r"""(function(){var D=JSON.parse(document.getElementById('d').textContent),S=D.s,$=function(i){return document.getElementById(i)},K='nadinet.field.v1';
+var ANS={eroding:S['field.eroding'],stable:S['field.stable'],not_reached:S['field.notreached']},ORD=['eroding','stable','not_reached'];
+function e(s){return String(s).replace(/[&<>"]/g,function(c){return'&#'+c.charCodeAt(0)+';'})}
+function fmt(k,o){return S[k].replace(/\{(\w+)\}/g,function(_,a){return o[a]})}
+function dg(x){return String(x).replace(/[0-9]/g,function(c){return D.digits[+c]})}
+function load(){try{return JSON.parse(localStorage.getItem(K)||'[]')}catch(x){return[]}}
+function dev(){try{var v=localStorage.getItem('nadinet.device');if(!v){v=rid();localStorage.setItem('nadinet.device',v)}return v}catch(x){return''}}
+function rid(){if(window.crypto&&crypto.randomUUID)return crypto.randomUUID();var h='';for(var i=0;i<32;i++)h+=(Math.random()*16|0).toString(16);
+return h.slice(0,8)+'-'+h.slice(8,12)+'-4'+h.slice(13,16)+'-a'+h.slice(17,20)+'-'+h.slice(20)}
+function dhaka(){return new Date(Date.now()+216e5).toISOString().slice(0,19)+'+06:00'}
+function say(k,err){var s=$('ss');s.textContent=S[k];s.className='status'+(err?' e':'')}
+function render(){var all=load(),mine={};all.forEach(function(r){if(r.union==D.union&&r.pass_date==D.pass)mine[r.stretch_id]=r});
+[].forEach.call(document.querySelectorAll('.row'),function(b,i){var p=D.places[i],r=mine[p.id],f=b.querySelector('.fs');
+f.textContent=r?fmt('field.status.saved',{answer:ANS[r.answer]}):S['field.status.none'];f.className='fs'+(r?' sv':'')});
+var n=all.length;$('cb').hidden=!n;$('cb2').hidden=!n;$('cb').textContent=fmt('field.unsent.local',{n:dg(n)});$('all').hidden=!n;
+$('tb').innerHTML=all.slice().reverse().map(function(r){return'<tr><td>'+e(r.place||r.stretch_id)+'</td><td>'+e(ANS[r.answer]||r.answer)+'</td><td>'+e(r.note)+
+'</td><td lang="en">'+e(r.saved_at.slice(0,16).replace('T',' '))+'</td></tr>'}).join('')}
+var sh=$('sheet'),bk=$('bk'),last=null,cur=null;
+function close(back){if(sh.hidden)return;sh.hidden=true;bk.hidden=true;if(last)last.focus();if(back&&history.state&&history.state.fc)history.back()}
+function pick(i,focus){var os=sh.querySelectorAll('.opt');[].forEach.call(os,function(o,j){o.setAttribute('aria-checked',String(j==i));o.tabIndex=j==i?0:-1});
+cur.a=ORD[i];$('fe').textContent='';$('fe').className='status';if(focus)os[i].focus();keep()}
+function keep(){try{sessionStorage.setItem('fc.'+cur.id,JSON.stringify({a:cur.a,n:$('fn').value}))}catch(x){}}
+function open(i,push){var p=D.places[i];if(!p)return;last=document.querySelectorAll('.row')[i];var dr={};try{dr=JSON.parse(sessionStorage.getItem('fc.'+p.id)||'{}')}catch(x){}
+cur={id:p.id,place:p.place,a:dr.a||null};var sel=ORD.indexOf(cur.a);
+sh.innerHTML='<div class="sh"><h3 id="st" tabindex="-1">'+e(p.place)+'</h3><button class="x" id="sx" aria-label="'+e(S['sheet.close'])+'">×</button></div>'+
+'<p class="tier '+(p.hi?'h':'w')+'"><i class="mk '+(p.hi?'hi':'wa')+'"></i><span>'+e(p.tier)+'</span></p><p id="fq"><b>'+e(S['field.q'])+'</b></p>'+
+'<div role="radiogroup" aria-labelledby="fq" id="rg">'+ORD.map(function(a,j){return'<button type="button" class="opt" role="radio" aria-checked="'+(j==sel)+
+'" tabindex="'+((sel<0?j==0:j==sel)?0:-1)+'">'+e(ANS[a])+'<span class="ck" aria-hidden="true">✓</span></button>'}).join('')+'</div>'+
+'<label class="lb" for="fn">'+e(S['field.note'])+'</label><textarea id="fn" maxlength="200"></textarea>'+
+'<p class="status" id="fe" role="alert"></p><button class="btn pri" id="fsb">'+e(S['field.submit'])+'</button>';
+$('fn').value=dr.n||'';$('fn').oninput=keep;
+[].forEach.call(sh.querySelectorAll('.opt'),function(o,j){o.onclick=function(){pick(j,false)};o.onkeydown=function(ev){var k=ev.key,
+d=k=='ArrowDown'||k=='ArrowRight'?1:k=='ArrowUp'||k=='ArrowLeft'?-1:0;if(d){ev.preventDefault();pick((j+d+3)%3,true)}else if(k==' '){ev.preventDefault();pick(j,false)}}});
+$('fsb').onclick=submit;$('sx').onclick=function(){close(true)};sh.hidden=false;bk.hidden=false;$('st').focus();
+if(push)history.pushState({fc:p.id},'')}
+function submit(){var fe=$('fe');if(!cur.a){fe.textContent=S['field.pick'];fe.className='status e';
+var o=sh.querySelector('.opt[tabindex="0"]');if(o)o.focus();return}
+var b=$('fsb');b.textContent=S['field.saving'];b.disabled=true;
+var rec={id:rid(),stretch_id:cur.id,union:D.union,pass_date:D.pass,place:cur.place,answer:cur.a,note:$('fn').value.slice(0,200),
+saved_at:dhaka(),device:dev(),role:(function(){try{return localStorage.getItem('nadinet.role')||''}catch(x){return''}})()};
+setTimeout(function(){try{var all=load();all.push(rec);localStorage.setItem(K,JSON.stringify(all))}catch(x){b.textContent=S['field.submit'];b.disabled=false;
+fe.textContent=S['field.storage'];fe.className='status e';return}try{sessionStorage.removeItem('fc.'+cur.id)}catch(x){}close(true);render();say('field.saved.local')},150)}
+[].forEach.call(document.querySelectorAll('.row'),function(r,i){r.onclick=function(){open(i,true)}});
+bk.onclick=function(){close(true)};addEventListener('keydown',function(ev){if(ev.key=='Escape')close(true)});
+addEventListener('popstate',function(){close(false)});
+function csv(){var cols=['id','stretch_id','union','pass_date','place','answer','note','saved_at','device','role'],all=load();
+var t='﻿'+[cols].concat(all.map(function(r){return cols.map(function(c){return r[c]==null?'':r[c]})})).map(function(r){return r.map(function(c){c=String(c);
+return /[",\r\n]/.test(c)?'"'+c.replace(/"/g,'""')+'"':c}).join(',')}).join('\r\n');
+var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/csv;charset=utf-8'}));a.download='nadinet-field-reports-'+dhaka().slice(0,10)+'.csv';
+document.body.appendChild(a);a.click();a.remove()}
+$('csv').onclick=csv;$('cb2').onclick=csv;$('clr').onclick=function(){if(confirm(S['field.clear.confirm'])){try{localStorage.removeItem(K)}catch(x){}render()}};
+[].forEach.call(document.querySelectorAll('.lang a'),function(a){a.onclick=function(ev){ev.preventDefault();location.replace(a.href)}});
+render();if('serviceWorker' in navigator)addEventListener('load',function(){navigator.serviceWorker.register('/field-check/sw.js',{scope:'/field-check/'}).catch(function(){})});
+})();"""
+
+FIELD_KEYS = ("sheet.close", "field.q", "field.eroding", "field.stable", "field.notreached", "field.note", "field.submit", "field.saving",
+              "field.saved.local", "field.status.none", "field.status.saved", "field.pick", "field.storage", "field.unsent.local",
+              "field.clear.confirm")
+
+
+def field_page(L: Lang, ctx: dict) -> str:
+    s = L.s
+    base = f"/field-check/{ctx['slug']}"
+    rows = []
+    for p in ctx["places"]:
+        cls = "hi" if p["hi"] else "wa"
+        rows.append(f'<li><button class="row" aria-label="{esc(L.num(p["n"]))}. {esc(p["place"])}. {esc(p["tier"])}"><span class="badge {cls}">{L.num(p["n"])}</span>'
+                    f'<span class="tx"><span class="pl">{esc(p["place"])}</span><span class="tier {"h" if p["hi"] else "w"}"><i class="mk {cls}"></i>'
+                    f'<span>{esc(p["tier"])}</span></span><span class="fs">{esc(s["field.status.none"])}</span></span>'
+                    f'<svg class="chev" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" '
+                    f'stroke-linecap="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button></li>')
+    listing = (f'<h2>{esc(L.t("field.list.h2", n=len(rows)))}</h2><ol class="rows">{"".join(rows)}</ol>' if rows
+               else f'<p>{esc(s["field.empty"])}</p>')
+    data = {"lang": L.code, "slug": ctx["slug"], "union": ctx["union"], "pass": ctx["date"], "digits": L.digits,
+            "s": {k: s[k] for k in FIELD_KEYS},
+            "places": [{k: p[k] for k in ("n", "id", "place", "tier", "hi")} for p in ctx["places"]]}
+    blob = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+    today = f"/today/{ctx['slug']}/{ctx['date']}{'/en' if L.code == 'en' else ''}"
+    return f"""<!doctype html><html lang="{L.code}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light"><meta name="robots" content="noindex"><title>{esc(s["field.title"])} · {esc(ctx["union_label"])}</title>
+<style>{CSS}{FIELD_CSS}</style></head><body><a class="skip" href="#main">{esc(s["nav.skip"])}</a>
+<header class="bar"><a class="lnk" href="{today}">← {esc(s["nav.back"])}</a><div class="lang" role="radiogroup" aria-label="{esc(s["lang.label"])}">
+<a role="radio" lang="bn" aria-checked="{str(L.code == "bn").lower()}" href="{base}">বাংলা</a><a role="radio" lang="en" aria-checked="{str(L.code == "en").lower()}" href="{base}/en">EN</a></div></header>
+<p class="bn demo" role="status">{esc(L.t("demo.banner", date=L.date(ctx["pass_date"])))}{" · " + esc(s["draft.banner"]) if ctx["draft"] else ""}</p>
+<main id="main" class="fc"><h1>{esc(s["field.h1"].format(union=ctx["union_short"]))}</h1><p>{esc(s["field.intro"])}</p>
+<p class="priv">{esc(s["field.privacy"])}</p>
+<p class="bn cnt" id="cb" role="status" hidden></p><button class="btn sec" id="cb2" hidden>{esc(s["field.csv"])}</button>
+<p class="note">{esc(s["field.nosync"])}</p>
+{listing}<p class="status" id="ss" role="status"></p>
+<section id="all" hidden><h2>{esc(s["field.all.h2"])}</h2><div style="overflow-x:auto"><table><thead><tr><th>{esc(s["field.col.place"])}</th>
+<th>{esc(s["field.col.answer"])}</th><th>{esc(s["field.col.note"])}</th><th>{esc(s["field.col.time"])}</th></tr></thead><tbody id="tb"></tbody></table></div>
+<button class="btn pri" id="csv">{esc(s["field.csv"])}</button><button class="btn sec dang" id="clr">{esc(s["field.clear"])}</button></section></main>
+<footer><p><b>{esc(s["footer.notsafe"])}</b></p></footer>
+<div class="bk" id="bk" hidden></div><div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="st" hidden></div>
+<script id="d" type="application/json">{blob}</script><script src="/field-check/fc.js?v={ctx["ver"]}" defer></script></body></html>"""
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--dates", nargs="*", default=DEMO_DATES)
     ap.add_argument("--out", default=str(OUT))
+    ap.add_argument("--field-out", default=None, help="default: field-check/ next to --out")
     a = ap.parse_args(argv)
     out = Path(a.out)
     if out.exists():
         shutil.rmtree(out)
     out.mkdir(parents=True)
+    fout = Path(a.field_out) if a.field_out else out.parent / FIELD_OUT.name
+    if fout.exists():
+        shutil.rmtree(fout)
+    fout.mkdir(parents=True)
     langs = {c: Lang(c) for c in ("bn", "en")}
     reach = gb.load(gb.APP_DATA / "reach.json")
     pn = gb.load(gb.PLACES)["segments"]
@@ -383,8 +498,11 @@ def main(argv=None) -> int:
         return banks[y]
 
     sizes = []
-    import hashlib
     ver = hashlib.sha1(JS.encode()).hexdigest()[:8]
+    # Screen C lists the places on the printed brief, so it uses the brief's pass (the newest pass if no brief).
+    field_date = brief_idx.get("pass_date") if brief_idx.get("pass_date") in a.dates else max(a.dates)
+    fver = hashlib.sha1(FIELD_JS.encode()).hexdigest()[:8]
+    n_field = 0
     union_lists = {c: sorted(({"slug": u["slug"], "union": u["union"], "label": union_label(L, admin, u["union"], upz_of[u["union"]]),
                                "upz": upz_of[u["union"]]} for u in codes), key=lambda u: (u["upz"], u["label"]))
                    for c, L in langs.items()}
@@ -437,6 +555,12 @@ def main(argv=None) -> int:
                        "brief": brief_idx.get("pass_date") == date,
                        "draft": L.d["_meta"]["status"] != "REVIEWED", "ver": ver}
                 html_ = page(L, ctx)
+                if date == field_date:
+                    fctx = {**ctx, "union": name, "ver": fver}
+                    ff = fout / slug / ("en" if code == "en" else "") / "index.html"
+                    ff.parent.mkdir(parents=True, exist_ok=True)
+                    ff.write_text(field_page(L, fctx), encoding="utf-8")
+                    n_field += 1
                 f = out / slug / date / ("en" if code == "en" else "") / "index.html"
                 f.parent.mkdir(parents=True, exist_ok=True)
                 f.write_text(html_, encoding="utf-8")
@@ -476,9 +600,18 @@ def main(argv=None) -> int:
     nu = {c: [[u["slug"], u["label"]] for u in union_lists[c]] for c in langs}
     (out / "app.js").write_text("window.NADINET_UNIONS=" + json.dumps(nu, ensure_ascii=False, separators=(",", ":")) + ";\n" + JS,
                                 encoding="utf-8")
+    flinks = "".join(f'<li><a class="lnk" href="/field-check/{u["slug"]}">{esc(u["label"])}</a></li>' for u in union_lists["bn"])
+    (fout / "index.html").write_text(
+        f'<!doctype html><html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
+        f'<meta name="robots" content="noindex"><title>{esc(bn.s["field.title"])}</title><style>{CSS}</style></head><body><header class="bar">'
+        f'<span class="app">{esc(bn.s["field.title"])}</span></header><main><div class="left"><h1>{esc(bn.s["field.pick.union"])}</h1>'
+        f'<ul style="list-style:none;padding:0">{flinks}</ul></div></main></body></html>', encoding="utf-8")
+    (fout / "fc.js").write_text(FIELD_JS, encoding="utf-8")
+    (fout / "sw.js").write_text(SW.replace("/today", "/field-check").replace("nadinet-today-v1", "nadinet-field-v1"), encoding="utf-8")
     n_pages = len(sizes)
     print(f"/today: {n_pages} pages ({len(codes)} unions x {len(a.dates)} passes x 2 languages); "
           f"gzipped HTML median {sorted(sizes)[n_pages // 2] / 1024:.1f} KB, max {max(sizes) / 1024:.1f} KB")
+    print(f"/field-check: {n_field} pages for the {field_date} pass")
     return 0
 
 

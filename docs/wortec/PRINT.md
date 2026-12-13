@@ -3,10 +3,12 @@
 ## Make them
 ```bash
 python scripts/gen_brief.py --date 2023-07-12 --demo          # demo: past data, dated 2 days after the pass
-NADINET_BASE_URL=https://<deployed-host> python scripts/gen_brief.py --date <latest pass>   # live
+python scripts/gen_brief.py --date <latest pass>                # live (QR address from config/site.json)
 cd app && npm run build && npx next start -p 3123
 node scripts/check_print.mjs http://localhost:3123 /print/brief/gohaliabari --pdf-dir docs/wortec/print
 ```
+The QR codes use `base_url` in `config/site.json` (now https://project-app-puce.vercel.app, the Vercel production domain). `NADINET_BASE_URL` overrides it for one run.
+
 (`check_print.mjs` loads Playwright with `require`, so set `NODE_PATH=$(npm root -g)` where Playwright is installed globally.)
 
 - One page per union: `/print/brief/<union>`, for example `/print/brief/gohaliabari`. Open it in Chrome and print at **Actual size** (A4, no headers or footers, margins "None": the page draws its own 15 mm margins).
