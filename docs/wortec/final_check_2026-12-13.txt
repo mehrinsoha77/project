@@ -1,7 +1,7 @@
 NadiNet final check, 13 Dec 2026 (Asia/Dhaka)
 
 1. Tests, build and browser gates
-  ok   pytest: ..............................                                           [100%]
+  ok   pytest: ...............................                                          [100%]
   ok   npm run build: green
   ok   print gate (check_print.mjs): 52 pages
   ok   /today gate (check_today.mjs): TODAY CHECK PASSED

@@ -30,7 +30,7 @@ def test_pages_for_every_union_and_language(tmp_path):
     page = (out / "gohaliabari" / "2023-07-12" / "index.html").read_text()
     assert page.index('class="rows"') < page.index('class="map"')               # list before the map
     assert page.count('class="row"') == 5
-    assert "গোহালিয়াবাড়ী, কিমি ৬১.৩, পূর্ব তীর" in page                          # unverified: union + km
+    assert "গোহালিয়াবাড়ী, পূর্ব তীর, ৬১.৩ কিমি" in page and "সারিয়াকান্দি" in page   # unverified: union, bank, km + key
     text = re.sub(r"<script.*?</script>|<style.*?</style>|<[^>]+>", " ", page, flags=re.S)
     assert "%" not in text and "LOW" not in text                                  # no model numbers, no LOW tier
     assert 'href="/evidence"' in page                                             # footer link to the evidence page
@@ -38,10 +38,10 @@ def test_pages_for_every_union_and_language(tmp_path):
     assert len(gzip.compress((out / "app.js").read_bytes())) <= 12 * 1024         # JS budget
 
     empty = (out / "aona" / "2023-07-12" / "index.html").read_text()
-    assert 'class="row"' not in empty and "তালিকায় না থাকার মানে নিরাপদ নয়" in empty
+    assert 'class="row"' not in empty and "তালিকায় না থাকার মানে এই নয় যে জায়গাটি নিরাপদ" in empty
 
     data = json.loads((out / "gohaliabari" / "2023-07-12" / "data.json").read_text())
-    assert len(data["bn"]["places"]) == 5 and data["en"]["places"][0]["place"].startswith("Gohaliabari, km ")
+    assert len(data["bn"]["places"]) == 5 and data["en"]["places"][0]["place"].startswith("Gohaliabari, east bank, km ")
 
 
 def test_share_link_rewrites_exist():
@@ -74,7 +74,7 @@ def test_field_check_pages(tmp_path):
     cfg = (ROOT / "app" / "next.config.js").read_text()
     assert "/f/${u.code}" in cfg and "/field-check/${u.slug}" in cfg
     empty = (fc / "aona" / "index.html").read_text()
-    assert 'class="row"' not in empty and "কোনো জায়গা তালিকায় নেই" in empty
+    assert 'class="row"' not in empty and "এবারের তালিকায় কোনো জায়গা নেই" in empty
     # honest about sync: there is no server endpoint yet, so the page must not promise sending
     en = html.unescape((fc / "gohaliabari" / "en" / "index.html").read_text())
     assert "isn't set up yet" in en and "will be sent when you" not in en + js

@@ -64,7 +64,7 @@ LISTED_TIERS = ("watch", "warning_eligible")           # the top 20; warning_eli
 ROW_MIN_MM, ROW_BASE_MM, LINE_MM = 25.3, 8.6, 7.4
 WRAP_UNITS = 23.0
 GLYPH_W = {"L": 1.0, "M": 0.35, "V": -0.6, "S": 0.3, "D": 0.8, "P": 0.7}   # letter, vowel sign, virama, space, digit, other
-PAGE1_ROWS_MM, PAGEN_ROWS_MM = 110.0, 195.0
+PAGE1_ROWS_MM, PAGEN_ROWS_MM = 100.0, 180.0
 QR_MAX_BYTES = 42                                      # fits QR version 3 at ECC M (DESIGN_SPEC 3.1)
 
 MAP_W, MAP_H = 56.0, 108.0                             # mm
@@ -274,7 +274,9 @@ def build_map(bn: BN, reach: dict, pos: dict, union_segs: list[dict], listed: li
         el.append(f'<text x="{x:.2f}" y="{y + 14*PT*0.36:.2f}" font-size="{14*PT:.3f}" font-weight="700" '
                   f'text-anchor="middle" fill="{col}">{bn.num(p["n"])}</text>')
     el.append("</g>")
-    # north mark and 1 km bar (top), bank labels (bottom)
+    # north mark and 1 km bar (top), bank labels (bottom), on white so the river line never runs through them
+    el.append(f'<rect x="{LINE:.3f}" y="{LINE:.3f}" width="{max(1000 * scale, 13) + 5:.2f}" height="11.5" fill="#fff"/>')
+    el.append(f'<rect x="{MAP_W - 17:.2f}" y="{LINE:.3f}" width="{17 - LINE:.2f}" height="11.5" fill="#fff"/>')
     el.append(f'<path d="M{MAP_W-6:.2f},10 L{MAP_W-6:.2f},3.5 M{MAP_W-8:.2f},5.8 L{MAP_W-6:.2f},3.5 L{MAP_W-4:.2f},5.8" '
               f'fill="none" stroke="#000" stroke-width="{LINE:.3f}"/>')
     el.append(f'<text x="{MAP_W-10:.2f}" y="8.5" font-size="{fs:.3f}" font-weight="700" text-anchor="end">{bn.s["map.north"]}</text>')
@@ -430,7 +432,8 @@ def main(argv=None) -> int:
                 "refuse": bn.t("brief.refuse", date=bn.date(valid_to)),
                 "demo": bn.t("brief.demo", date=bn.date(pass_date)),
                 "draft": bn.s["brief.draftnote"],
-                "unverified": bn.s["place.unverified.note"],
+                "unverified": bn.s["place.unverified.short"],
+                "km_key": bn.s["place.km.key"],
                 "map_caption": bn.s["map.caption"],
                 "digits": bn.digits,
             },

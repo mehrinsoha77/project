@@ -50,7 +50,7 @@ CASE_SENSITIVE = [(r"\bLOW\b", "LOW")]
 # DESIGN_SPEC C2: "safe" / নিরাপদ only in the not-safe line and the SMS's "safe place".
 APOS = r"(?:['’]|&apos;|&#39;|&#x27;|\\u2019)"
 ALLOWED = re.compile(rf"(doesn{APOS}t|does not|isn{APOS}t|not|never) (mean|imply)( that)?( a bank| it| the bank)?( is)? safe"
-                     r"|safe place|not-safe|নিরাপদ নয়|নিরাপদ স্থানে", re.I)
+                     r"|safe place|not-safe|নিরাপদ নয়|নিরাপদ স্থানে|মানে এই নয় যে জায়গাটি নিরাপদ", re.I)
 
 
 class Report:

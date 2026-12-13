@@ -83,7 +83,7 @@ function Rows({ b, rows }: { b: Brief; rows: BriefPlace[] }) {
               <p className="b-why">
                 <b>{p.tier_bn}</b> · {p.reason_bn}
               </p>
-              <p className="b-id">{p.id}{p.verified ? "" : " · village not yet verified"}</p>
+              <p className="b-id">{p.id}</p>
             </td>
             <td className="b-res">
               {t.boxes.map((x: string) => (
@@ -135,6 +135,7 @@ export default function BriefPage({ params }: { params: { union: string } }) {
               ) : null}
               {rows.length ? <Rows b={b} rows={rows} /> : <p className="b-instr">{t.empty}</p>}
             </div>
+            {rows.some((r) => !r.verified) && t.km_key ? <p className="b-key">{t.km_key}</p> : null}
             {i === 0 && pages.length > 1 ? <p className="b-flag">{t.more}</p> : null}
             {i === 0 ? (
               <div className="b-bottom">

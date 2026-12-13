@@ -205,13 +205,13 @@ in printable form. Whether leaders should also see the raw list is asked in the 
 ### 5.4 Screens (text mockups)
 
 **Screen A: `/today` ("Where first?"), phone layout.**
-Headline (≤ 15 words): **"এই পক্ষে আগে কোথায় যাবেন — [ইউনিয়ন]"** / "Where to inspect first this fortnight — [Union]"
+Headline (≤ 15 words): **"এই দুই সপ্তাহে আগে কোথায় যাবেন — [ইউনিয়ন]"** / "Where to inspect first this fortnight — [Union]"
 ```
 ┌────────────────────────────────────┐
 │ নদীনেট · [উপজেলা]          বাংলা|EN │
-│ এই পক্ষে আগে কোথায় যাবেন            │
+│ এই দুই সপ্তাহে আগে কোথায় যাবেন            │
 │ [ইউনিয়ন ▾]                          │
-│ স্যাটেলাইট পাস: ১২ জুলাই ২০২৩         │
+│ স্যাটেলাইট ছবি: ১২ জুলাই ২০২৩         │
 │ পরের আপডেট: ~২৪ জুলাই               │
 ├────────────────────────────────────┤
 │ ১  [গ্রাম], পশ্চিম তীর  ● সবচেয়ে বেশি ঝুঁকি │
@@ -223,7 +223,7 @@ Headline (≤ 15 words): **"এই পক্ষে আগে কোথায় 
 │  numbered pins 1…n for this union  │
 ├────────────────────────────────────┤
 │ [প্রিন্ট / শেয়ার]   [মাঠের খবর দিন]    │
-│ তালিকায় না থাকার মানে নিরাপদ নয়।       │
+│ তালিকায় না থাকার মানে এই নয় যে জায়গাটি নিরাপদ।       │
 │ প্রমাণ →                            │
 └────────────────────────────────────┘
 ```
@@ -259,9 +259,9 @@ Evidence becomes a footer link.
 ```
 ┌──────────────────────────────────────────────────────────┐
 │ নদীনেট — [ইউনিয়ন], [উপজেলা]                                │
-│ স্যাটেলাইট পাস: [তারিখ] · পরের আপডেট: ~[তারিখ]                 │
+│ স্যাটেলাইট ছবি: [তারিখ] · পরের আপডেট: ~[তারিখ]                 │
 │                                                          │
-│ এই পক্ষে আগে এই জায়গাগুলো পরিদর্শন করুন                       │
+│ এই দুই সপ্তাহে আগে এই জায়গাগুলো পরিদর্শন করুন                       │
 │                                                          │
 │ [simple line map of this union's bank, pins 1…n]          │
 │                                                          │
@@ -270,7 +270,7 @@ Evidence becomes a footer link.
 │ ২  …                                                     │
 │                                                          │
 │ পরিদর্শনের ফল [তারিখ]-এর মধ্যে জানান: [QR → মাঠের খবর] / [ফোন] │
-│ তালিকায় না থাকার মানে নিরাপদ নয়।                              │
+│ তালিকায় না থাকার মানে এই নয় যে জায়গাটি নিরাপদ।                              │
 │ জনসাধারণের কাছে সতর্কবার্তা যায় শুধু অনুমোদিত কর্মকর্তার মাধ্যমে।   │
 │ পরীক্ষায় (২০২৩–২৫) তালিকার প্রতি ২০টির মধ্যে গড়ে প্রায় ৮টিতে     │
 │ সত্যিই ভাঙন হয়েছে।                     [QR → এই তালিকা অনলাইনে] │
@@ -299,7 +299,7 @@ Evidence becomes a footer link.
 └──────────────────────────────────────────┘
 ```
 - **No percentages, no model talk.**
-- **The last line isn't "তালিকায় না থাকার মানে নিরাপদ নয়"**, because the community never sees a list. It says "other places can erode too; take care near the bank". (Draft; needs proofreading.)
+- **The last line isn't "তালিকায় না থাকার মানে এই নয় যে জায়গাটি নিরাপদ"**, because the community never sees a list. It says "other places can erode too; take care near the bank". (Draft; needs proofreading.)
 - **Feedback goes through the union parishad phone.** There's no anonymous web form: it's easier for people with low literacy, and it keeps a person in the loop.
 
 ### 5.6 Fixes

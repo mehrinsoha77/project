@@ -45,7 +45,7 @@
   "union.suffix": "Union",
   "today.list.h2": "Go to these {n} places first",
   "place.village": "{village}, {bank}",
-  "place.km": "{union}, km {km}, {bank}",
+  "place.km": "{union}, {bank}, km {km}",
   "bank.W": "west bank",
   "bank.E": "east bank",
   "tier.high": "Highest",
@@ -197,7 +197,9 @@
   "notice.river": "River",
   "notice.draft": "DRAFT: wording not yet checked",
   "notice.refuse.unapproved": "This warning hasn't been approved, so no notice is made.",
-  "notice.refuse.unverified": "The village name hasn't been verified, so no notice is made."
+  "notice.refuse.unverified": "The village name hasn't been verified, so no notice is made.",
+  "place.km.key": "km: distance south along the bank from NadiNet's northern limit near Sariakandi. Shown until the village name is checked.",
+  "place.unverified.short": "village name not yet checked"
  },
  "reasons": {
   "r.ret28": {

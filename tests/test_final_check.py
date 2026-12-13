@@ -32,6 +32,7 @@ def test_catches(line, word):
     "The absence of an alert does not mean a bank is safe.",
     "Prepare to move belongings and livestock to a safe place.",
     "তালিকায় না থাকার মানে নিরাপদ নয়।",
+    "তালিকায় না থাকার মানে এই নয় যে জায়গাটি নিরাপদ।",
     "never say: 'world-first', 'safe'",
     "Low water in the dry season",
 ])

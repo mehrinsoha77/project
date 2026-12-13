@@ -46,6 +46,7 @@ body { font-family: "Noto Sans Bengali", sans-serif; font-size: 14pt; line-heigh
 .disc.watch { background: #fff; color: #000; border: 3px solid #000; }
 .b-place { font-weight: 700; margin: 0; }
 .b-why { margin: 0; }
+.b-key { font-size: 14pt; line-height: 1.35; margin: 2mm 0 0; }
 .b-id { font-size: 9pt; line-height: 1.3; margin: 0.5mm 0 0; letter-spacing: 0.02em; }
 .cb { display: flex; align-items: center; gap: 2mm; line-height: 1.45; }
 .cb i { display: inline-block; width: 5mm; height: 5mm; border: 3px solid #000; flex: 0 0 5mm; }

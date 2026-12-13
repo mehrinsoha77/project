@@ -84,7 +84,10 @@ def render(group: str, row: pd.Series) -> str | None:
         return f"Neighbouring segments retreated {_m(v)} on average in 12 weeks" if np.isfinite(v) and v > 0 else "Nearby segments are active"
     if group == "bank_height":
         h = g("bank_height_m", np.nan)
-        return f"Bank height about {h:.1f} m above the river (DEM)" if np.isfinite(h) else None
+        if not np.isfinite(h):
+            return None
+        # A 30 m DEM can put the bank slightly below the radar water level; never print a negative height.
+        return "Bank is about level with the river (DEM)" if h < 1 else f"Bank height about {h:.1f} m above the river (DEM)"
     return None
 
 
