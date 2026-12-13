@@ -155,7 +155,10 @@ Partners, funding and the honest moat: [docs/PARTNERS.md](docs/PARTNERS.md).
 
 ## Limitations (short version)
 
-One track and one ~83 km reach; 12-day revisit with gaps (incl. June–August 2024). No gauge or forecast forcing (FFWC/GloFAS were unreachable from the build environment; stage is a radar proxy). Sentinel-2 validation covers the northern two-thirds of the reach in the dry season. Labels come from the same radar masks as the features. Very large "losses" are often side channels opening beside the mainland. Coherence and the neural-operator surrogate were not built. The Bangla voice clip is not recorded yet — it must be recorded by a native speaker from the reach. Full list: [docs/LIMITATIONS.md](docs/LIMITATIONS.md).
+**Not yet tested with real users.** No official, NGO worker or riverbank resident has used NadiNet. No usability session has been run as of 13 Dec 2026 ([docs/SESSION_STATUS.md](docs/SESSION_STATUS.md)). The Bangla wording and the village names are drafts waiting for a native speaker's check; until then, the paper outputs print "[union], km" instead of a village name. The tool is designed for upazila officers; a pilot with an upazila office comes before any real use.
+
+
+One track and one ~83 km reach; 12-day revisit with gaps (incl. June–August 2024). No gauge or forecast forcing (FFWC/GloFAS were unreachable from the build environment; stage is a radar proxy). Sentinel-2 validation covers the northern two-thirds of the reach in the dry season. Labels come from the same radar masks as the features. Very large "losses" are often side channels opening beside the mainland. Coherence and the neural-operator surrogate were not built. The Bangla voice clip is cut from scope, so Warnings go by SMS and a printed notice, with no voice call. Full list: [docs/LIMITATIONS.md](docs/LIMITATIONS.md).
 
 ## Data and licences
 

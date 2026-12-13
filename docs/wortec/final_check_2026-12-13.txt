@@ -9,8 +9,9 @@ NadiNet final check, 13 Dec 2026 (Asia/Dhaka)
 
 2. Numbers and words
   ok   claims ledger is current
-  FAIL every ledger claim is measured: not measured: Why the retreat comes back (flooding, tracing noise, real temporary movement)
+  FAIL every ledger claim is measured: not measured: Why the retreat comes back (flooding, tracing noise, real temporary movement); F3: the frozen model beats persistence on 2026, a year it never saw; F5: the came-back finding holds on a second reach of the Jamuna
   ok   /discover numbers are current
+  ok   the 56% finding comes first (README, landing page, deck)
   ok   no banned word or false claim: 812 files scanned
   ok   no placeholder web address in served data
 
@@ -20,13 +21,15 @@ NadiNet final check, 13 Dec 2026 (Asia/Dhaka)
   FAIL U1b village names (labelled and checked): 0 of 165 frequent stretches VERIFIED; second-person check 0 of 0 agree (needs 36 of 40); papers print '[union], km' until then
   ok   public address set for QR codes (config/site.json)
   ok   brief's field-check QR (/f/NN) has a target
-  FAIL Bangla clip address set (NADINET_CLIP_URL): not set: the notice's listen QR box says the link isn't set yet
+  ok   notice QR opens /today (voice clip cut from scope): 1 notice(s)
   FAIL union parishad phone numbers (data/processed/contacts.json): missing: notices print no union parishad number
   ok   notices: 1 notice(s), 0 live (a live one needs a named approval and a VERIFIED village)
   ok   brief freshness: demo brief (past data, labelled)
 
 4. Science and people
   FAIL F1 decomposition run: not run (scheduled 18 Dec 2026); the headline clause stays 'comes back'
+  ok   F4 random-pick test run: Persistence was no better than a random pick (the CI includes 0).
+  FAIL F3 2026 prospective test run: not run (scheduled 15 Jan 2027)
   FAIL F5 second-reach test run: not run; the second reach must be confirmed in a commit first (docs/VALIDATION.md)
   FAIL 12 session requests sent: 0 recorded in docs/SESSION_STATUS.md
   FAIL usability sessions confirmed: 0 confirmed (fallback activates if still 0 on 20 Dec; it is INACTIVE now)
@@ -36,24 +39,23 @@ NadiNet final check, 13 Dec 2026 (Asia/Dhaka)
   FAIL H3 A native speaker reads the brief for 30 s and says "এই তালিকায় প্রথমে…: NOT DONE; disclose as: "The brief hasn't been read by a native speaker yet."
   FAIL H4 The community notice printed on 2 printers; nothing cut off: NOT DONE; disclose as: "Print tested as PDF only; not on paper."
   FAIL H5 A native speaker names the village and at least one action within 30 s…: NOT DONE; disclose as: "The notice hasn't been tested with a reader."
-  FAIL H6 The notice's QR code scans on a cheap Android phone and plays the Bang…: NOT DONE; disclose as: "The notice's listen link isn't live yet."
+  FAIL H6 The notice's QR code scans on a cheap Android phone and opens `/today`…: NOT DONE; disclose as: "The notice's QR was checked on screen only."
   FAIL H7 `/today` on the booth's Android phone: place 1 shows on mobile data, a…: NOT DONE; disclose as: "Tested in emulation (3G and offline), not on the booth phone."
   FAIL H8 `/discover`: all three key presses rehearsed with the real clicker on …: NOT DONE; disclose as: — (must pass; otherwise use the poster script)
   FAIL H9 The 45-second script (FINAL_PLAN 6.2) and the paper-only script rehear…: NOT DONE; disclose as: — (must pass)
   FAIL H10 Deployed at the public address; `NADINET_BASE_URL` set and the briefs …: NOT DONE; disclose as: "Runs offline from the laptop; no public address yet."
   FAIL H11 The video made, matching the 45-second script: NOT DONE; disclose as: "No video."
   FAIL H12 The English voiceover recorded: NOT DONE; disclose as: "No voiceover."
-  FAIL H13 The Bangla clip recorded by a native speaker; `NADINET_CLIP_URL` set: NOT DONE; disclose as: "No Bangla audio clip."
-  FAIL H14 Twilio test: one SMS and one voice call reach the team's test phone af…: NOT DONE; disclose as: "The SMS and voice gateways were tested in console mode only."
+  FAIL H14 Twilio test: one SMS reaches the team's test phone after a named appro…: NOT DONE; disclose as: "The SMS gateway was tested in console mode only."
 
-25 CHECK(S) FAILED:
-- every ledger claim is measured: not measured: Why the retreat comes back (flooding, tracing noise, real temporary movement)
+24 CHECK(S) FAILED:
+- every ledger claim is measured: not measured: Why the retreat comes back (flooding, tracing noise, real temporary movement); F3: the frozen model beats persistence on 2026, a year it never saw; F5: the came-back finding holds on a second reach of the Jamuna
 - native-speaker review: bn.json: status DRAFT, reviewed_by None (needs a 3-day review by a native speaker from the reach)
 - native-speaker review: admin_names_bn.json: status DRAFT, reviewed_by None (needs a 3-day review by a native speaker from the reach)
 - U1b village names (labelled and checked): 0 of 165 frequent stretches VERIFIED; second-person check 0 of 0 agree (needs 36 of 40); papers print '[union], km' until then
-- Bangla clip address set (NADINET_CLIP_URL): not set: the notice's listen QR box says the link isn't set yet
 - union parishad phone numbers (data/processed/contacts.json): missing: notices print no union parishad number
 - F1 decomposition run: not run (scheduled 18 Dec 2026); the headline clause stays 'comes back'
+- F3 2026 prospective test run: not run (scheduled 15 Jan 2027)
 - F5 second-reach test run: not run; the second reach must be confirmed in a commit first (docs/VALIDATION.md)
 - 12 session requests sent: 0 recorded in docs/SESSION_STATUS.md
 - usability sessions confirmed: 0 confirmed (fallback activates if still 0 on 20 Dec; it is INACTIVE now)
@@ -63,12 +65,11 @@ NadiNet final check, 13 Dec 2026 (Asia/Dhaka)
 - H3 A native speaker reads the brief for 30 s and says "এই তালিকায় প্রথমে…: NOT DONE; disclose as: "The brief hasn't been read by a native speaker yet."
 - H4 The community notice printed on 2 printers; nothing cut off: NOT DONE; disclose as: "Print tested as PDF only; not on paper."
 - H5 A native speaker names the village and at least one action within 30 s…: NOT DONE; disclose as: "The notice hasn't been tested with a reader."
-- H6 The notice's QR code scans on a cheap Android phone and plays the Bang…: NOT DONE; disclose as: "The notice's listen link isn't live yet."
+- H6 The notice's QR code scans on a cheap Android phone and opens `/today`…: NOT DONE; disclose as: "The notice's QR was checked on screen only."
 - H7 `/today` on the booth's Android phone: place 1 shows on mobile data, a…: NOT DONE; disclose as: "Tested in emulation (3G and offline), not on the booth phone."
 - H8 `/discover`: all three key presses rehearsed with the real clicker on …: NOT DONE; disclose as: — (must pass; otherwise use the poster script)
 - H9 The 45-second script (FINAL_PLAN 6.2) and the paper-only script rehear…: NOT DONE; disclose as: — (must pass)
 - H10 Deployed at the public address; `NADINET_BASE_URL` set and the briefs …: NOT DONE; disclose as: "Runs offline from the laptop; no public address yet."
 - H11 The video made, matching the 45-second script: NOT DONE; disclose as: "No video."
 - H12 The English voiceover recorded: NOT DONE; disclose as: "No voiceover."
-- H13 The Bangla clip recorded by a native speaker; `NADINET_CLIP_URL` set: NOT DONE; disclose as: "No Bangla audio clip."
-- H14 Twilio test: one SMS and one voice call reach the team's test phone af…: NOT DONE; disclose as: "The SMS and voice gateways were tested in console mode only."
+- H14 Twilio test: one SMS reaches the team's test phone after a named appro…: NOT DONE; disclose as: "The SMS gateway was tested in console mode only."

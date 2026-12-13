@@ -30,6 +30,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 
 FALLBACK_DAY = dt.date(2026, 12, 20)  # docs/SESSION_STATUS.md: fallback if 0 sessions are confirmed on 20 Dec
 F1_DAY = dt.date(2026, 12, 18)
+F3_DAY = dt.date(2027, 1, 15)
 PORT = 3123
 
 # Banned in anything a judge or a family can read (the request's list, CLAIMS_LEDGER, the memory of false claims).
@@ -183,6 +184,20 @@ def numbers_and_words(r: Report) -> None:
         d.pop("generated", None), d.pop("git_rev", None)
     r.check(built == have_d, "/discover numbers are current", "app/public/data/discover.json is stale: run python scripts/gen_discover.py")
 
+    # The finding leads: 56.4% is the first headline number a reader meets, before the benchmark (42.3%).
+    readme = (ROOT / "README.md").read_text(encoding="utf-8")
+    hero = (APP / "src" / "components" / "Hero.tsx").read_text(encoding="utf-8")
+    landing = (APP / "src" / "app" / "(site)" / "page.tsx").read_text(encoding="utf-8")
+    plan = (ROOT / "docs" / "wortec" / "FINAL_PLAN.md").read_text(encoding="utf-8")
+    deck = plan[plan.find("## Part 8"):plan.find("## Part 9")]
+    first = {
+        "README": 0 <= readme.find("56.4%") < readme.find("42.3%"),
+        "landing hero": "comes back" in hero and landing.find("fn.all.pct") < landing.find("precision_at_k"),
+        "plan deck": 0 <= deck.find("56% comes back") < deck.find("42.3%"),
+    }
+    r.check(all(first.values()), "the 56% finding comes first (README, landing page, deck)",
+            "not first in: " + ", ".join(k for k, v in first.items() if not v))
+
     hits = banned_hits()
     r.check(not hits, "no banned word or false claim", f"{len(hits)} hits: " + "; ".join(hits[:12]) + (" …" if len(hits) > 12 else ""),
             f"{len(scan_files())} files scanned")
@@ -242,6 +257,12 @@ def science_and_people(r: Report) -> None:
     d = today()
     f1 = ROOT / "data" / "processed" / "f1_decomposition.json"
     r.check(f1.exists(), "F1 decomposition run", f"not run (scheduled {F1_DAY:%d %b %Y}); the headline clause stays 'comes back'")
+    f4 = ROOT / "data" / "processed" / "f4_random_baseline.json"
+    r.check(f4.exists(), "F4 random-pick test run", "not run (docs/VALIDATION.md, F4)",
+            load(f4)["persistence_sentence"] if f4.exists() else "")
+    f3 = ROOT / "data" / "processed" / "f3_prospective_2026.json"
+    r.check(f3.exists(), "F3 2026 prospective test run",
+            f"not run (scheduled {F3_DAY:%d %b %Y}{'; due now' if d >= F3_DAY else ''})")
     f5 = ROOT / "data" / "processed" / "f5_generalization.json"
     r.check(f5.exists(), "F5 second-reach test run", "not run; the second reach must be confirmed in a commit first (docs/VALIDATION.md)")
 
