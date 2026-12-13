@@ -1,0 +1,4 @@
+{
+ "base_url": "https://project-app-puce.vercel.app",
+ "note": "The public address printed in QR codes (brief, /discover). Set 13 Dec 2026: the Vercel production domain of project-app. NADINET_BASE_URL overrides it. Short paths /f/NN and /t/NN must stay <= 42 bytes (QR version 3)."
+}

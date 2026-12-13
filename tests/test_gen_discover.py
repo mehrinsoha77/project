@@ -64,7 +64,10 @@ def test_no_qr_without_a_public_address(built):
     assert built["evidence"]["qr"] is None
 
 
-def test_committed_file_is_current(built):
+def test_committed_file_is_current():
+    import gen_brief
+    os.environ.pop("NADINET_BASE_URL", None)
+    built = gd.build(gen_brief.site_base_url())          # the committed file uses config/site.json
     have = json.loads(COMMITTED.read_text())
     for d in (have, built):
         d.pop("generated"), d.pop("git_rev")
