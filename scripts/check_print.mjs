@@ -9,7 +9,8 @@
 //   2. Bangla type: headline >= 24 pt, every other Bangla text >= 14 pt (Latin IDs/footer may be 9 pt);
 //   3. QR codes: the symbol (without its quiet zone) is >= 30 mm wide;
 //   4. every SVG/CSS line is >= 2 pt (stroke-width in the map, borders on boxes and rules);
-//   5. 100% black: no colour other than #000 / #fff in computed text, border or fill.
+//   5. 100% black: no colour other than #000 / #fff in computed text, border or fill;
+//   6. the printed PDF has one page per sheet (no blank trailing page).
 // Exit 0 and "PRINT CHECK PASSED" only if every page passes; otherwise the exact failures.
 import { createRequire } from "node:module";
 import fs from "node:fs";
@@ -110,6 +111,10 @@ for (const p of paths) {
     return out;
   }, { PX_PER_MM, PX_PER_PT });
   r.fails.forEach((f) => failures.push(`${p}: ${f}`));
+  // 6. the printed PDF has exactly one page per sheet (no blank page after the last sheet).
+  const pdfBuf = await page.pdf({ format: "A4", printBackground: true, preferCSSPageSize: true });
+  const printed = (pdfBuf.toString("latin1").match(/\/Type\s*\/Page(?!s)/g) || []).length;
+  if (printed !== r.sheets) failures.push(`${p}: prints ${printed} PDF page(s) for ${r.sheets} sheet(s)`);
   console.log(`${p}: ${r.sheets} sheet(s); title ${r.titlePt.toFixed(1)} pt; smallest Bangla ${r.bnMinPt.toFixed(1)} pt; ` +
     `QR ${r.qrMm.map((x) => x.toFixed(1) + " mm").join(", ") || "none (address not set)"}; thinnest line ${r.minLinePt.toFixed(2)} pt; ` +
     `${r.fails.length} failure(s)`);
