@@ -54,8 +54,8 @@ function Head({ b, age }: { b: Brief; age: string }) {
       {b.demo || b.strings_status !== "REVIEWED" || b.names_status !== "REVIEWED" ? (
         <p className="b-flag">{[b.demo ? t.demo : null, b.strings_status !== "REVIEWED" ? t.draft : null].filter(Boolean).join(" · ")}</p>
       ) : null}
-      <p className="b-flag" data-stale="" hidden={b.freshness !== "stale"}>{t.old.replace("{n}", age)}</p>
-      <p className="b-box" data-verystale="" hidden={b.freshness !== "verystale"}>{t.verystale.replace("{n}", age)}</p>
+      <p className="b-flag" data-stale="" suppressHydrationWarning hidden={b.freshness !== "stale"}>{t.old.replace("{n}", age)}</p>
+      <p className="b-box" data-verystale="" suppressHydrationWarning hidden={b.freshness !== "verystale"}>{t.verystale.replace("{n}", age)}</p>
       <hr className="b-rule" />
     </header>
   );
@@ -113,7 +113,7 @@ export default function BriefPage({ params }: { params: { union: string } }) {
   const foot = (i: number) => (
     <footer className="b-foot">
       <span>
-        NadiNet · {b.union} · pass {b.pass_id} · printed <span data-printed="">{b.printed}</span> · rev {b.git_rev}
+        NadiNet · {b.union} · pass {b.pass_id} · printed <span data-printed="" suppressHydrationWarning>{b.printed}</span> · rev {b.git_rev}
       </span>
       <span>
         page {i}/{pages.length}

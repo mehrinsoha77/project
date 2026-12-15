@@ -5,6 +5,8 @@ import { useEffect, useState } from "react";
 import { Moon, Sun } from "lucide-react";
 import { cn } from "@/lib/utils";
 
+// /today is static HTML (public/today), not a Next route: link to it with a plain <a>, since a
+// <Link> prefetches /today?_rsc=… and gets a 404 on every page.
 const NAV = [
   { href: "/dashboard", label: "Dashboard", short: "Dashboard" },
   { href: "/today", label: "Today", short: "Today" },
@@ -35,19 +37,27 @@ export function SiteHeader() {
           <span className="bn hidden text-sm font-normal text-muted-foreground sm:inline">নদীনেট</span>
         </Link>
         <nav className="ml-auto flex min-w-0 items-center gap-0 text-xs min-[360px]:gap-0.5 min-[360px]:text-sm sm:gap-1">
-          {NAV.map((n) => (
-            <Link
-              key={n.href}
-              href={n.href}
-              className={cn(
-                "whitespace-nowrap rounded-md px-1.5 py-1.5 text-muted-foreground transition-colors hover:text-foreground sm:px-2.5",
-                path?.startsWith(n.href) && "bg-muted text-foreground",
-              )}
-            >
-              <span className="sm:hidden">{n.short}</span>
-              <span className="hidden sm:inline">{n.label}</span>
-            </Link>
-          ))}
+          {NAV.map((n) => {
+            const cls = cn(
+              "whitespace-nowrap rounded-md px-1.5 py-1.5 text-muted-foreground transition-colors hover:text-foreground sm:px-2.5",
+              path?.startsWith(n.href) && "bg-muted text-foreground",
+            );
+            const body = (
+              <>
+                <span className="sm:hidden">{n.short}</span>
+                <span className="hidden sm:inline">{n.label}</span>
+              </>
+            );
+            return n.href === "/today" ? (
+              <a key={n.href} href={n.href} className={cls}>
+                {body}
+              </a>
+            ) : (
+              <Link key={n.href} href={n.href} className={cls}>
+                {body}
+              </Link>
+            );
+          })}
           <button
             onClick={toggle}
             aria-label={dark ? "Switch to light theme" : "Switch to dark theme"}

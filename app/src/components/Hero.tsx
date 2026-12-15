@@ -40,7 +40,7 @@ export function Hero({ wow, stats }: { wow: Wow; stats: Stat[] }) {
               </Link>
             </Button>
             <Button asChild size="lg" variant="outline">
-              <Link href="/today">Where to check first</Link>
+              <a href="/today">Where to check first</a>
             </Button>
           </div>
           <div className="mt-8 grid grid-cols-1 gap-2 sm:grid-cols-2">
