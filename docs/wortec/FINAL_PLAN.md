@@ -196,7 +196,7 @@ Before the deck is final, add "56.4%", "86 m", "64 of 65" and "9 of 20" to `src/
 | Upazila PIO or committee chair | Phone | `/today`, plus the **official brief** | "Where do I send my team first?" |
 | BWDB engineer | Laptop | `/today` wide layout; PDF + CSV export; multi-union filter | "Which stretches in my area need a site visit?" |
 | NGO programme officer | Laptop + phone | `/today` with multi-union filter; share link; official brief | "Which communities should my field team visit?" |
-| Community leader | Paper (and the voice call) | The **approved community notice**, only after an official approves a Warning | "Which bank should I warn my neighbours about?" |
+| Community leader | Paper, through the union parishad phone (voice clip cut) | The **approved community notice**, only after an official approves a Warning | "Which bank should I warn my neighbours about?" |
 
 **Why the community leader gets a notice and not the list:** the project's rule is that stretch-level risk lists stay with officials, because
 they can move land prices, and that public messages go out only after approval. The community notice is the approved message
@@ -205,13 +205,13 @@ in printable form. Whether leaders should also see the raw list is asked in the 
 ### 5.4 Screens (text mockups)
 
 **Screen A: `/today` ("Where first?"), phone layout.**
-Headline (≤ 15 words): **"এই পক্ষে আগে কোথায় যাবেন — [ইউনিয়ন]"** / "Where to inspect first this fortnight — [Union]"
+Headline (≤ 15 words): **"এই দুই সপ্তাহে আগে কোথায় যাবেন — [ইউনিয়ন]"** / "Where to inspect first this fortnight — [Union]"
 ```
 ┌────────────────────────────────────┐
 │ নদীনেট · [উপজেলা]          বাংলা|EN │
-│ এই পক্ষে আগে কোথায় যাবেন            │
+│ এই দুই সপ্তাহে আগে কোথায় যাবেন            │
 │ [ইউনিয়ন ▾]                          │
-│ স্যাটেলাইট পাস: ১২ জুলাই ২০২৩         │
+│ স্যাটেলাইট ছবি: ১২ জুলাই ২০২৩         │
 │ পরের আপডেট: ~২৪ জুলাই               │
 ├────────────────────────────────────┤
 │ ১  [গ্রাম], পশ্চিম তীর  ● সবচেয়ে বেশি ঝুঁকি │
@@ -223,7 +223,7 @@ Headline (≤ 15 words): **"এই পক্ষে আগে কোথায় 
 │  numbered pins 1…n for this union  │
 ├────────────────────────────────────┤
 │ [প্রিন্ট / শেয়ার]   [মাঠের খবর দিন]    │
-│ তালিকায় না থাকার মানে নিরাপদ নয়।       │
+│ তালিকায় না থাকার মানে এই নয় যে জায়গাটি নিরাপদ।       │
 │ প্রমাণ →                            │
 └────────────────────────────────────┘
 ```
@@ -259,9 +259,9 @@ Evidence becomes a footer link.
 ```
 ┌──────────────────────────────────────────────────────────┐
 │ নদীনেট — [ইউনিয়ন], [উপজেলা]                                │
-│ স্যাটেলাইট পাস: [তারিখ] · পরের আপডেট: ~[তারিখ]                 │
+│ স্যাটেলাইট ছবি: [তারিখ] · পরের আপডেট: ~[তারিখ]                 │
 │                                                          │
-│ এই পক্ষে আগে এই জায়গাগুলো পরিদর্শন করুন                       │
+│ এই দুই সপ্তাহে আগে এই জায়গাগুলো পরিদর্শন করুন                       │
 │                                                          │
 │ [simple line map of this union's bank, pins 1…n]          │
 │                                                          │
@@ -270,7 +270,7 @@ Evidence becomes a footer link.
 │ ২  …                                                     │
 │                                                          │
 │ পরিদর্শনের ফল [তারিখ]-এর মধ্যে জানান: [QR → মাঠের খবর] / [ফোন] │
-│ তালিকায় না থাকার মানে নিরাপদ নয়।                              │
+│ তালিকায় না থাকার মানে এই নয় যে জায়গাটি নিরাপদ।                              │
 │ জনসাধারণের কাছে সতর্কবার্তা যায় শুধু অনুমোদিত কর্মকর্তার মাধ্যমে।   │
 │ পরীক্ষায় (২০২৩–২৫) তালিকার প্রতি ২০টির মধ্যে গড়ে প্রায় ৮টিতে     │
 │ সত্যিই ভাঙন হয়েছে।                     [QR → এই তালিকা অনলাইনে] │
@@ -299,7 +299,7 @@ Evidence becomes a footer link.
 └──────────────────────────────────────────┘
 ```
 - **No percentages, no model talk.**
-- **The last line isn't "তালিকায় না থাকার মানে নিরাপদ নয়"**, because the community never sees a list. It says "other places can erode too; take care near the bank". (Draft; needs proofreading.)
+- **The last line isn't "তালিকায় না থাকার মানে এই নয় যে জায়গাটি নিরাপদ"**, because the community never sees a list. It says "other places can erode too; take care near the bank". (Draft; needs proofreading.)
 - **Feedback goes through the union parishad phone.** There's no anonymous web form: it's easier for people with low literacy, and it keeps a person in the loop.
 
 ### 5.6 Fixes
@@ -315,7 +315,7 @@ Evidence becomes a footer link.
 | **U8** | PDF + CSV export, multi-union select, share link | 1 | Task T3; an NGO participant shares to a second phone |
 | **U9** | Field check (Screen C) | 1.5 | Task T7. **Build only if U1–U8 are done by 3 Jan** |
 | **U10** | Remove the Segment tab (history inline); Evidence becomes a footer link | 0.5 | No user ever lands on a page with only charts |
-| **U11** | Audio link on the community notice (QR or phone number to the recorded clip) | 0.25 | Plays on a basic Android phone; depends on the Bangla clip being recorded |
+| ~~**U11**~~ | **Cut from scope 13 Dec 2026** with the voice clip. The notice's QR opens /today instead | — | — |
 
 **About 12.75 build days.** The cost is paid for by cuts listed in Part 13 (F2, Zenodo, permanence sensitivity, Poster 3 merged).
 
@@ -467,7 +467,7 @@ Biggest problem seen: ______        Strongest quote: ______
 | 5 | Why trust the list: **56% comes back**; we count only what lasts | "One reach; cause per F1: [result]." |
 | 6 | Traps caught by measuring: map 100 m → 20 m; radar judged fairly 38% → 71% | "Fixes the map, not the ranking; 90th percentile 499 m." |
 | 7 | Proof: 42.3% vs 4.1%; 9/20 vs 0/20; downstream 36.1% vs 4.8% | "Test years scored once; rules committed in advance." |
-| 8 | Pre-registered tests F1, F4, F3, with results | "Any test that failed is shown here." |
+| 8 | Pre-registered tests F1, F4, F3, F5, with results (F4 run 13 Dec 2026: persistence no better than a random pick; model +36.8 pts over random) | "Any test that failed or wasn't run is shown here." |
 | 9 | A person decides: the approval chain; what we refuse to do (no LOW, no "safe", no automatic warnings) | "No public warning has been sent." |
 | 10 | Next: pilot with field checks, second river, paper; ledger QR | "Not built: field validation, gauge data, a second river." |
 
@@ -481,7 +481,7 @@ Biggest problem seen: ______        Strongest quote: ______
 | Deploy API (Render, `render.yaml`); set `NADINET_API_URL` on Vercel | Team | 4–6 Jan | `/api/health` ok; an alert draft works when deployed |
 | New 3-minute video around Parts 6.1–6.2 (Playwright recorder in `docs/video/source/`) | Build | 4–8 Jan | Captions match the script word for word |
 | Voiceover | Team | 8–10 Jan | Audio aligned, 1080p export |
-| Bangla warning clip (native speaker from Sirajganj/Tangail; script in `app/public/voices/README.md`) | Team | by 10 Jan | `warning_bangla.mp3` in place; the UI stops saying "missing" |
+| ~~Bangla warning clip~~ **Cut from scope 13 Dec 2026** (with U11, the audio link). The community notice reaches families through the union parishad phone; its QR opens /today | — | — | — |
 | Live Twilio test (trial account; verified test phone only) | Team | by 10 Jan | Real SMS and call received, screenshotted, logged |
 | YouTube (unlisted) and submission link | Team | by 12 Jan | Plays in an incognito window |
 

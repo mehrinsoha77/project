@@ -1,10 +1,23 @@
 # NadiNet v3.0 — নদীনেট
 
-**Free Sentinel-1 radar watches the Jamuna's banks through monsoon cloud, after every satellite pass, and ranks 200 m bank segments by their risk of losing land in the next 28 days — tested against what actually happened in held-out years.**
+**Satellites see riverbanks move through monsoon cloud, but more than half of what they see disappear comes back. NadiNet counts only the land that stays gone. That turns a signal no better than a random pick into a list, after every radar pass (every 12 days), that an upazila officer can act on: on a phone or on paper, in Bangla.**
 
 ![Landing page: a 99%-cloud Sentinel-2 scene next to the Sentinel-1 radar pass of the same week](docs/img/landing.png)
 
 > NadiNet is advisory decision support for officials and NGOs. The absence of an alert does not mean a bank is safe. A person approves every public warning.
+
+## The finding
+
+| | |
+|---|---|
+| **56.4%** of apparent 28-day bank retreats of 40 m or more are gone six months later | 14,711 of **26,099** cases, 2015–2025 |
+| Monsoon | **61.1%** (5,666 of 9,276) |
+| Dry season | **53.8%** (9,045 of 16,823) |
+| Why it comes back (flooding, tracing noise or real temporary movement) | **Not yet measured.** Pre-registered test F1 runs once on 18 Dec 2026 ([protocol](docs/VALIDATION.md)) |
+| What it does to the usual guess | "It eroded recently" picks 4.1% real losses in its top 20, **no better than a random pick** of 20 stretches (5.5%; difference −1.4 pts, 95% CI −3.3 to +0.1; pre-registered test F4) |
+
+This is why the usual guess fails: most of the loss it reacts to comes back. NadiNet's labels count only land still gone six months later, so its top 20 holds 42.3% real losses on the same days (below).
+All numbers: [claims ledger](docs/CLAIMS_LEDGER.md). Reproduce the 56.4% from git with the one-liner in [docs/wortec/FINAL_PLAN.md](docs/wortec/FINAL_PLAN.md) §4.6.
 
 ## Demo video
 
@@ -41,7 +54,7 @@ The Jamuna erodes homes, farmland and embankments every year, and much of the da
 
 1. **Detection** — after each Sentinel-1 pass, the bank line of both mainland banks at 10 m, through any cloud.
 2. **Risk ranking** — a calibrated probability, per 200 m segment, of losing ≥ 40 m of land within 28 days *that is still lost six months later* (the threshold is 2× the measured bank-position error).
-3. **Alerts** — a weekly PDF brief and dashboard for upazila/union committees, BWDB and NGOs. A Warning (prerecorded Bangla voice call + SMS) goes to residents **only after an official approves it**.
+3. **Alerts** — a weekly PDF brief and dashboard for upazila/union committees, BWDB and NGOs. A Warning (SMS, plus a printed Bangla community notice through the union parishad; no voice call, since the recorded Bangla clip is cut from scope and NadiNet never synthesises speech) goes to residents **only after an official approves it**.
 
 What it does **not** claim: a 24-hour collapse forecast, sub-metre maps, bed shear stress or pore pressure, zero-shot use on other rivers, or any number not in the ledger.
 
@@ -136,13 +149,16 @@ Python 3.13 · rasterio/GDAL (HTTP range reads of COGs) · NumPy/SciPy/scikit-im
 
 * **Upazila and union disaster management committees** (Kazipur, Sirajganj Sadar, Chauhali, Shahjadpur; Bhuapur, Tangail Sadar, Nagarpur) and **BWDB field offices** — weekly ranked list to target inspections and emergency works.
 * **NGOs in char and riverbank areas** — relocation support and anticipatory cash.
-* **Riverbank households** — reached only through those institutions, by an official-approved Bangla voice call and SMS.
+* **Riverbank households** — reached only through those institutions, by an official-approved SMS and printed Bangla notice.
 
 Partners, funding and the honest moat: [docs/PARTNERS.md](docs/PARTNERS.md).
 
 ## Limitations (short version)
 
-One track and one ~83 km reach; 12-day revisit with gaps (incl. June–August 2024). No gauge or forecast forcing (FFWC/GloFAS were unreachable from the build environment; stage is a radar proxy). Sentinel-2 validation covers the northern two-thirds of the reach in the dry season. Labels come from the same radar masks as the features. Very large "losses" are often side channels opening beside the mainland. Coherence and the neural-operator surrogate were not built. The Bangla voice clip is not recorded yet — it must be recorded by a native speaker from the reach. Full list: [docs/LIMITATIONS.md](docs/LIMITATIONS.md).
+**Not yet tested with real users.** No official, NGO worker or riverbank resident has used NadiNet. No usability session has been run as of 13 Dec 2026 ([docs/SESSION_STATUS.md](docs/SESSION_STATUS.md)). The Bangla wording and the village names are drafts waiting for a native speaker's check; until then, the paper outputs print "[union], km" instead of a village name. The tool is designed for upazila officers; a pilot with an upazila office comes before any real use.
+
+
+One track and one ~83 km reach; 12-day revisit with gaps (incl. June–August 2024). No gauge or forecast forcing (FFWC/GloFAS were unreachable from the build environment; stage is a radar proxy). Sentinel-2 validation covers the northern two-thirds of the reach in the dry season. Labels come from the same radar masks as the features. Very large "losses" are often side channels opening beside the mainland. Coherence and the neural-operator surrogate were not built. The Bangla voice clip is cut from scope, so Warnings go by SMS and a printed notice, with no voice call. Full list: [docs/LIMITATIONS.md](docs/LIMITATIONS.md).
 
 ## Data and licences
 

@@ -54,8 +54,8 @@ function Head({ b, age }: { b: Brief; age: string }) {
       {b.demo || b.strings_status !== "REVIEWED" || b.names_status !== "REVIEWED" ? (
         <p className="b-flag">{[b.demo ? t.demo : null, b.strings_status !== "REVIEWED" ? t.draft : null].filter(Boolean).join(" · ")}</p>
       ) : null}
-      <p className="b-flag" data-stale="" hidden={b.freshness !== "stale"}>{t.old.replace("{n}", age)}</p>
-      <p className="b-box" data-verystale="" hidden={b.freshness !== "verystale"}>{t.verystale.replace("{n}", age)}</p>
+      <p className="b-flag" data-stale="" suppressHydrationWarning hidden={b.freshness !== "stale"}>{t.old.replace("{n}", age)}</p>
+      <p className="b-box" data-verystale="" suppressHydrationWarning hidden={b.freshness !== "verystale"}>{t.verystale.replace("{n}", age)}</p>
       <hr className="b-rule" />
     </header>
   );
@@ -83,7 +83,7 @@ function Rows({ b, rows }: { b: Brief; rows: BriefPlace[] }) {
               <p className="b-why">
                 <b>{p.tier_bn}</b> · {p.reason_bn}
               </p>
-              <p className="b-id">{p.id}{p.verified ? "" : " · village not yet verified"}</p>
+              <p className="b-id">{p.id}</p>
             </td>
             <td className="b-res">
               {t.boxes.map((x: string) => (
@@ -113,7 +113,7 @@ export default function BriefPage({ params }: { params: { union: string } }) {
   const foot = (i: number) => (
     <footer className="b-foot">
       <span>
-        NadiNet · {b.union} · pass {b.pass_id} · printed <span data-printed="">{b.printed}</span> · rev {b.git_rev}
+        NadiNet · {b.union} · pass {b.pass_id} · printed <span data-printed="" suppressHydrationWarning>{b.printed}</span> · rev {b.git_rev}
       </span>
       <span>
         page {i}/{pages.length}
@@ -135,6 +135,7 @@ export default function BriefPage({ params }: { params: { union: string } }) {
               ) : null}
               {rows.length ? <Rows b={b} rows={rows} /> : <p className="b-instr">{t.empty}</p>}
             </div>
+            {rows.some((r) => !r.verified) && t.km_key ? <p className="b-key">{t.km_key}</p> : null}
             {i === 0 && pages.length > 1 ? <p className="b-flag">{t.more}</p> : null}
             {i === 0 ? (
               <div className="b-bottom">

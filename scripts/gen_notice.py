@@ -12,8 +12,9 @@ It refuses (exit 4) unless ALL of these hold:
   - for a live notice, the stretch's village name is VERIFIED (U1b). A notice that names the wrong village
     is worse than none. The demo uses the union name instead and says so.
 
-No percentages, no model talk, no stretch IDs on the sheet (DESIGN_SPEC 3.3). The listen QR needs
-NADINET_CLIP_URL (the recorded Bangla clip); phone numbers come from data/processed/contacts.json
+No percentages, no model talk, no stretch IDs on the sheet (DESIGN_SPEC 3.3). The QR opens /today for the
+union (the same short link the brief uses). There is no audio: the Bangla voice clip was cut from scope on
+13 Dec 2026, and families hear the notice through the union parishad phone. Phone numbers come from data/processed/contacts.json
 ({"<union>": "<UP office number>", "_hotline": "<number>"}). Missing ones print as "not added yet".
 """
 from __future__ import annotations
@@ -21,7 +22,6 @@ from __future__ import annotations
 import argparse
 import datetime as dt
 import json
-import os
 import sys
 import unicodedata
 from pathlib import Path
@@ -175,7 +175,8 @@ def main(argv=None) -> int:
 
     contacts = gb.load(gb.CONTACTS) if gb.CONTACTS.exists() else {}
     up_phone, hotline = contacts.get(union), contacts.get("_hotline")
-    clip = os.environ.get("NADINET_CLIP_URL") or None
+    base = gb.site_base_url()
+    code = next((u["code"] for u in gb.load(gb.UNIONS) if u["union"] == union), None) if gb.UNIONS.exists() else None
     role = rec["approval"]["role"]
     role_bn = bn.s.get(ROLE_BN.get(role.strip().lower(), ""), role)
     reach = gb.load(gb.APP_DATA / "reach.json")
@@ -196,7 +197,7 @@ def main(argv=None) -> int:
             "headline": bn.s["notice.h1"].format(place_of=genitive(place)),
             "actions": actions,
             "approval": bn.t("notice.approved", role=role_bn, upazila=admin["upazila"][upz], date=bn.date(approved)),
-            "listen": bn.s["notice.listen"],
+            "listen": bn.s["notice.scan"],
             "call": bn.t("notice.call", phone=bn.num(hotline) if hotline else missing),
             "report": bn.t("notice.report", phone=bn.num(up_phone) if up_phone else missing),
             "caution": bn.s["notice.caution"],
@@ -205,7 +206,7 @@ def main(argv=None) -> int:
         },
         "pictograms": pictograms(actions),
         "drawing": drawing(bn, reach, pos, a.segment, bn.s["notice.mark"], bn.s["notice.river"]),
-        "qr": gb.qr(clip),
+        "qr": gb.qr(f"{base}/t/{code}" if base and code else None),
         "phones_missing": [k for k, v in (("up_office", up_phone), ("hotline", hotline)) if not v],
         "generated_by": "scripts/gen_notice.py", "git_rev": gb.git_rev(),
     }
@@ -217,8 +218,8 @@ def main(argv=None) -> int:
     idx = [i for i in idx if i["warning_id"] != wid] + [{"union": union, "slug": slug, "warning_id": wid, "demo": doc["demo"]}]
     idx_path.write_text(json.dumps(sorted(idx, key=lambda i: i["warning_id"]), ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"notice {wid} for {union} ({'DEMO' if doc['demo'] else 'live'}): /print/notice/{slug}/{wid}")
-    if not clip:
-        print("NOTE: NADINET_CLIP_URL is not set, so the listen QR box says the link isn't set yet.")
+    if not base:
+        print("NOTE: no public address in config/site.json, so the QR box says the link isn't set yet.")
     return 0
 
 

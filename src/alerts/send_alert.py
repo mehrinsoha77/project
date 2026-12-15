@@ -7,8 +7,11 @@ NadiNet never sends a public warning on its own:
 * **Watch** – segment in the top 20 by calibrated risk → weekly brief to
   officials and NGO partners.
 * **Warning** – high calibrated risk *and* retreat on the latest pass, *and*
-  an official's approval → prerecorded Bangla voice call + SMS to registered
-  (opt-in) households and local volunteers.
+  an official's approval → SMS to registered (opt-in) households and local
+  volunteers, and the printed community notice through the union parishad.
+  The prerecorded Bangla voice call is sent only if a native speaker's clip
+  exists; that clip was cut from scope on 13 Dec 2026, and NadiNet never
+  synthesises speech, so by default no voice call is made.
 
 ``dispatch_warning`` refuses to run without an ``Approval``. The default
 gateway is ``console``: it writes to ``data/processed/alerts/outbox.jsonl``
@@ -182,6 +185,9 @@ def recipients() -> list[str]:
     return [test] if test else ["+880-TEST-PHONE"]
 
 
+CLIP = Path(__file__).resolve().parents[2] / "app" / "public" / "voices" / "warning_bangla.mp3"
+
+
 def dispatch_warning(alert: WarningAlert, approval: Approval | None, gateway=None,
                      audio_url: str | None = None) -> dict:
     """Send a Warning. Refuses without a valid human approval."""
@@ -189,13 +195,16 @@ def dispatch_warning(alert: WarningAlert, approval: Approval | None, gateway=Non
         raise PermissionError("Warnings are never sent without an official's approval.")
     approval.validate()
     gateway = gateway or get_gateway()
-    audio_url = audio_url or os.environ.get("NADINET_VOICE_CLIP_URL", "/voices/warning_bangla.mp3")
+    audio_url = audio_url or os.environ.get("NADINET_VOICE_CLIP_URL") or (
+        "/voices/warning_bangla.mp3" if CLIP.exists() else None)
     sent = []
     for to in recipients():
         sent.append(gateway.send_sms(to, alert.sms_text()))
-        sent.append(gateway.send_voice(to, audio_url, alert.voice_script()))
+        if audio_url:   # only a recorded human clip; never synthesised speech
+            sent.append(gateway.send_voice(to, audio_url, alert.voice_script()))
     rec = dict(alert=dataclasses.asdict(alert), approval=dataclasses.asdict(approval),
-               gateway=gateway.name, messages=sent, disclaimer=DISCLAIMER)
+               gateway=gateway.name, messages=sent, disclaimer=DISCLAIMER,
+               voice="sent" if audio_url else "skipped: no recorded Bangla clip (cut from scope)")
     _append(AUDIT, rec)
     return rec
 

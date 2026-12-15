@@ -38,7 +38,7 @@ def test_demo_brief_places_every_listed_stretch(tmp_path):
     assert g["text"]["title"] == "নদীনেট — গোহালিয়াবাড়ী ইউনিয়ন, কালিহাতী"
     assert [p["n"] for p in g["places"]] == list(range(1, len(g["places"]) + 1))
     assert sorted(n for pg in g["pages"] for n in pg) == [p["n"] for p in g["places"]]
-    assert all(p["place_bn"].startswith("গোহালিয়াবাড়ী, কিমি ") for p in g["places"])  # unverified: union + km
+    assert all(p["place_bn"].startswith("গোহালিয়াবাড়ী, ") and p["place_bn"].endswith(" কিমি") for p in g["places"])  # unverified: union, bank, km
     # no Latin digits leak into the Bangla text
     assert not any(c.isascii() and c.isdigit() for p in g["places"] for c in p["place_bn"] + p["reason_bn"])
     # paurashavas are never called a union
@@ -78,7 +78,7 @@ def test_bangla_digits_and_dates():
 
 def test_wrap_model_matches_measured_lines():
     # line counts Chromium produced in the 77 mm column at 14 pt (scripts/check_print.mjs calibration)
-    assert gb.text_lines("গোহালিয়াবাড়ী, কিমি ৬১.৩, পূর্ব তীর") == 1
+    assert gb.text_lines("গোহালিয়াবাড়ী, পূর্ব তীর, ৬১.৩ কিমি") == 1
     assert gb.text_lines("নজরে রাখুন · বর্ষাকাল") == 1
     assert gb.text_lines("নজরে রাখুন · গত ৪ সপ্তাহে তীর ৩৫ মিটার সরেছে; সর্বশেষ ছবিতে আরও ৫০ মিটার (এখনো নিশ্চিত নয়)") >= 3
 

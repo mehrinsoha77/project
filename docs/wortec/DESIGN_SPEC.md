@@ -185,11 +185,11 @@ Every component has the states default, focus-visible, active (pressed) and disa
 | **C7** | RankBadge and TierMarker | Badge 32 × 32 circle, digits `fs-small` 700. **Highest:** `risk-high` fill, `paper` digits. **Watch:** `paper` fill, 2 px `ink` outline, `ink` digits. Marker (next to the tier label) is 12 × 12 with the same filled or outlined rule. Filled vs outlined is the meaning; colour is the reinforcement. In print, black fill vs black outline (3.1). |
 | **C8** | Sheet | Below 1024 px a **bottom sheet**: top corners radius 12, max-height 90% of the viewport, content scrolls, `ink` backdrop at 40% alpha. At 1024 px and above a **right drawer**, 420 wide, full height, over the map, no backdrop. Header 56: title `fs-h2` 700 at x 16; Close button 48 × 48 at the right (x icon 24, label "বন্ধ করুন"). Opens with `translateY(100%) → 0` (drawer: `translateX`), **200 ms**, `cubic-bezier(0.2, 0, 0, 1)`; closes in 160 ms. Focus moves to the title on open and returns to the row on close. `role="dialog"`, `aria-modal="true"` on phone. |
 | **C9** | Sparkline | 328 × 120 phone and 388 × 120 drawer. The bank position over the last 12 months relative to 12 months ago; positive is toward the river. Line 2 px `river-deep`; a zero line 1 px `slate` dashed 4 4; the last point is a 6 px dot. Two axis labels only, `fs-small` `slate`: start month and end month (e.g. "জুলাই ২০২২" / "জুলাই ২০২৩"). The text summary under it carries the meaning (`fs-small` `ink`): "১২ মাসে তীর {n} মিটার সরেছে". The SVG is `aria-hidden`. |
-| **C10** | Button | **Primary:** `river-deep` fill, `paper` text, `fs-body` 700, height 48, padding 0 16, radius 4, optional icon 24 + gap 8. **Secondary:** `paper` fill, 2 px `river-deep` border, `river-deep` text. **Text link:** `river-deep`, `fs-body`, 1 px underline at offset 4, padded to 48 tall. Phone buttons are **full width (328) and stacked** with gap 12, never side by side: "মাঠের খবর দিন" with its icon is 194 px and doesn't fit half of 328. **No disabled buttons:** a button that can't act yet stays enabled and shows an inline message explaining why. |
+| **C10** | Button | **Primary:** `river-deep` fill, `paper` text, `fs-body` 700, height 48, padding 0 16, radius 4, optional icon 24 + gap 8. **Secondary:** `paper` fill, 2 px `river-deep` border, `river-deep` text. **Text link:** `river-deep`, `fs-body`, 1 px underline at offset 4, padded to 48 tall. Phone buttons are **full width (328) and stacked** with gap 12, never side by side: "পরিদর্শনের ফল জানান" with its icon is 194 px and doesn't fit half of 328. **No disabled buttons:** a button that can't act yet stays enabled and shows an inline message explaining why. |
 | **C11** | StatusStepper | Vertical, 4 steps, each 40 tall, a 2 px `slate` connector line. Done: a 16 px `river-deep` filled circle with a check, text `fs-small` `ink`. Current: a 16 px circle with a 2 px `river-deep` outline, text `fs-small` 700. To do: a 16 px circle with a 1 px `slate` outline, text `fs-small` `slate`. `aria-current="step"` on the current step. |
 | **C12** | TextArea | Width 328, min-height 176 (5 lines of 30 + padding 12 / 12 + borders), `fs-body` Bangla, 1 px `slate` border, radius 4; focus is a 2 px `river-deep` border plus the ring. The label sits above (`fs-small` 700). **No placeholder text.** A counter underneath is `fs-small` `slate`, `aria-live="polite"`. |
 | **C13** | OptionGroup (field check) | 3 options stacked, each 328 × 56, gap 12, 1 px `slate` border, radius 4, icon 24 + gap 12 + label `fs-h2` 700. Selected: `river-shallow` fill, 2 px `river-deep` border, and a check icon 24 at the right. `role="radiogroup"`; each option is `role="radio"` with `aria-checked`. Arrow keys move between options. |
-| **C14** | Footer | Padding top 24, bottom 32. Line 1 "তালিকায় না থাকার মানে নিরাপদ নয়।" (`fs-small` 700 `ink`). Line 2, the skill line (`fs-small` `slate`). Line 3 the text link "প্রমাণ দেখুন →" to `/evidence`. |
+| **C14** | Footer | Padding top 24, bottom 32. Line 1 "তালিকায় না থাকার মানে এই নয় যে জায়গাটি নিরাপদ।" (`fs-small` 700 `ink`). Line 2, the skill line (`fs-small` `slate`). Line 3 the text link "প্রমাণ দেখুন →" to `/evidence`. |
 | **C15** | InlineStatus | Replaces toasts, which vanish and are missed by screen readers. A line of `fs-small` text under the control that caused it, with an icon 20: success in `river-deep` with a check; error in `ink` with an alert icon and the 4 px `risk-high` rule. `role="status"`. It stays until the next action. |
 | **C16** | Skeleton | Grey blocks in `river-shallow`, **no shimmer animation**. Row skeleton: badge circle 32, text bars 200 × 16 and 140 × 16. Shown while loading, with the text "তালিকা আনা হচ্ছে…" (`role="status"`). |
 
@@ -331,11 +331,11 @@ x: 0   16                                                        344 360
 y=0   ┌──────────────────────────────────────────────────────────────┐
       │ নদীনেট                                    [বাংলা][ EN ]  │  C1 56 high; toggle x=232–344
 y=56  ├──────────────────────────────────────────────────────────────┤  (banner slot: 0 px when fresh)
-y=72  │ এই পক্ষে আগে কোথায় যাবেন                                  │  fs-h1 700, 36 (72 if it wraps)
+y=72  │ এই দুই সপ্তাহে আগে কোথায় যাবেন                                  │  fs-h1 700, 36 (72 if it wraps)
 y=116 │ ┌──────────────────────────────────────────────────────────┐ │
       │ │ কাজিপুর ইউনিয়ন, কাজিপুর                              ▾ │ │  C4 328×48
 y=164 │ └──────────────────────────────────────────────────────────┘ │
-y=172 │ স্যাটেলাইট পাস: ১২ জুলাই ২০২৩                              │  fs-small slate, 2×26
+y=172 │ স্যাটেলাইট ছবি: ১২ জুলাই ২০২৩                              │  fs-small slate, 2×26
       │ পরের আপডেট: আনুমানিক ২৪ জুলাই ২০২৩                          │
 y=248 │ আগে যাবেন এই ৭টি জায়গায়                                     │  fs-body 700, 30
 y=290 │ (১)  চর গিরিশ, পশ্চিম তীর                                 › │  C6 row 1, 108 high
@@ -352,8 +352,8 @@ y=1114│ ┌──────────────────────�
 y=1354│ └──────────────────────────────────────────────────────────┘ │
 y=1362│ আনুমানিক অবস্থান। নম্বর তালিকার সাথে মিলবে।                   │  fs-small slate
 y=1412│ [   তালিকা পাঠান / প্রিন্ট করুন   ]                         │  C10 primary 328×48
-y=1472│ [   মাঠের খবর দিন                  ]                         │  C10 secondary 328×48
-y=1544│ তালিকায় না থাকার মানে নিরাপদ নয়।                              │  C14
+y=1472│ [   পরিদর্শনের ফল জানান                  ]                         │  C10 secondary 328×48
+y=1544│ তালিকায় না থাকার মানে এই নয় যে জায়গাটি নিরাপদ।                              │  C14
       │ পরীক্ষায় (২০২৩–২৫) তালিকার প্রতি ২০টির মধ্যে গড়ে প্রায় ৮টিতে …   │
       │ প্রমাণ দেখুন →                                               │
 y≈1676└──────────────────────────────────────────────────────────────┘  bottom padding 32
@@ -400,7 +400,7 @@ Drawer (C8): 420 wide, x=860–1280, full height, over the map.
 | 2 | Tier line | C7 marker + label, `fs-small` |
 | 3 | "কেন তালিকায়" | `fs-body` 700, 24 above |
 | 4 | The reasons, all of them (up to 3) | `<ul>`; `fs-body` (30 lh); a 6 px `ink` dot at x 16, text at x 32; gap 8 |
-| 5 | Actions (24 above) | Highest: primary "সতর্কবার্তার খসড়া" → `/who/{id}`; then (12 gap) secondary "মাঠের খবর দিন" → `/field-check/{union}?p={rank}`. **Watch:** no draft button; instead `fs-small` `slate`: "সতর্কবার্তা শুধু 'সবচেয়ে বেশি ঝুঁকি' জায়গার জন্য।" |
+| 5 | Actions (24 above) | Highest: primary "সতর্কবার্তার খসড়া" → `/who/{id}`; then (12 gap) secondary "পরিদর্শনের ফল জানান" → `/field-check/{union}?p={rank}`. **Watch:** no draft button; instead `fs-small` `slate`: "সতর্কবার্তা শুধু 'সবচেয়ে বেশি ঝুঁকি' জায়গার জন্য।" |
 | 6 | "গত ১২ মাসে তীর" + C9 sparkline + text summary | 24 above |
 | 7 | IDs line | `fs-micro` `slate` `lang="en"`: `W-12300 · 24.4412 N, 89.6721 E · pass 20230712_S1A` |
 
@@ -419,7 +419,7 @@ A small C8 sheet, title "তালিকা পাঠান বা প্রি�
 | **Offline, cached** | Offline banner: "ইন্টারনেট নেই। {তারিখ}-এর জমা রাখা তালিকা দেখানো হচ্ছে।" Everything works except "লিংক পাঠান" (C15: "লিংক পাঠাতে ইন্টারনেট লাগবে") |
 | **Offline, never opened** | The SW can't help on a first visit. The browser shows its own offline page; we can't draw anything. The **paper brief and the QR code** are the fallback, and the brief says so: "ইন্টারনেট না থাকলে এই কাগজই তালিকা" |
 | **Stale / very stale / expired** | Banners per 1.8. When expired, rows are `slate`, the tier label is "মেয়াদ শেষ", and the sheet has no draft button |
-| **Empty** (no places in this union this pass) | Instead of the list: "এই পক্ষে {ইউনিয়ন} ইউনিয়নের কোনো জায়গা তালিকায় নেই।" (`fs-body` 700), then "তালিকায় না থাকার মানে নিরাপদ নয়। তীরে ভাঙন দেখলে মাঠের খবর দিন।" and a text link "পাশের ইউনিয়নের তালিকা →". The map still shows the union's banks, with no pins |
+| **Empty** (no places in this union this pass) | Instead of the list: "এবারের তালিকায় {ইউনিয়ন}-এর কোনো জায়গা নেই।" (`fs-body` 700), then "তালিকায় না থাকার মানে এই নয় যে জায়গাটি নিরাপদ। তীরে ভাঙন দেখলে পরিদর্শনের ফল জানান।" and a text link "পাশের ইউনিয়নের তালিকা →". The map still shows the union's banks, with no pins |
 | **Error** (the union's data is missing or corrupt) | Error banner "তালিকা খোলা যায়নি।" plus "আবার চেষ্টা করুন" and "সমস্যা থাকলে ফোন করুন: {টিমের নম্বর}" |
 | **Success** | C15 after copying a link; nothing else on this screen changes data |
 
@@ -445,7 +445,7 @@ A small C8 sheet, title "তালিকা পাঠান বা প্রি�
   3. Union select
   4. Row 1 … row n
   5. "তালিকা পাঠান / প্রিন্ট করুন"
-  6. "মাঠের খবর দিন"
+  6. "পরিদর্শনের ফল জানান"
   7. "প্রমাণ দেখুন"
 - **The map** is `role="img"` with the label from 7.5 and comes after the rows in reading order. It isn't focusable.
 - **Tap targets:** all ≥ 48×48 (C2 segments 56×48, rows ≥ 108 tall).
@@ -510,7 +510,7 @@ y≈1128 [   অনুমোদনের জন্য পাঠান   ]       
 |---|---|
 | Typing in the textarea | Autosaves to `localStorage.draft.{id}` every 1,000 ms |
 | Back, Android or browser | Leaves without a dialog. Coming back restores the draft, with C15 "আগের খসড়া ফিরিয়ে আনা হয়েছে" |
-| Tap "কণ্ঠবার্তা শুনুন" | Plays `/voices/warning_bangla.mp3`. The label changes to "■ থামান"; tapping again stops it. One audio at a time |
+| Tap "কণ্ঠবার্তা শুনুন" | **Cut from scope 13 Dec 2026** (no clip; the button isn't shown). Was: plays `/voices/warning_bangla.mp3`. The label changes to "■ থামান"; tapping again stops it. One audio at a time |
 | Tap "পদবী বদলান" | Opens the role sheet |
 | Keyboard | Tab through: back → language → textarea → voice → change role → send. Ctrl+Enter in the textarea does **not** send: sending is always an explicit button |
 | Screen reader | The counter is `aria-live="polite"` (announced after 1,000 ms of no typing); the stepper uses `aria-current="step"`; success and error are announced through C15 |
@@ -555,7 +555,7 @@ header: place name + Close
 ```
 - **Saved record:** `{id: uuid, stretch_id, union, pass_date, answer: eroding|stable|not_reached, note, saved_at (ISO, Asia/Dhaka), device: random id, role}`.
 - **Not collected in v1:** **no name, no GPS, no photo.** Privacy, and no consent flow for them yet.
-- **Laptop:** a table (#, জায়গা, উত্তর, মন্তব্য, সময়) and the button "CSV নামান". The CSV is UTF-8 with a BOM, so Excel shows the Bangla.
+- **Laptop:** a table (#, জায়গা, উত্তর, মন্তব্য, সময়) and the button "CSV ডাউনলোড করুন". The CSV is UTF-8 with a BOM, so Excel shows the Bangla.
 
 #### 2.3.2 States
 | State | What the user sees |
@@ -567,7 +567,7 @@ header: place name + Close
 | **Synced** | The row status becomes "{উত্তর} · পাঠানো হয়েছে ✓"; the sync banner disappears when the unsent count is 0 |
 | **Offline** | Saving works; "এখন পাঠান" shows C15 "ইন্টারনেট নেই — পরে পাঠানো হবে।" Sync runs on page open, on the `online` event, and on the button |
 | **Stale / very stale / expired** | Banner per 1.8. **Reports are still allowed in every state:** ground truth is useful at any age |
-| **Empty** | "এই পক্ষে কোনো জায়গা তালিকায় নেই। তবু ভাঙন দেখলে ইউনিয়ন পরিষদকে জানান।" |
+| **Empty** | "এবারের তালিকায় কোনো জায়গা নেই। তবু ভাঙন দেখলে ইউনিয়ন পরিষদকে জানান।" |
 | **Error** | Storage blocked or full: C15 error "ফোনে জমা করা যায়নি — ফোনে জায়গা খালি করুন বা পরে চেষ্টা করুন।" Nothing is lost silently. **No answer picked:** C15 error "একটি উত্তর বেছে নিন" and focus goes to the group |
 | **Success** | Saved or synced, as above |
 
@@ -687,17 +687,17 @@ Coordinates are in mm from the top-left corner of the sheet. The content box is 
 | Element | x | y | w × h | Type | Content |
 |---|---|---|---|---|---|
 | Title | 15 | 15 | 180 × 11 | 22 pt 700 | "নদীনেট — {ইউনিয়ন} ইউনিয়ন, {উপজেলা}" |
-| Pass line | 15 | 27 | 180 × 7 | 14 pt | "স্যাটেলাইট পাস: {তারিখ} · পরের আপডেট: আনুমানিক {তারিখ}" |
+| Pass line | 15 | 27 | 180 × 7 | 14 pt | "স্যাটেলাইট ছবি: {তারিখ} · পরের আপডেট: আনুমানিক {তারিখ}" |
 | Stale line (only when stale or very stale) | 15 | 34 | 180 × 7 | 14 pt 700, in a 1 pt box when very stale | "এই তালিকা {n} দিন পুরনো" |
 | Rule | 15 | 42 | 180 × 1 pt | — | — |
-| Instruction | 15 | 46 | 180 × 10 | 18 pt 700 | "এই পক্ষে আগে এই জায়গাগুলো পরিদর্শন করুন" |
+| Instruction | 15 | 46 | 180 × 10 | 18 pt 700 | "এই দুই সপ্তাহে আগে এই জায়গাগুলো পরিদর্শন করুন" |
 | Map | 15 | 60 | 56 × 140 | bank lines 2 pt; discs 7 mm; labels 13 pt; 1 km scale bar 2 pt; north arrow "উ" | The union's banks, discs 1…n (1.9 print rules) |
 | Table header | 77 | 60 | 118 × 8 | 13 pt 700; 1 pt rule under it | "#" (x 77–85) · "জায়গা ও কারণ" (x 87–163) · "পরিদর্শনের ফল" (x 165–195) |
 | Table rows | 77 | 68 + 22·(i−1) | 118 × 22 each, **max 6 rows**; 1 pt rule between rows | — | **#:** disc 7 mm at x 77. **Place:** 14 pt 700, "{গ্রাম}, পশ্চিম তীর" (or union + km). **Line 2:** 13 pt, tier word + top reason (wraps to 2 lines max). **Line 3:** 9 pt Latin, stretch ID. **Result:** three 5 × 5 mm boxes stacked 7 mm apart at x 165, labels 13 pt: "ভাঙছে", "স্থির", "যেতে পারিনি" |
 | Report text | 15 | 206 | 114 × 26 | 14 pt 700 + 14 pt | "পরিদর্শনের ফল {তারিখ}-এর মধ্যে জানান" / "QR স্ক্যান করুন, বা ফোন করুন: {নম্বর}" (the date = pass date + 12 days) |
 | QR 1 → `/field-check/{union}` | 136 | 206 | 25 × 25 | caption 13 pt at y 233 | "মাঠের খবর" |
 | QR 2 → `/today/{union}` | 170 | 206 | 25 × 25 | caption 13 pt at y 233 | "অনলাইন তালিকা" |
-| Notes | 15 | 244 | 180 × 28 | 13 pt; first line 700 | "তালিকায় না থাকার মানে নিরাপদ নয়।" / "জনসাধারণের কাছে সতর্কবার্তা যায় শুধু অনুমোদিত কর্মকর্তার মাধ্যমে।" / the skill line (7.6 `footer.skill`) / "ইন্টারনেট না থাকলে এই কাগজই তালিকা।" |
+| Notes | 15 | 244 | 180 × 28 | 13 pt; first line 700 | "তালিকায় না থাকার মানে এই নয় যে জায়গাটি নিরাপদ।" / "জনসাধারণের কাছে সতর্কবার্তা যায় শুধু অনুমোদিত কর্মকর্তার মাধ্যমে।" / the skill line (7.6 `footer.skill`) / "ইন্টারনেট না থাকলে এই কাগজই তালিকা।" |
 | Footer | 15 | 276 | 180 × 6 | 9 pt Latin | `NadiNet · pass {pass_id} · printed {YYYY-MM-DD} · page {i}/{n} · {repo URL}` |
 
 - **More than 6 places:** they continue on page 2. Page 2 repeats the title, pass line and table header, with no map, and rows start at y 60.
@@ -713,14 +713,14 @@ It's generated **only from an approved warning** (2.2.2, approver view). Coordin
 | Drawing | 15 | 58 | 180 × 76 | line art 2.5 pt; labels 18 pt | The river, the bank, houses, and the warned stretch marked with a 4 pt bracket labelled "এই অংশ". Drawn per village from the map geometry, simplified: **no satellite image** (it would be grey dots on paper) |
 | Actions 1–3 | 15 | 140, 164, 188 | 180 × 22 each | pictogram 20 × 20 mm at x 15 (2.5 pt lines); text at x 41–195, 24 pt 700 | 1: "মালামাল ও গবাদিপশু সরানোর প্রস্তুতি নিন" · 2: "তীরের কিনারা থেকে দূরে থাকুন" · 3: "ইউনিয়ন পরিষদের নির্দেশনা মেনে চলুন" |
 | Approval | 15 | 214 | 180 × 9 | 18 pt | "অনুমোদন: {পদবী}, {উপজেলা} · {তারিখ}" |
-| Listen QR → the recorded clip | 15 | 228 | 30 × 30 | caption 14 pt at y 260 | "শুনতে স্ক্যান করুন" |
-| Phone lines | 55 | 228 | 140 × 28 | 18 pt 700, two lines | "অথবা ফোন করুন: {নম্বর}" / "ভাঙন দেখলে জানান: {ইউপি অফিসের নম্বর}" |
+| QR → `/today` for the union (`/t/NN`; the voice clip is cut from scope, 13 Dec 2026) | 15 | 228 | 30 × 30 | caption 14 pt at y 260 | "স্ক্যান করে দেখুন" |
+| Phone lines | 55 | 228 | 140 × 28 | 18 pt 700, two lines | "ফোন করুন: {নম্বর}" / "ভাঙন দেখলে জানান: {ইউপি অফিসের নম্বর}" |
 | Caution line | 15 | 266 | 180 × 9 | 18 pt 700 | "অন্য জায়গাও ভাঙতে পারে — তীরের কাছে সাবধান থাকুন।" |
 | Footer | 15 | 276 | 180 × 6 | 14 pt | Demo: "উদাহরণ — পুরনো তথ্য ({তারিখ}), আসল সতর্কবার্তা নয়"; live: "নদীনেট · {তারিখ}" |
 
 - **No percentages, no model talk, no stretch IDs** (FINAL_PLAN 5.5).
 - **Phone numbers use Bengali digits.**
-- **The caution line replaces "তালিকায় না থাকার মানে নিরাপদ নয়":** the community never sees a list, so a sentence about "the list" means nothing to them (Part 8).
+- **The caution line replaces "তালিকায় না থাকার মানে এই নয় যে জায়গাটি নিরাপদ":** the community never sees a list, so a sentence about "the list" means nothing to them (Part 8).
 - **The pictograms are drawn for this project,** not taken from stock. Each is tested in Part 6 and round 0. If fewer than 2 of 3 people name one correctly, it's redrawn.
 
 ### 3.4 Print test (a gate before round 0 on 27 Dec, and again before printing on 17 Jan)
@@ -1036,7 +1036,7 @@ It's generated **only from an approved warning** (2.2.2, approver view). Coordin
 | `nav.skip` | মূল অংশে যান | Skip to main content |
 | `sheet.close` | বন্ধ করুন | Close |
 | `demo.banner` | ডেমো — পুরনো তথ্য ({date})। কিছুই কাউকে পাঠানো হবে না। | Demo: past data ({date}). Nothing will be sent to anyone. |
-| `fresh.pass` | স্যাটেলাইট পাস: {date} | Satellite pass: {date} |
+| `fresh.pass` | স্যাটেলাইট ছবি: {date} | Satellite pass: {date} |
 | `fresh.next` | পরের আপডেট: আনুমানিক {date} | Next update: about {date} |
 | `stale.banner` | এই তালিকা {n} দিন পুরনো। নতুন স্যাটেলাইট ছবি এখনো আসেনি; পরের ছবি আনুমানিক {date}। | This list is {n} days old. No new satellite image yet; the next is expected about {date}. |
 | `verystale.banner` | সতর্কতা: এই তালিকা {n} দিন পুরনো। নদী এর মধ্যে বদলে থাকতে পারে — শুধু এর ওপর ভরসা করবেন না। | Caution: this list is {n} days old. The river may have changed; don't rely on it alone. |
@@ -1052,7 +1052,7 @@ It's generated **only from an approved warning** (2.2.2, approver view). Coordin
 **`/today` and the sheet**
 | Key | বাংলা | English |
 |---|---|---|
-| `today.h1` | এই পক্ষে আগে কোথায় যাবেন | Where to inspect first this fortnight |
+| `today.h1` | এই দুই সপ্তাহে আগে কোথায় যাবেন | Where to inspect first this fortnight |
 | `today.union.label` | ইউনিয়ন বেছে নিন | Choose a union |
 | `today.union.option` | {union} ইউনিয়ন, {upazila} | {union} Union, {upazila} |
 | `today.list.h2` | আগে যাবেন এই {n}টি জায়গায় | Go to these {n} places first |
@@ -1067,11 +1067,11 @@ It's generated **only from an approved warning** (2.2.2, approver view). Coordin
 | `today.share.link` | লিংক পাঠান | Send the link |
 | `today.share.copied` | লিংক কপি হয়েছে | Link copied |
 | `today.share.offline` | লিংক পাঠাতে ইন্টারনেট লাগবে | Sending a link needs internet |
-| `today.field` | মাঠের খবর দিন | Report from the field |
-| `today.empty.h` | এই পক্ষে {union} ইউনিয়নের কোনো জায়গা তালিকায় নেই। | No place in {union} Union is on this fortnight's list. |
-| `today.empty.body` | তালিকায় না থাকার মানে নিরাপদ নয়। তীরে ভাঙন দেখলে মাঠের খবর দিন। | Not being on the list doesn't mean safe. If you see erosion, report it. |
+| `today.field` | পরিদর্শনের ফল জানান | Report from the field |
+| `today.empty.h` | এবারের তালিকায় {union}-এর কোনো জায়গা নেই। | No place in {union} Union is on this fortnight's list. |
+| `today.empty.body` | তালিকায় না থাকার মানে এই নয় যে জায়গাটি নিরাপদ। তীরে ভাঙন দেখলে পরিদর্শনের ফল জানান। | Not being on the list doesn't mean safe. If you see erosion, report it. |
 | `today.empty.link` | পাশের ইউনিয়নের তালিকা → | Neighbouring unions → |
-| `footer.notsafe` | তালিকায় না থাকার মানে নিরাপদ নয়। | Not being on the list doesn't mean safe. |
+| `footer.notsafe` | তালিকায় না থাকার মানে এই নয় যে জায়গাটি নিরাপদ। | Not being on the list doesn't mean safe. |
 | `footer.skill` | পরীক্ষায় (২০২৩–২৫) তালিকার প্রতি ২০টির মধ্যে গড়ে প্রায় ৮টিতে সত্যিই ভাঙন হয়েছে। | In tests on 2023–25, about 8 of every 20 listed places really lost land. |
 | `footer.evidence` | প্রমাণ দেখুন → | See the evidence → |
 | `sheet.why` | কেন তালিকায় | Why it's on the list |
@@ -1134,14 +1134,14 @@ It's generated **only from an approved warning** (2.2.2, approver view). Coordin
 | `field.pick` | একটি উত্তর বেছে নিন | Pick one answer |
 | `field.storage` | ফোনে জমা করা যায়নি — ফোনে জায়গা খালি করুন বা পরে চেষ্টা করুন। | Couldn't save on this phone. Free up space or try later. |
 | `field.offline` | ইন্টারনেট নেই — পরে পাঠানো হবে। | No internet. It will be sent later. |
-| `field.empty` | এই পক্ষে কোনো জায়গা তালিকায় নেই। তবু ভাঙন দেখলে ইউনিয়ন পরিষদকে জানান। | No places are listed this fortnight. If you still see erosion, tell the union parishad. |
-| `field.csv` | CSV নামান | Download CSV |
+| `field.empty` | এবারের তালিকায় কোনো জায়গা নেই। তবু ভাঙন দেখলে ইউনিয়ন পরিষদকে জানান। | No places are listed this fortnight. If you still see erosion, tell the union parishad. |
+| `field.csv` | CSV ডাউনলোড করুন | Download CSV |
 
 **Paper**
 | Key | বাংলা |
 |---|---|
 | `brief.title` | নদীনেট — {union} ইউনিয়ন, {upazila} |
-| `brief.instruction` | এই পক্ষে আগে এই জায়গাগুলো পরিদর্শন করুন |
+| `brief.instruction` | এই দুই সপ্তাহে আগে এই জায়গাগুলো পরিদর্শন করুন |
 | `brief.col` | # · জায়গা ও কারণ · পরিদর্শনের ফল |
 | `brief.report` | পরিদর্শনের ফল {date}-এর মধ্যে জানান |
 | `brief.report2` | QR স্ক্যান করুন, বা ফোন করুন: {phone} |

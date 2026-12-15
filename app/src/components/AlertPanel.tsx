@@ -207,7 +207,8 @@ export function AlertPanel({ date, preds, onFocus, jumpDate, onJump, initial }: 
               <audio className="mt-1 h-8 w-full" controls src="/voices/warning_bangla.mp3" />
             ) : (
               <p className="mt-1 text-[11px] text-muted-foreground">
-                Clip not recorded yet. It must be recorded by a native speaker from the target reach; NadiNet does not synthesise speech.
+                No voice call: the Bangla clip is cut from scope, and NadiNet never synthesises speech. The warning goes by SMS
+                and on the printed community notice through the union parishad.
               </p>
             )}
           </div>

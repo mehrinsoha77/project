@@ -40,11 +40,11 @@ python scripts/gen_notice.py --date 2023-07-24 --segment E-61100 --demo     # �
 - A live notice is **refused until the village name is VERIFIED** (U1b). The demo names the union instead.
 - The last line is always "অন্য জায়গাও ভাঙতে পারে — তীরের কাছে সাবধান থাকুন".
 - There are no percentages, stretch IDs or model talk on the sheet, and every digit is Bengali.
-- Without `NADINET_CLIP_URL` the listen QR box says the link isn't set. Without `contacts.json` both phone lines say the number hasn't been added.
+- The notice's QR opens `/today` for the union (`/t/NN`); the voice clip and its listen QR were cut from scope on 13 Dec 2026. Without `contacts.json` both phone lines say the number hasn't been added.
 
 | Human gate (not done) | Pass rule |
 |---|---|
 | Native speaker, 30 s, notice pinned at 1.5 m | Names the village and at least one action |
 | 2 printers, 90 gsm | Nothing cut off; pictograms and bank sketch visible on a photocopy |
-| Listen QR | Scans on a cheap Android phone and plays the Bangla clip (needs the clip and its URL: Module 12) |
+| QR | Scans on a cheap Android phone and opens `/today` for the union |
 | Pictograms (drawn for this project, DRAFT) | 2 of 3 people name each one correctly (DESIGN_SPEC 3.3); redraw if not |

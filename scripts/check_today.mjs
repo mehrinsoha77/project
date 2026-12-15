@@ -93,7 +93,7 @@ for (const [asof, cls, name] of [["2023-07-30", "st", "4_stale"], ["2023-08-07",
 }
 // empty union
 await p.goto(`${base}/today/aona/${D}`, { waitUntil: "load" });
-ok((await p.locator("main").innerText()).includes("তালিকায় না থাকার মানে নিরাপদ নয়"), "empty state: missing the not-safe line");
+ok((await p.locator("main").innerText()).includes("তালিকায় না থাকার মানে এই নয় যে জায়গাটি নিরাপদ"), "empty state: missing the not-safe line");
 await shot(p, "7_empty");
 // offline: one online visit (service worker installs and caches), then reload with no network
 await p.goto(`${base}/today/${U}/${D}`, { waitUntil: "load" });

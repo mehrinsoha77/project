@@ -283,3 +283,76 @@ flooding + noise share **for the same forecast dates (June–November 2023)**. T
 **Feasibility:** it needs the S1 GRD scenes from the Requester Pays bucket (the team's AWS credentials) and the pipeline run
 on the new reach. At about 112 s per pass for about 35 passes, that's roughly 1–2 hours of processing plus downloads.
 Not started on 12 Dec 2026.
+
+### F4: is "it eroded recently" better than a random pick? (pre-registered 13 Dec 2026; run once, right after this commit)
+
+**Question.** On the 65 held-out forecast dates (2023–2025), are persistence and the model better than 20 stretches picked at random?
+
+**Inputs (nothing is re-scored):**
+- **Model and persistence:** their per-date precision@20, read from `data/processed/metrics/test_results.json`
+  (`temporal.M1_minus_B0.per_date`, written by the one scoring run on 6 Oct 2026). They're read, not recomputed.
+- **Random:** the test labels `data/labels/test_2023_2025.parquet`. It holds 46,129 rows on 65 dates with a positive rate of 5.459%.
+  That's the same row count, date count and positive rate as `test_results.json`, so the eligible stretches per date are the same.
+
+**Method** (`scripts/f4_random_baseline.py`):
+- Per date, draw **4,000** random sets of 20 eligible stretches. Each draw gives every row a uniform random score and
+  calls the **same `precision_at_k` function** the ledger uses (`src/models/metrics.py`), so the denominators match.
+  The random precision for the date is the mean over the 4,000 draws. Seed 20261213.
+- Per-date differences: persistence − random, and model − random.
+- **CIs:** `moving_block_bootstrap` from `src/models/metrics.py` (blocks of 3 dates, 4,000 replicates, the ledger's seed). That's the same
+  procedure as the headline +38.2 pts.
+
+**Decision, fixed now:**
+- **Persistence:**
+  - If the 95% CI of persistence − random **includes 0**, the claim "persistence is no better than chance" is earned.
+  - If it's **entirely above 0**, persistence is above chance and the "≈ chance" claim is dropped.
+  - If it's **entirely below 0**, the claim is "persistence did worse than a random pick".
+- **Model:** "better than a random pick" is earned only if the CI of model − random is entirely above 0.
+
+**Disclosure.** The overall test positive rate (5.5%) and persistence's mean precision@20 (4.1%) were already in the ledger.
+So the sign of the mean difference could be guessed before the run; the CI couldn't.
+
+**Date.** The plan (FINAL_PLAN §4.3) set 18 Dec. It's run right after this commit instead, because every input is already stored
+and no new data is involved. The commit order is the proof that the protocol came first.
+
+**Output:** `data/processed/f4_random_baseline.json`, logged in `data/processed/metrics/f4_runs.log`. A second run needs
+`--rerun-reason`.
+
+### F3: 2026 prospective test with the frozen model (pre-registered 13 Dec 2026; run once on 15 Jan 2027)
+
+**Question.** Does the frozen model still beat persistence on 2026, a year that didn't exist when it was trained and tested?
+
+**Frozen model:** rev `df83b06` (6 Oct 2026), files unchanged, checked by SHA-256 before the run:
+
+| File | SHA-256 |
+|---|---|
+| `data/processed/models/m1_lgbm.txt` | `13cb78b1fbce9438a89496733b2d57749efe1357199ced9cacf251f6960dc09a` |
+| `data/processed/models/calibrators.pkl` | `a27730d88a0e3c6114247f8ac6c3df84daf61f8fdc61bcf09bcb0d27f849678d` |
+| `data/processed/models/m1_params.json` | `425326aa9c54c77c6afbfdc65e4583edf6d063f9aa63654661fdef4125cbe651` |
+
+**Data:**
+- **Passes:** the Sentinel-1 track-150 passes over the reach from 1 Jan 2025 to the run date (2025 for the 365-day feature history).
+  They're processed with the same pipeline, geolocation correction and mask settings as v3.0.
+- **Satellite:** Sentinel-1A only. Sentinel-1C passes are added only if a consistency check passes first. On every date where
+  S1A and S1C imaged the reach within 6 days of each other, the median absolute difference in bank position over all
+  transects must be ≤ 20 m (the bank-line error). The check and its result are logged before any label is opened.
+
+**Forecast dates:** every 2026 pass date t whose label is complete on 15 Jan 2027. That means it has a target pass and at least 4 passes in the
+180-day permanence window, as in §Label. That's expected to be about Jan to mid-Jun 2026. The list is fixed by that rule, not chosen.
+
+**Labels, features, baselines:** the same code and thresholds (40 m), unchanged. Persistence is B0 (`ret_84_m`), as in the test.
+
+**Report:**
+- per-date precision@20 for the model and for persistence;
+- their means and the number of dates;
+- the 2026 came-back share (events with R ≥ 40 m and P < 40 m ÷ events with R ≥ 40 m).
+
+**Decision:**
+- The model **passes** if its mean precision@20 is greater than persistence's mean on these dates.
+- With so few dates, **no significance is claimed** and no CI is used in the decision. The moving-block CI is reported for
+  information only.
+
+**If it can't run on 15 Jan** (no data access, pipeline failure), that's recorded in the ledger as "not run" with the reason, never
+as a result.
+
+**Output:** `data/processed/f3_prospective_2026.json`, logged in `data/processed/metrics/f3_runs.log`. Runs once.

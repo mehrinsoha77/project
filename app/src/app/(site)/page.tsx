@@ -12,7 +12,15 @@ export default function Home() {
   const mv = m.mask_validation;
   const t = m.test_results?.temporal;
   const cov = m.test_results?.detection_coverage;
+  const fn = serverData.finding();
   const stats = [
+    {
+      label: "Apparent bank loss that comes back",
+      value: fn ? `${fn.all.pct}%` : "pending",
+      sub: fn
+        ? `${fn.all.back.toLocaleString("en-US")} of ${fn.all.n.toLocaleString("en-US")} retreats of 40 m or more, gone six months later (monsoon ${fn.monsoon.pct}%, dry season ${fn.dry.pct}%)`
+        : "not yet measured",
+    },
     {
       label: "Bank line vs Sentinel-2",
       value: mv ? `${Math.round(mv.bank_error_median_m)} m median error` : "pending",

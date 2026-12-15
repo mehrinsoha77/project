@@ -1,6 +1,10 @@
 # Prerecorded Bangla warning clip
 
-`warning_bangla.mp3` is **not included yet**, on purpose.
+**Cut from scope on 13 Dec 2026.** No clip will be recorded before WORTEC 2027, and no voice call is made:
+`dispatch_warning` sends SMS only unless a native speaker's clip exists. The community notice reaches
+families through the union parishad phone, and its QR opens /today. The script below is kept for a later pilot.
+
+`warning_bangla.mp3` is **not included**, on purpose.
 
 The spec requires the Warning voice message to be recorded by a native
 speaker from the target reach (Sirajganj / Tangail), in the local variety —

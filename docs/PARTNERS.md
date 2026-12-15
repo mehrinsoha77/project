@@ -10,7 +10,7 @@ and by institutional contracts only after a pilot shows value.
 | Upazila and union disaster management committees (Kazipur, Sirajganj Sadar, Chauhali, Shahjadpur; Bhuapur, Tangail Sadar, Nagarpur) | Weekly ranked list of 200 m segments with reasons, as a PDF brief and on the dashboard | Target inspections, pre-position sandbags and boats, decide whether to approve a Warning |
 | BWDB field offices (Sirajganj, Tangail) | The same list plus the bank-line history of each segment | Prioritise emergency protection works during the monsoon |
 | NGOs in char and riverbank areas | The list, aggregated to union level for public use | Plan relocation support and anticipatory cash transfers |
-| Riverbank households | A prerecorded Bangla voice call and SMS, only after an official approves | Move belongings and livestock in time |
+| Riverbank households | SMS and a printed Bangla notice through the union parishad, only after an official approves (no voice call: the clip is cut from scope) | Move belongings and livestock in time |
 
 ## Partners to approach
 

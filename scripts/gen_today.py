@@ -293,7 +293,8 @@ def page(L: Lang, ctx: dict) -> str:
                     f'stroke-linecap="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button></li>')
     union_lbl = ctx["union_label"]
     if places:
-        listing = f'<h2>{esc(L.t("today.list.h2", n=len(places)))}</h2><ol class="rows">{"".join(rows)}</ol>'
+        key = f'<p class="cap">{esc(s["place.km.key"])}</p>' if any(p.get("unv") for p in places) else ""
+        listing = f'<h2>{esc(L.t("today.list.h2", n=len(places)))}</h2><ol class="rows">{"".join(rows)}</ol>{key}'
     else:
         listing = (f'<h2>{esc(s["today.empty.h"].format(union=ctx["union_short"]))}</h2><p>{esc(s["today.empty.body"])}</p>'
                    f'<a class="lnk" href="#u">{esc(s["today.empty.link"])}</a>')
@@ -314,7 +315,7 @@ def page(L: Lang, ctx: dict) -> str:
 <a class="skip" href="#main">{esc(s["nav.skip"])}</a>
 <header class="bar"><span class="app">{esc(s["app.name"])}</span><div class="lang" role="radiogroup" aria-label="{esc(s["lang.label"])}">
 <a role="radio" lang="bn" aria-checked="{str(L.code == "bn").lower()}" href="{base}">বাংলা</a><a role="radio" lang="en" aria-checked="{str(L.code == "en").lower()}" href="{base}/en">EN</a></div></header>
-<p class="bn demo" role="status">{esc(L.t("demo.banner", date=L.date(ctx["pass_date"])))}{" · " + esc(s["draft.banner"]) if ctx["draft"] else ""}</p>
+<p class="bn demo" role="status">{esc(L.t("demo.banner", date=L.date(ctx["pass_date"])))}{"<br>" + esc(s["draft.banner"]) if ctx["draft"] else ""}</p>
 <p class="bn" id="fb" role="status" hidden></p><p class="bn off" id="ob" role="status" hidden></p>
 <main id="main"><div class="left"><h1>{esc(s["today.h1"])}</h1>
 <label class="vh" for="u">{esc(s["today.union.label"])}</label><select id="u"><option value="{ctx["slug"]}" selected>{esc(union_lbl)}</option></select>
@@ -440,7 +441,8 @@ def field_page(L: Lang, ctx: dict) -> str:
                     f'<span>{esc(p["tier"])}</span></span><span class="fs">{esc(s["field.status.none"])}</span></span>'
                     f'<svg class="chev" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" '
                     f'stroke-linecap="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button></li>')
-    listing = (f'<h2>{esc(L.t("field.list.h2", n=len(rows)))}</h2><ol class="rows">{"".join(rows)}</ol>' if rows
+    key = f'<p class="cap">{esc(s["place.km.key"])}</p>' if any(p.get("unv") for p in ctx["places"]) else ""
+    listing = (f'<h2>{esc(L.t("field.list.h2", n=len(rows)))}</h2><ol class="rows">{"".join(rows)}</ol>{key}' if rows
                else f'<p>{esc(s["field.empty"])}</p>')
     data = {"lang": L.code, "slug": ctx["slug"], "union": ctx["union"], "pass": ctx["date"], "digits": L.digits,
             "s": {k: s[k] for k in FIELD_KEYS},
@@ -452,7 +454,7 @@ def field_page(L: Lang, ctx: dict) -> str:
 <style>{CSS}{FIELD_CSS}</style></head><body><a class="skip" href="#main">{esc(s["nav.skip"])}</a>
 <header class="bar"><a class="lnk" href="{today}">← {esc(s["nav.back"])}</a><div class="lang" role="radiogroup" aria-label="{esc(s["lang.label"])}">
 <a role="radio" lang="bn" aria-checked="{str(L.code == "bn").lower()}" href="{base}">বাংলা</a><a role="radio" lang="en" aria-checked="{str(L.code == "en").lower()}" href="{base}/en">EN</a></div></header>
-<p class="bn demo" role="status">{esc(L.t("demo.banner", date=L.date(ctx["pass_date"])))}{" · " + esc(s["draft.banner"]) if ctx["draft"] else ""}</p>
+<p class="bn demo" role="status">{esc(L.t("demo.banner", date=L.date(ctx["pass_date"])))}{"<br>" + esc(s["draft.banner"]) if ctx["draft"] else ""}</p>
 <main id="main" class="fc"><h1>{esc(s["field.h1"].format(union=ctx["union_short"]))}</h1><p>{esc(s["field.intro"])}</p>
 <p class="priv">{esc(s["field.privacy"])}</p>
 <p class="bn cnt" id="cb" role="status" hidden></p><button class="btn sec" id="cb2" hidden>{esc(s["field.csv"])}</button>
@@ -545,6 +547,7 @@ def main(argv=None) -> int:
                         sp["text"] = L.t("sheet.history.retreat" if ch >= 0 else "sheet.history.advance", n=abs(ch))
                     t = by_id[r["id"]]
                     places.append({"n": k, "id": r["id"], "place": place, "hi": hi,
+                                   "unv": not (s["verification_status"] == "VERIFIED" and s.get("village_name")),
                                    "tier": L.s["tier.high"] if hi else L.s["tier.watch"],
                                    "why": [L.reason(x) for x in r.get("reasons") or []], "why_en": list(r.get("reasons") or []),
                                    "ll": f"{t['lat']:.4f} N, {t['lon']:.4f} E", "sp": sp})
